@@ -1,6 +1,6 @@
 /* Islam Quiz – service worker (netwerk eerst, cache als terugval)
    Verhoog CACHE_VERSION bij elke release. Zo zien bezoekers altijd meteen de nieuwste versie. */
-const CACHE_VERSION = "islam-quiz-v437";
+const CACHE_VERSION = "islam-quiz-v438";
 const QURAN_CACHE = "iq-quran-1";   // Koran-tekst en -lettertype: blijven bewaard tussen versies (offline lezen)
 const PRECACHE = [];
 
@@ -65,7 +65,7 @@ self.addEventListener("fetch", (event) => {
       }
       return res;
     } catch (e) {
-      const hit = (await caches.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? await caches.match("index.html") || await caches.match("./") : null);
+      const hit = (await caches.match(req, { ignoreSearch: true })) || (req.mode === "navigate" ? await caches.match("/spel") || await caches.match("app.html") || await caches.match("./") : null);
       return hit || new Response("Geen verbinding. Probeer het later opnieuw.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
   })());
@@ -81,7 +81,7 @@ self.addEventListener("push", (event) => {
     await self.registration.showNotification(d.title || "Islam Quiz", {
       body: d.body || "Speel vandaag nog één level om je reeks te houden.",
       icon: "icon-192.png", badge: "badge-96.png", tag: d.tag || "streak", renotify: false,
-      data: { url: d.url || "./" }
+      data: { url: d.url || "/spel" }
     });
   })());
 });
@@ -89,7 +89,7 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const OLD = /\.vercel\.app$/i.test(self.location.hostname);   // v93e: oud adres → altijd naar nurspark.app
-  const url = OLD ? "https://nurspark.app/" : ((event.notification.data && event.notification.data.url) || "./");
+  const url = OLD ? "https://nurspark.app/" : ((event.notification.data && event.notification.data.url) || "/spel");
   event.waitUntil((async () => {
     if (OLD) { if (self.clients.openWindow) await self.clients.openWindow(url); return; }
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });

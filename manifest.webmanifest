@@ -3,7 +3,7 @@
   "short_name": "NurSpark",
   "description": "Leer en speel met plezier! Een Islamitische quiz voor kinderen en volwassenen.",
   "lang": "nl",
-  "start_url": "/?source=pwa",
+  "start_url": "/spel?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
