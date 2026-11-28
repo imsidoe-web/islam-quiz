@@ -3565,7 +3565,7 @@ html[data-nur-theme="light"] .dash.nd .nd-theme .moon { display: block; }
 .dash.nd .nd-dev { align-self: flex-start; margin-top: 12px; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 4px 9px; }
 .dash.nd .nd-photo { position: relative; flex: none; height: 196px; margin: auto -13px -13px; }
 .dash.nd .nd-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; display: block; }
-.dash.nd .nd-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--card) 0%, color-mix(in srgb, var(--card) 40%, transparent) 40%, color-mix(in srgb, var(--card) 85%, transparent) 100%); }
+.dash.nd .nd-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--card) 0%, color-mix(in srgb, var(--card) 35%, transparent) 30%, transparent 55%, color-mix(in srgb, var(--card) 45%, transparent) 100%); }
 .dash.nd .nd-tad .nd-btn { position: absolute; left: 13px; right: 13px; bottom: 13px; z-index: 2; }
 .dash.nd .nd-verse { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 14px; }
 .dash.nd .nd-ar-verse { font-family: var(--f-ar); font-size: 28px; line-height: 1.9; text-align: center; color: var(--gold-text); direction: rtl; margin: 0; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -8883,7 +8883,7 @@ return exports;})();
     h += ndStripHtml();
     h += '<div class="nd-row2">';
     h += '<section class="nd-tile nd-hero" aria-labelledby="ndHeroT">' + ndScene(cur > 1 ? cur - 1 : 0, cur) + '<span class="nd-eye">Rihlat al-‘Ilm</span><h2 class="nd-h2" id="ndHeroT">' + T("dash.land", { n: li + 1, title: esc(landT(c)) }) + '</h2><p class="nd-sub">' + T("nd.quiz", { n: cur }) + '</p><div class="nd-progress"><div class="nd-goalrow"><span>' + T("nd.prog") + "</span><span>" + st.passed + "/" + st.n + '</span></div><div class="nd-track"><div class="nd-fill" style="width:' + pct + '%"></div></div></div><button type="button" class="nd-btn" data-act="journey" aria-label="' + T("dash.rihla.aria", { mode: modeName(P.mode), n: li + 1, title: esc(landT(c)), cur: cur, tot: st.n }) + '">' + T("nd.play", { n: cur }) + "</button></section>";
-    h += '<section class="nd-tile nd-tad" aria-labelledby="ndTadT"><span class="nd-eye">Tadabbur Qur’an</span><h2 class="nd-h2" id="ndTadT">' + T("nd.tad.t") + '</h2><p class="nd-sub">' + T("nd.tad.s") + '</p><div class="nd-photo"><img src="journaal/tadabbur-tegel.jpg" alt="' + esc(T("nd.tad.alt")) + '" width="760" height="307"></div><button type="button" class="nd-btn" data-act="kd">' + T("nd.tad.btn") + "</button></section>";
+    h += '<section class="nd-tile nd-tad" aria-labelledby="ndTadT"><span class="nd-eye">Tadabbur Qur’an</span><h2 class="nd-h2" id="ndTadT">' + T("nd.tad.t") + '</h2><p class="nd-sub">' + T("nd.tad.s") + '</p><div class="nd-photo"><img src="journaal/tadabbur-tegel.jpg" alt="' + esc(T("nd.tad.alt")) + '" width="1520" height="614"></div><button type="button" class="nd-btn" data-act="kd">' + T("nd.tad.btn") + "</button></section>";
     h += "</div>";
     h += ndVerseHtml();
     h += ndPrayersHtml();
