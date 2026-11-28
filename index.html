@@ -3429,6 +3429,10 @@ body.kdskin .mn-fl::first-letter { color: #C5A675; }
 body.kdskin .mn-h span, body.kdskin .mn-d { color: #5C6660; font-size: 12.5px; }
 body.kdskin .mn-t { font: italic 19px/1.45 var(--kd-serif); color: #1C2420; }
 body.kdskin .mn-go { background: none; border-radius: 0; padding: 4px 0; color: #0F291E; font: 500 14px var(--kd-sans); text-decoration: underline; text-decoration-color: #C5A675; text-underline-offset: 5px; }
+.mn-ac { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mn-go.mn-del { background: transparent; color: #7a6a3a; }
+body.kdskin .mn-go.mn-del { color: #7A5F2E; text-decoration-color: rgba(197, 166, 117, .55); text-decoration-style: dotted; }
+.mn-go.mn-del:focus-visible { outline: 3px solid #1b4332; outline-offset: 2px; }
 /* soera's en welkom */
 /* v418: melddialoog in de Tadabbur-stijl (crème, inkt, goud) */
 .kdf-dlg .dialog { background: #F9F6EE; border: .5px solid rgba(197, 166, 117, .6); border-radius: 22px; box-shadow: 0 20px 60px rgba(15, 41, 30, .3); color: #1C2420; font-family: var(--kd-sans); overflow: hidden; }
@@ -9744,7 +9748,7 @@ return exports;})();
     items.forEach(function (it) {
       h += '<article class="mn-it" data-k="' + esc(it.key) + '"' + (mnMatch(it, mnQ) ? "" : " hidden") + ' data-h="' + esc(mnHay(it)) + '"><div class="mn-h"><b>' + esc(mnTitle(it)) + "</b><span>" + esc(mnSub(it)) + "</span></div>" +
         '<div class="mn-dr"><small class="mn-d">' + esc(kdiDate(it.d)) + '</small>' + mnFeelHtml(it) + '</div><p class="mn-t">' + esc(it.t) + '</p>' +
-        '<button class="mn-go" data-act="mn-open" data-s="' + it.s + '" data-a="' + it.a + '">Open vers</button></article>';
+        '<div class="mn-ac"><button class="mn-go" data-act="mn-open" data-s="' + it.s + '" data-a="' + it.a + '">Open vers</button><button class="mn-go mn-del" data-act="mn-del" data-k="' + esc(it.key) + '" aria-label="Verwijder notitie bij ' + esc(mnTitle(it)) + '">Verwijder</button></div></article>';
     });
     h += '</div><p class="mn-none" id="mnNone" role="status"' + (shown.length ? " hidden" : "") + ">Geen notities gevonden. Probeer een ander woord.</p>" +
       '<button class="mn-btn" data-act="mn-export">Exporteer notities</button><p class="mn-info" id="mnInfo" role="status">Je notities staan alleen op dit toestel. Bewaar af en toe een kopie als tekstbestand.</p>';
@@ -17148,6 +17152,7 @@ return exports;})();
       case "kdo-mark": { if (kdoF === null) break; const km = kdoToggleFeel(todayStr(), KDO_F[kdoF].id); play(km ? "correct" : "click"); announce(km ? "Bewaard voor vandaag" : "Weggehaald voor vandaag"); kdoDraw(); break; }
       case "kdo-month": { const kd = parseInt(el.dataset.d, 10) || 0, nm = kdoM + kd; if (nm > 0 || nm < -36) break; play("click"); kdoM = nm; kdoDraw(); const kn = document.querySelector('.kdo-nav[data-d="' + kd + '"]'); if (kn && !kn.disabled) kn.focus({ preventScroll: true }); break; }
       case "mn-open": { if (!tdOK()) break; const ms = parseInt(el.dataset.s, 10) || 1, ma = parseInt(el.dataset.a, 10) || 1; play("click"); qjKey = ms + ":" + ma; qjFrom = "notes"; screen = "qj"; render(); window.scrollTo({ top: 0 }); break; }
+      case "mn-del": { const dk = el.dataset.k || ""; play("click"); confirmDialog("Notitie verwijderen?", "Deze notitie wordt van dit toestel gewist. Dit kan niet ongedaan gemaakt worden.", "Ja, verwijderen", function () { qjSet(dk, ""); render(); announce("Notitie verwijderd."); }, "Nee, bewaren"); break; }
       case "mn-export": { const ok = mnExport(), inf = document.getElementById("mnInfo"); if (inf) inf.textContent = ok ? "Het bestand is opgeslagen op je toestel (map Downloads). Bewaar het op een veilige plek." : "Het exporteren is niet gelukt. Probeer het opnieuw."; break; }
       case "kdi-open": { play("click"); kdi = 0; kdiDraft = null; kdiMsg = ""; render(); window.scrollTo({ top: 0 }); break; }
       case "kdi-nav": { play("click"); kdi = Math.max(0, Math.min(3, (kdi || 0) + (parseInt(el.dataset.d, 10) || 0))); kdiMsg = ""; render(); window.scrollTo({ top: 0 }); break; }
