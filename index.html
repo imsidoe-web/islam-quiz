@@ -11,7 +11,7 @@
     if (/[?&]home=1/.test(q)) return;
     var go = false;
     if (/(^|[?&#])(groep|studio|code|access_token|refresh_token|token_hash|type|error|error_code|error_description|verhuis)(=|&|$)/.test(q + h) || /[?&]source=pwa/.test(q)) go = true;
-    else if (localStorage.getItem("islam-quiz-v2")) go = true;
+    else if (function () { try { var d = JSON.parse(localStorage.getItem("islam-quiz-v2") || "null"); return !!(d && d.ageGroup); } catch (e) { return false; } }()) go = true;
     else if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) go = true;
     if (go) location.replace("/spel" + q + h);
   } catch (e) {}
