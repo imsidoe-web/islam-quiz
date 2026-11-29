@@ -1,7 +1,7 @@
 /* Islam Quiz – service worker (netwerk eerst, cache als terugval)
    Verhoog CACHE_VERSION bij elke release. Zo zien bezoekers altijd meteen de nieuwste versie. */
-const CACHE_VERSION = "islam-quiz-v453";
-const QURAN_CACHE = "iq-quran-1";   // Koran-tekst en -lettertype: blijven bewaard tussen versies (offline lezen)
+const CACHE_VERSION = "islam-quiz-v454";
+const QURAN_CACHE = "iq-quran-2";   // Koran-tekst en -lettertype: blijven bewaard tussen versies (offline lezen). Verander dit nummer als een Koranbestand is gecorrigeerd, anders blijft de oude tekst staan.
 const PRECACHE = [];
 
 self.addEventListener("install", (event) => {
