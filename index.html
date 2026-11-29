@@ -286,7 +286,7 @@ NurSpark</a>
 <div class="wrap in">
 <h2 style="font-size:40px;text-align:center">In 3 stappen begonnen</h2>
 <div class="grid3">
-<div class="card"><div class="num">1</div><h3>Open de app</h3><p>Druk op "Speel nu". Je hoeft niets te downloaden.</p></div>
+<div class="card"><div class="num">1</div><h3>Open de app</h3><p>Druk op "Speel nu". Begin direct als gast, of log in met Google of e-mail.</p></div>
 <div class="card"><div class="num">2</div><h3>Kies je niveau</h3><p>Beginner, Gevorderd of Ervaren. Je start waar het bij je past.</p></div>
 <div class="card"><div class="num">3</div><h3>Speel en groei</h3><p>Korte levels, mooie beloningen. Elke dag een stukje meer.</p></div>
 </div>
@@ -371,6 +371,7 @@ NurSpark</a>
   // Veelgestelde vragen
   var faq = [
     ["Is NurSpark gratis?", "Ja, NurSpark is gratis."],
+    ["Moet ik inloggen?", "Nee, je kunt als gast spelen. Log je in met Google of e-mail, dan bewaar je je voortgang ook op een ander toestel."],
     ["Moet ik iets downloaden?", "Nee. Je speelt gewoon in je browser. Wil je het sneller openen, zet de app dan op je beginscherm."],
     ["Welke niveaus zijn er?", "Beginner, Gevorderd en Ervaren. Je kiest zelf waar je start."],
     ["Kan ik samen spelen?", "Ja, met Halaqa Spark speel je samen een live quiz, in de klas of thuis."]
@@ -397,9 +398,9 @@ NurSpark</a>
       { n: "Amina", p: 2140, g: 14, c: 420, a: "jade-vrouw-boog" },
       { n: "Zayd", p: 1980, g: 12, c: 380, a: "fam-jongen-boog" },
       { n: "Maryam", p: 1720, g: 9, c: 310, a: "fam-meisje-boog" },
-      { n: "Ibrahim", p: 1560, g: 8, c: 260, a: "jade-man-boog" },
+      { n: "Ibrahim", p: 1560, g: 8, c: 260, a: "fam-tjongen-boog" },
       { n: "Hana", p: 1410, g: 7, c: 220, a: "fam-tmeisje-boog" },
-      { n: "Jij", p: 1240, g: 6, c: 190, a: "boog", me: true }
+      { n: "Jij", p: 1240, g: 6, c: 190, a: "jade-man-boog", me: true }
     ];
     var rows = [], data;
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
