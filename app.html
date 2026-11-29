@@ -396,7 +396,9 @@ p { margin: 0; }
 
 /* ───── Dialog ───── */
 .dialog-wrap { position: fixed; inset: 0; background: rgba(27,67,50,.45); display: grid; place-items: center; padding: 20px; z-index: 50; animation: fade .2s ease both; }
-.dialog { background: #fff; border-radius: 28px; padding: 22px; max-width: 380px; width: 100%; box-shadow: var(--shadow-lift); animation: pop .3s ease both; }
+.dialog { background: #fff; border-radius: 28px; padding: 22px; max-width: 380px; width: 100%; box-shadow: var(--shadow-lift); animation: pop .3s ease both; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+html:has(.dialog-wrap), body:has(.dialog-wrap) { overflow: hidden; }
+.dialog-wrap { overscroll-behavior: contain; }
 .dialog h3 { color: var(--emerald-dark); font-size: 1.2rem; }
 .dialog p { color: var(--muted); font-weight: 600; margin: 8px 0 18px; }
 .dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
