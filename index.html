@@ -126,6 +126,34 @@ h1{font-size:62px;line-height:1.08}
 @keyframes fl{50%{transform:translateY(-12px)}}
 @keyframes pu{50%{transform:scale(1.07)}}
 @keyframes sp{to{transform:rotate(360deg)}}
+.rkw{flex:1 1 400px;min-width:0;display:flex;justify-content:center}
+.rkc{width:100%;max-width:470px;background:#FAEFD0;border:2px solid #E3D3A3;border-radius:28px;padding:22px 18px 18px;box-shadow:0 24px 48px rgba(31,92,69,.14);display:flex;flex-direction:column;gap:14px}
+.rkc h3{font-size:22px;text-align:center}
+.rkc .sub{text-align:center;font-size:15px;font-weight:800;color:#4A3300}
+.rkl{position:relative}
+.rk-row{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:16px;background:#fff;border:2px solid #E6D3A1;font-weight:800;font-size:16px;color:#0D4A43;transition:transform 1.1s cubic-bezier(.3,1.15,.4,1)}
+.rk-row.me{background:#FFF3C2;border:3px solid #D4A91C;z-index:2}
+.rk-row.me.glow{animation:rkg .9s ease-in-out 4}
+.rk-row.nt{transition:none}
+@keyframes rkg{0%,100%{box-shadow:0 0 0 3px #E8C75A66,0 0 10px 2px #F2D46A88}50%{box-shadow:0 0 0 7px #FFE27ACC,0 0 26px 8px #FFD54A}}
+.rk-n{width:20px;text-align:center;font-weight:900;flex:none}
+.rk-av{width:40px;height:40px;flex:none;display:block}
+.rk-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-st{display:flex;align-items:center;gap:3px;font-size:14px;font-weight:900;flex:none}
+.rk-st svg{width:18px;height:18px;display:block}
+.rk-st i{font-style:normal;margin-right:4px}
+.rk-st .cn{display:inline-flex;align-items:center;gap:3px}
+.rk-pt{min-width:58px;text-align:center;background:#FBEED0;border:2px solid #E0C78A;border-radius:12px;padding:3px 6px;font-size:15px;font-weight:900;flex:none}
+.rk-row.me .rk-pt{background:#fff;border-color:#D4A91C}
+.rk-up{position:absolute;right:8px;top:-12px;background:#1F5C45;color:#FFF9EA;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;z-index:3;pointer-events:none}
+.rk-up.on{opacity:1;transform:none}
+.rk-earn{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;background:#fff;border:2px solid #D4A91C;border-radius:16px;padding:10px 12px;font-weight:900;font-size:15px;color:#0D4A43;opacity:0;transition:opacity .5s;min-height:46px}
+.rk-earn.on{opacity:1}
+.rk-earn span{display:flex;align-items:center;gap:5px}
+.rk-earn svg{width:20px;height:20px}
+.rkc .link{align-self:center;padding:4px}
+@media (max-width:420px){.rk-st .cn{display:none}}
+@media (prefers-reduced-motion:reduce){.rk-row,.rk-up,.rk-earn{transition:none}.rk-row.me.glow{animation:none}}
 @media (max-width:640px){.top{flex-wrap:nowrap}.wrap.top{padding-top:16px;padding-bottom:16px}.wrap.hero-in{padding-top:24px;padding-bottom:48px}.brand{font-size:24px}.nav a:not(.btn){display:none}.nav .btn{padding:10px 22px}h1{font-size:42px}.sec h2.c,.faq h2{font-size:32px}.end h2{font-size:32px}.panel{padding:24px}.wrap{padding:0 20px}.faq{padding:56px 20px}.hero .deco{display:none}.prog{padding:24px}}
 @media (prefers-reduced-motion:reduce){.pulse,.hero .deco{animation:none}html{scroll-behavior:auto}.btn,.card,.tab{transition:none}}
 </style>
@@ -250,6 +278,29 @@ NurSpark</a>
 </div>
 </section>
 
+<section class="wrap" style="padding-bottom:72px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div class="pt" style="flex:1 1 360px">
+<h2 style="font-size:40px">Klim omhoog op de ranglijst</h2>
+<p>Na elk land zie je waar je staat tussen andere spelers. Haal een level en je schuift omhoog. Je verdient er ook sterren, edelstenen en munten mee.</p>
+<a href="/spel" class="btn btn-g big" style="font-size:19px;padding:16px 36px;box-shadow:0 5px 0 #143D2E">Speel en klim omhoog</a>
+</div>
+<div class="rkw">
+<div class="rkc" id="rk" aria-label="Voorbeeld van de ranglijst: de speler Jij schuift van plek 6 naar plek 2">
+<h3>Ranglijst</h3>
+<div class="sub" id="rksub" aria-live="polite">Jij staat nu op plek 6</div>
+<div class="rkl" id="rkl"></div>
+<div class="rk-earn" id="rkearn">
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="#D4AF5A"/></svg>+780 punten</span>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 7-8 13L4 9z" fill="#2BA58F" stroke="#0D4A43" stroke-width="1.5" stroke-linejoin="round"/></svg>+3 edelstenen</span>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B83A" stroke="#9C7A2B" stroke-width="1.5"/><circle cx="12" cy="12" r="6" fill="none" stroke="#9C7A2B" stroke-width="1.5"/></svg>+50 munten</span>
+</div>
+<button class="link" id="rkagain" type="button">Nog een keer bekijken</button>
+</div>
+</div>
+</div>
+</section>
+
 <section id="uitleg" class="how">
 <div class="wrap in">
 <h2 style="font-size:40px;text-align:center">In 3 stappen begonnen</h2>
@@ -355,6 +406,78 @@ NurSpark</a>
     d.appendChild(b); d.appendChild(p); list.appendChild(d);
     list.style.cssText = "display:flex;flex-direction:column;gap:20px";
   });
+
+  // Ranglijst-voorbeeld: Jij schuift van plek 6 naar plek 2
+  (function () {
+    var list = $("rkl"), RH = 56, GAP = 8, played = false, timer = null;
+    var GEM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 7-8 13L4 9z" fill="#2BA58F" stroke="#0D4A43" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    var COIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B83A" stroke="#9C7A2B" stroke-width="1.5"/><circle cx="12" cy="12" r="6" fill="none" stroke="#9C7A2B" stroke-width="1.5"/></svg>';
+    var base = [
+      { n: "Amina", p: 2140, g: 14, c: 420, a: "jade-vrouw-boog" },
+      { n: "Zayd", p: 1980, g: 12, c: 380, a: "fam-jongen-boog" },
+      { n: "Maryam", p: 1720, g: 9, c: 310, a: "fam-meisje-boog" },
+      { n: "Ibrahim", p: 1560, g: 8, c: 260, a: "jade-man-boog" },
+      { n: "Hana", p: 1410, g: 7, c: 220, a: "fam-tmeisje-boog" },
+      { n: "Jij", p: 1240, g: 6, c: 190, a: "boog", me: true }
+    ];
+    var rows = [], data;
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+    function build() {
+      data = base.map(function (o) { return { n: o.n, p: o.p, g: o.g, c: o.c, a: o.a, me: !!o.me }; });
+      rows.forEach(function (r) { r.el.remove(); }); rows = [];
+      list.style.height = (data.length * RH + (data.length - 1) * GAP) + "px";
+      data.forEach(function (d, i) {
+        var el = document.createElement("div");
+        el.className = "rk-row nt" + (d.me ? " me" : "");
+        el.innerHTML = '<span class="rk-n"></span><img class="rk-av" alt="" src="/avatars/' + d.a + '.webp"><span class="rk-nm"></span><span class="rk-st">' + GEM + '<i class="gm"></i><span class="cn">' + COIN + '<i class="cc"></i></span></span><span class="rk-pt"></span>' + (d.me ? '<span class="rk-up">Plek 2!</span>' : '');
+        el.querySelector(".rk-nm").textContent = d.n;
+        list.appendChild(el); rows.push({ el: el, d: d });
+      });
+      layout(false); paint();
+      $("rkearn").classList.remove("on");
+      $("rksub").textContent = "Jij staat nu op plek 6";
+      void list.offsetWidth;
+      rows.forEach(function (r) { r.el.classList.remove("nt"); });
+    }
+    function order() { return rows.slice().sort(function (a, b) { return b.d.p - a.d.p; }); }
+    function layout() { order().forEach(function (r, i) { r.el.style.transform = "translateY(" + i * (RH + GAP) + "px)"; r.rank = i + 1; }); }
+    function paint() {
+      rows.forEach(function (r) {
+        r.el.querySelector(".rk-n").textContent = r.rank;
+        r.el.querySelector(".gm").textContent = r.d.g;
+        r.el.querySelector(".cc").textContent = r.d.c;
+        r.el.querySelector(".rk-pt").textContent = fmt(r.d.p);
+      });
+    }
+    function play() {
+      if (played) return; played = true;
+      var me = rows[rows.length - 1], start = me.d.p, gain = 780, t0 = null;
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function finish() {
+        me.d.p = start + gain; me.d.g += 3; me.d.c += 50;
+        layout(); paint();
+        setTimeout(function () {
+          me.el.classList.add("glow");
+          $("rksub").textContent = "Jij staat nu op plek 2!";
+          me.el.querySelector(".rk-up").classList.add("on"); $("rkearn").classList.add("on");
+        }, calm ? 0 : 900);
+      }
+      if (calm) { finish(); return; }
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 1000);
+        me.d.p = Math.round(start + gain * k); me.el.querySelector(".rk-pt").textContent = fmt(me.d.p);
+        if (k < 1) requestAnimationFrame(step); else finish();
+      }
+      requestAnimationFrame(step);
+    }
+    $("rkagain").addEventListener("click", function () { played = false; build(); setTimeout(play, 500); });
+    build();
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !played) { timer = setTimeout(play, 700); io.disconnect(); } }); }, { threshold: 0.6 });
+      io.observe($("rk"));
+    } else { play(); }
+  })();
 
   buildOpts(); progress();
 })();
