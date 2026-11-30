@@ -65,6 +65,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 .mailbox a { color: #fff; font-size: clamp(22px, 6vw, 32px); font-weight: 900; text-decoration: none; word-break: break-all; }
 .ios-hint { margin: 16px 0 0; font-size: 17px; } .ios-hint a { color: #fff6c2; }
 .ios-hint.big a { display: inline-block; background: #fff; color: var(--em-d); padding: 12px 22px; border-radius: 14px; text-decoration: none; font-weight: 900; }
+main h2.big { font-size: 38px; margin-top: 40px; }
+.hero .btn + .ios-hint { margin-top: 22px; }
 </style>
 </head>
 <body>
@@ -81,9 +83,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 </section>
 
 <main class="wrap">
-<h2>Zo doe je mee</h2>
+<div id="androidblk">
+<h2 class="big">Android</h2>
+<p>Zo doe je mee als tester in de Play Store:</p>
 <div class="steps">
-<div class="step"><div class="nr">1</div><h3>Check je telefoon</h3><p>Je hebt een Android-telefoon nodig met een Gmail-adres in de Play Store. Heb je een iPhone? Scroll dan naar beneden.</p></div>
+<div class="step"><div class="nr">1</div><h3>Check je telefoon</h3><p>Je hebt een Android-telefoon nodig met een Gmail-adres in de Play Store. Heb je een iPhone? Kijk bij iPhone verderop.</p></div>
 <div class="step"><div class="nr">2</div><h3>Mail ons</h3><p>Stuur je Gmail-adres naar ons. Liever een privé-adres, geen schoolaccount.</p></div>
 <div class="step"><div class="nr">3</div><h3>Speel 14 dagen mee</h3><p>Je krijgt een link met uitleg. Blijf 14 dagen aangemeld en speel af en toe even.</p></div>
 </div>
@@ -93,12 +97,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
 <a href="mailto:info@nurspark.app?subject=Ik%20wil%20NurSpark-tester%20worden&amp;body=Mijn%20Gmail-adres%20is%3A%20">info@nurspark.app</a>
 </div>
 
-<h2 id="iphone">Heb je een iPhone?</h2>
+</div>
+
+<div id="iphoneblk">
+<h2 class="big" id="iphone">iPhone</h2>
 <p>De Play Store-test werkt alleen op Android. Maar je kunt NurSpark ook op je iPhone spelen, gratis en zonder download:</p>
 <div class="steps">
 <div class="step"><div class="nr">1</div><h3>Open Safari</h3><p>Ga in <b>Safari</b> naar <a href="/spel">nurspark.app</a>.</p></div>
 <div class="step"><div class="nr">2</div><h3>Zet op beginscherm</h3><p>Tik op <b>Deel</b> (het vierkantje met een pijl omhoog) en kies <b>Zet op beginscherm</b>. Tik daarna op <b>Voeg toe</b>.</p></div>
 <div class="step"><div class="nr">3</div><h3>Speel en laat het weten</h3><p>Open NurSpark vanaf je beginscherm. Tips of iets dat niet werkt? Mail ons op <a href="mailto:info@nurspark.app">info@nurspark.app</a>.</p></div>
+</div>
+
 </div>
 
 <h2>Zo ziet het eruit</h2>
@@ -125,6 +134,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: s
     if (!ios) return;
     var mail = document.getElementById("mailbtn"), hint = document.getElementById("ioshint");
     if (mail) { mail.textContent = "Speel nu op je iPhone"; mail.setAttribute("href", "/spel"); }
+    var ab = document.getElementById("androidblk"), ib = document.getElementById("iphoneblk");
+    if (ab && ib) ab.parentNode.insertBefore(ib, ab);
     if (hint) { hint.className = "ios-hint big"; hint.innerHTML = '<a href="#iphone">Zo zet je NurSpark op je beginscherm</a>'; }
   } catch (e) {}
 })();
