@@ -9521,6 +9521,7 @@ return exports;})();
     const bar = document.getElementById("qaBar"); if (!bar) return;
     bar.hidden = !qaK; if (!qaK) return;
     const on = !QA.paused && !qaErr, p = qaK.split(":"), r = qaRep();
+    try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? "playing" : "paused"; } catch (e) {}
     document.getElementById("qaName").textContent = qaR()[0];
     document.getElementById("qaVs").textContent = qaErr ? "Audio kon niet geladen worden. Controleer je verbinding." : Q_TR[p[0] - 1] + " · vers " + qaK;
     const pp = document.getElementById("qaPP"); pp.innerHTML = on ? QA_IC.pause : QA_IC.play; pp.setAttribute("aria-label", on ? "Pauzeer" : "Afspelen");
@@ -9537,23 +9538,138 @@ return exports;})();
       navigator.mediaSession.setActionHandler("nexttrack", function () { const n = qaK && qaStep(1); if (n) qaGo(n); });
     } catch (e) {}
   }
+  /* QA-CHUNK-BEGIN
+     v456: doorlopende audio. Meerdere verzen worden samengevoegd tot één afspeelbestand, zodat de audio ook doorspeelt met vergrendeld scherm.
+     Het volgende blok wordt alvast geladen. Bij herhalen (3x of oneindig) of bij een fout blijft de oude vers-voor-vers werkwijze gelden. */
+  const QA_CHUNK = 25, QA_FIRST = 6;
+  let qaMode = "verse", qaCh = null, qaNextCh = null, qaPre = false, qaChSeq = 0;
+  const QA_SIL = (function () {
+    try {
+      const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = function (o, t) { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+      w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); b.fill(128, 44);
+      return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+    } catch (e) { return ""; }
+  })();
+  /* Leest een mp3: haalt tags en de Xing/Info-kopregel weg en telt de exacte duur. */
+  function qaMp3(buf) {
+    const u = new Uint8Array(buf); let pos = 0, end = u.length, start = -1, dur = 0, first = true;
+    if (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) pos = 10 + (((u[6] & 127) << 21) | ((u[7] & 127) << 14) | ((u[8] & 127) << 7) | (u[9] & 127));
+    if (end >= 128 && u[end - 128] === 0x54 && u[end - 127] === 0x41 && u[end - 126] === 0x47) end -= 128;
+    const B1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0], B2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0], SR = [44100, 48000, 32000];
+    while (pos + 4 <= end) {
+      const ok = u[pos] === 0xFF && (u[pos + 1] & 0xE0) === 0xE0;
+      const ver = (u[pos + 1] >> 3) & 3, lay = (u[pos + 1] >> 1) & 3, bi = (u[pos + 2] >> 4) & 15, si = (u[pos + 2] >> 2) & 3, pad = (u[pos + 2] >> 1) & 1;
+      if (!ok || ver === 1 || lay !== 1 || bi === 0 || bi === 15 || si === 3) { if (start < 0) { pos++; continue; } break; }
+      const v1 = ver === 3, sr = SR[si] / (v1 ? 1 : ver === 2 ? 2 : 4), br = (v1 ? B1 : B2)[bi] * 1000, spf = v1 ? 1152 : 576;
+      const len = Math.floor((v1 ? 144 : 72) * br / sr) + pad;
+      if (pos + len > end) break;
+      if (first) {
+        first = false; let tag = "";
+        for (let j = pos + 4; j < Math.min(pos + 4 + 40, end - 3); j++) { const t = String.fromCharCode(u[j], u[j + 1], u[j + 2], u[j + 3]); if (t === "Xing" || t === "Info") { tag = t; break; } }
+        if (tag) { pos += len; continue; }
+      }
+      if (start < 0) start = pos;
+      dur += spf / sr; pos += len;
+    }
+    return start < 0 ? null : { d: u.subarray(start, pos), dur: dur };
+  }
+  function qaBuild(k, n) {
+    const p = k.split(":"), s = +p[0], a0 = +p[1], last = Math.min(Q_N[s - 1], a0 + n - 1), ks = [], qr = qaR()[1];
+    for (let a = a0; a <= last; a++) ks.push(s + ":" + a);
+    return Promise.all(ks.map(function (x) {
+      return fetch(qaUrl(x)).then(function (r) { if (!r.ok) throw new Error("http"); return r.arrayBuffer(); }).then(qaMp3);
+    })).then(function (parts) {
+      if (parts.some(function (x) { return !x; })) throw new Error("mp3");
+      const offs = []; let t = 0; parts.forEach(function (x) { offs.push(t); t += x.dur; });
+      const blob = new Blob(parts.map(function (x) { return x.d; }), { type: "audio/mpeg" });
+      return { ks: ks, offs: offs, tot: t, url: URL.createObjectURL(blob), qari: qr, next: last < Q_N[s - 1] ? s + ":" + (last + 1) : null };
+    });
+  }
+  function qaFree(ch) { if (ch && ch.url) { const u = ch.url; setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 4000); } }
+  function qaScroll(k) {
+    const p = k.split(":"), el = document.getElementById("qa-" + p[1]);
+    if (el && +p[0] === qSurah) el.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+  function qaUse(ch, k) {
+    const old = qaCh; qaCh = ch; qaMode = "chunk"; QA.loop = false; QA.preload = "auto"; QA.src = ch.url;
+    const i = ch.ks.indexOf(k); try { if (i > 0) QA.currentTime = ch.offs[i]; } catch (e) {}
+    const pr = QA.play(); if (pr && pr.catch) pr.catch(function () {});
+    if (old && old.url !== ch.url) qaFree(old);
+    if (qaK !== k) { qaK = k; qaMark(); qaMeta(); qaScroll(k); }
+    qaSync();
+  }
+  function qaLoadPlay(k, n) {
+    const seq = ++qaChSeq; qaMode = "load"; qaNextCh = null; qaPre = false;
+    qaBuild(k, n).then(function (ch) {
+      if (seq !== qaChSeq || !qaK) { qaFree(ch); return; }
+      qaUse(ch, k);
+    }).catch(function () {
+      if (seq !== qaChSeq || !qaK) return;
+      qaCh = null; qaGoVerse(k);
+    });
+  }
+  function qaTrack() {
+    if (qaMode !== "chunk" || !qaCh || !qaK) return;
+    const t = QA.currentTime; let i = qaCh.ks.length - 1;
+    while (i > 0 && qaCh.offs[i] > t + 0.05) i--;
+    const k = qaCh.ks[i];
+    if (k !== qaK) { qaK = k; qaMark(); qaSync(); qaMeta(); qaScroll(k); }
+  }
+  function qaPrefetch() {
+    if (qaMode !== "chunk" || !qaCh || !qaCh.next || qaNextCh || qaPre) return;
+    if (QA.currentTime < qaCh.tot * 0.4) return;
+    qaPre = true; const seq = qaChSeq, nx = qaCh.next;
+    qaBuild(nx, QA_CHUNK).then(function (ch) {
+      if (seq !== qaChSeq || !qaK) { qaFree(ch); return; }
+      qaNextCh = ch;
+    }).catch(function () { setTimeout(function () { qaPre = false; }, 15000); });
+  }
+  function qaChunkEnd() {
+    const nx = qaCh && qaCh.next;
+    if (!nx) { qaSync(); announce("Einde van de soera"); return; }
+    const pre = qaNextCh;
+    if (pre && pre.ks[0] === nx && pre.qari === qaR()[1]) { qaNextCh = null; qaPre = false; qaUse(pre, nx); return; }
+    qaLoadPlay(nx, QA_CHUNK);
+  }
   function qaGo(k) {
-    qaK = k; qaCnt = 0; qaErr = false; QA.src = qaUrl(k);
+    if (qaRep() !== 1) { qaChSeq++; qaCh = null; qaNextCh = null; qaGoVerse(k); return; }
+    if (qaMode === "chunk" && qaCh && qaCh.qari === qaR()[1] && qaCh.ks.indexOf(k) !== -1) {
+      qaK = k; qaErr = false; try { QA.currentTime = qaCh.offs[qaCh.ks.indexOf(k)]; } catch (e) {}
+      const pr = QA.play(); if (pr && pr.catch) pr.catch(function () {});
+      qaMark(); qaSync(); qaMeta(); qaScroll(k); return;
+    }
+    qaK = k; qaErr = false;
+    /* Binnen de tik op Play alvast een stil geluidje starten: zo mag de browser (vooral iPhone) daarna zelf doorspelen. */
+    if (QA_SIL) { try { QA.loop = true; QA.src = QA_SIL; const pr = QA.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    qaMark(); qaSync(); qaMeta(); qaScroll(k);
+    qaLoadPlay(k, QA_FIRST);
+  }
+  /* QA-CHUNK-END */
+  function qaGoVerse(k) {
+    qaMode = "verse"; QA.loop = false; qaK = k; qaCnt = 0; qaErr = false; QA.src = qaUrl(k);
     const pr = QA.play(); if (pr && pr.catch) pr.catch(function () {});
     qaMark(); qaSync(); qaMeta();
     const p = k.split(":"), el = document.getElementById("qa-" + p[1]);
     if (el && +p[0] === qSurah) el.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
   }
   function qaStop() {
-    qaK = ""; qaErr = false; QA.pause(); QA.removeAttribute("src"); try { QA.load(); } catch (e) {}
+    qaK = ""; qaErr = false; qaChSeq++; QA.loop = false; QA.pause(); QA.removeAttribute("src"); try { QA.load(); } catch (e) {}
+    qaFree(qaCh); qaFree(qaNextCh); qaCh = null; qaNextCh = null; qaPre = false; qaMode = "verse";
     qaMark(); qaSync();
   }
   QA.addEventListener("play", function () { qaSync(); });
   QA.addEventListener("playing", function () { qaErr = false; qaSync(); });
   QA.addEventListener("pause", function () { qaSync(); });
-  QA.addEventListener("error", function () { if (!qaK) return; qaErr = true; qaSync(); });
+  QA.addEventListener("timeupdate", function () { if (qaMode === "chunk") { qaTrack(); qaPrefetch(); } });
+  QA.addEventListener("error", function () {
+    if (!qaK || qaMode === "load") return;
+    if (qaMode === "chunk") { qaChSeq++; qaCh = null; qaNextCh = null; qaGoVerse(qaK); return; }
+    qaErr = true; qaSync();
+  });
   QA.addEventListener("ended", function () {
-    if (!qaK) return;
+    if (!qaK || qaMode === "load") return;
+    if (qaMode === "chunk") { qaChunkEnd(); return; }
     qaCnt++; const r = qaRep();
     if (r === 0 || qaCnt < r) { QA.currentTime = 0; QA.play().catch(function () {}); return; }
     const n = qaStep(1);
@@ -17088,11 +17204,11 @@ return exports;})();
       case "qa-choose": {
         const i = parseInt(el.dataset.i, 10); if (i >= 0 && i < Q_QARI.length) { S.qQari = i; saveState(); }
         qaPick = false;
-        if (qaK) { qaCnt = 0; qaErr = false; QA.src = qaUrl(qaK); QA.play().catch(function () {}); qaMeta(); }
+        if (qaK) { qaCnt = 0; qaErr = false; qaGo(qaK); }
         render(); break;
       }
       case "qa-start": {
-        if (qaK && +qaK.split(":")[0] === qSurah) { if (QA.paused || qaErr) { if (qaErr || !QA.src) { QA.src = qaUrl(qaK); qaErr = false; } QA.play().catch(function () {}); } else QA.pause(); }
+        if (qaK && +qaK.split(":")[0] === qSurah) { if (QA.paused || qaErr) { if (qaErr || !QA.src) { qaGo(qaK); } else QA.play().catch(function () {}); } else QA.pause(); }
         else { qaGo(qSurah + ":1"); announce("Audio gestart"); }
         break;
       }
@@ -17104,7 +17220,7 @@ return exports;})();
       }
       case "qa-toggle": {
         if (!qaK) break;
-        if (QA.paused || qaErr) { if (qaErr || !QA.src) { QA.src = qaUrl(qaK); qaErr = false; } QA.play().catch(function () {}); } else QA.pause();
+        if (QA.paused || qaErr) { if (qaErr || !QA.src) { qaGo(qaK); } else QA.play().catch(function () {}); } else QA.pause();
         break;
       }
       case "qa-prev": { const n = qaK && qaStep(-1); if (n) qaGo(n); else announce("Dit is het eerste vers"); break; }
