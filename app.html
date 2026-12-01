@@ -1526,6 +1526,23 @@ body.jfull .reward-flyer { top: 160px; }
 .pe-stats li { background: #fff8e6; border-radius: 14px; padding: 8px 6px; display: grid; justify-items: center; box-shadow: inset 0 0 0 2px #e6cf9b; }
 .pe-ic { font-size: 1.3rem; } .pe-stats b { font-size: 1.05rem; color: #1b4332; } .pe-stats small { color: #6b5a3c; font-weight: 700; font-size: .72rem; }
 .peer-dlg .btn { margin-top: 6px; }
+/* v475: profielvenster in de nieuwe crème-stijl (.pe-new); alle tekst donker voor goede leesbaarheid */
+.pe-new .pe-ropes { display: none; }
+.pe-new { margin-top: 48px; max-width: 340px; }
+.pe-new .pe-board { padding: 56px 18px 18px; color: #1f3b2d; border: 6px solid #cdb27a; border-radius: 28px;
+  background: radial-gradient(120% 80% at 50% 0%, #fffdf6, #faf3e2 60%, #f1e6cb); box-shadow: 0 0 0 2px #fff8e6 inset, 0 0 0 3px #e7d3a0 inset, 0 18px 40px rgba(0, 0, 0, .5); }
+.pe-new .pe-x { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 1.4rem; border-color: #fff3b0; }
+.pe-new .pe-av { width: 104px; height: 104px; margin: -108px auto 6px; background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.pe-new .pe-av svg { width: 100%; height: 100%; }
+.pe-new .pe-av:not(.av-art) { background: var(--c, #2d6a4f); border-radius: 50%; border: 4px solid #cdb27a; overflow: hidden; }
+.pe-new .pe-name { background: none; box-shadow: none; padding: 0; color: #1b4332; font-size: 1.7rem; } .pe-new .pe-name em { color: #3d5a4a; opacity: 1; }
+.pe-new .pe-where, .pe-new .peer-dlg .pe-where, .peer-dlg.pe-new .pe-where { color: #1b4332; text-shadow: none; font-size: 1.05rem; font-weight: 900; margin: 6px 0 8px; }
+.peer-dlg.pe-new .pe-badges { color: #1b4332; text-shadow: none; font-size: 1rem; }
+.pe-new .pe-stats li { background: linear-gradient(180deg, #fffdf8, #f3ead6); box-shadow: inset 0 0 0 2px #e4d3a6, 0 3px 6px rgba(80, 60, 20, .12); border-radius: 16px; padding: 10px 6px; }
+.pe-new .pe-stats b { color: #1b4332; font-size: 1.15rem; } .pe-new .pe-stats small { color: #4a3d22; font-size: .8rem; }
+.pe-new .btn { color: #1b3a2a; font-weight: 900; border: 2px solid #b9996a; background: linear-gradient(180deg, #f3e6c4, #d6bd86); box-shadow: 0 3px 0 #a08450; }
+.pe-new .btn.gold { background: linear-gradient(180deg, #f3e6c4, #d6bd86); }
+.pe-new .btn.ghost { background: linear-gradient(180deg, #f8dc7a, #e4b44a); border-color: #b98a1f; box-shadow: 0 3px 0 #94690f; color: #2a1d05; }
 .acct-nick { text-align: left; margin: 6px 0 10px; padding: 10px; border-radius: 16px; background: rgba(0, 0, 0, .2); border: 2px solid rgba(240, 199, 94, .45); }
 .nick-row { display: flex; gap: 8px; align-items: stretch; } .nick-row .quiz-input { flex: 1; min-width: 0; margin: 0; } .nick-row .btn-gold-quiz { width: auto; padding: 0 16px; margin: 0; }
 .nick-help { display: block; margin: 6px 0 4px; color: #cfe8da; font-weight: 600; font-size: .78rem; line-height: 1.3; }
@@ -11008,7 +11025,7 @@ return exports;})();
   }
   function viewTests() {
     const ic = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
-    const items = [["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
+    const items = [["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["profiel", "Profielvenster (nieuw)", "Alleen kijken: de nieuwe crème look"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
     let h = '<div class="bd"><header class="bd-top"><button class="bd-ib" data-act="bd-ideas-back" aria-label="Terug naar beheer">' + ic('<path d="M15 18l-6-6 6-6"/>') + '</button><div class="bd-tt"><b>Meldingen testen</b><small>Tik om een melding te tonen</small></div><span style="width:44px"></span></header><main class="bd-m">';
     items.forEach(function (x) { h += '<button class="bd-idbtn" data-act="bd-test" data-t="' + x[0] + '"><span>' + x[1] + "<small>" + x[2] + "</small></span></button>"; });
     h += '<p class="bd-note">De melding verschijnt bovenop deze pagina. Sluit hem en je bent weer terug bij de lijst. Dit verandert niets in je voortgang.</p><p class="bd-ft">NurSpark Beheer · alleen zichtbaar voor de beheerder</p></main></div>';
@@ -16745,7 +16762,7 @@ return exports;})();
     sc.scrollTop += want - old;   /* beeld blijft op dezelfde plek staan */
   }
   function peerStat(ic, val, lab) { return '<li><span class="pe-ic" aria-hidden="true">' + ic + '</span><b>' + val + "</b><small>" + lab + "</small></li>"; }
-  function peerDialog(key) {
+  function peerDialog(key, nw) {
     const lv = P.mode, me = key === "me";
     const pe = me ? { key: "me", name: publicName(P), photo: sbUser && P.sbId === sbUser.id && !kidU13() && P.sharePhoto !== false && GOOGLE_PHOTO.test(P.photo || "") ? P.photo : "", color: P.color, av: (avOf(P) || {}).id || "", uid: meId() || P.id, land: posOf(P, lv).land, level: posOf(P, lv).level, levels: passedLevels(P, lv), xp: xpAt(P, lv), stars: starsAt(P, lv), score: scoreAt(P, lv), streak: streakOf(P), bm: badgeMask(P, lv, "master"), bg: badgeMask(P, lv, "grand"), local: !((sbUser && P.sbId === sbUser.id) || P.gid), me: true } : peerMap[key];
     if (!pe) return;
@@ -16754,7 +16771,7 @@ return exports;})();
     const tot = totalLevels(lv), land = landsFor(lv)[Math.min(pe.land, landsFor(lv).length - 1)];
     const ini = esc(String(pe.name).trim().charAt(0).toUpperCase());
     const w = document.createElement("div"); w.className = "dialog-wrap"; w.id = "peerDlg";
-    w.innerHTML = '<div class="dialog peer-dlg" role="dialog" aria-modal="true" aria-labelledby="peT"><div class="pe-ropes" aria-hidden="true"><i></i><i></i></div>' +
+    w.innerHTML = '<div class="dialog peer-dlg' + (nw ? " pe-new" : "") + '" role="dialog" aria-modal="true" aria-labelledby="peT"><div class="pe-ropes" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="pe-board"><button class="pe-x" data-d="x" aria-label="' + T("close") + '">×</button>' +
       '<div class="pe-av' + (avById(pe.av) ? " av-art" : "") + '" style="--c:' + peerColor(pe) + '" aria-hidden="true">' + (avById(pe.av) ? avSvg(avById(pe.av)) : "<span>" + ini + "</span>") + (pe.photo && !avById(pe.av) ? '<img src="' + esc(pe.photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : "") + "</div>" +
       '<h3 id="peT" class="pe-name">' + esc(pe.name) + (pe.me ? ' <em>(' + T("gb.me") + ')</em>' : "") + "</h3>" +
@@ -17825,6 +17842,7 @@ return exports;})();
         if (t === "welkom") welcomeDialog(false); else if (t === "welkomlang") { if (!imamWelcomeBack()) welcomeDialog(true); }
         else if (t === "gebed") { const nx = salNext(); if (nx) salRemDialog(nx.k, nx.at); else salRemDialog("dhuhr", 13 * 60); }
         else if (t === "jummah") jummahDialog(true, true);
+        else if (t === "profiel") peerDialog("me", true);
         else if (t === "streak") remindBanner(true);
         else if (t === "nurplay") nurPlayNewsDialog();
         else if (t === "feedback") feedbackNewsDialog();
