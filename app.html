@@ -13485,12 +13485,16 @@ return exports;})();
   }
   function rkFit(w) {
     const c = w.querySelector(".rk-fit"), svg = c && c.querySelector(".rk-bg"); if (!c || !svg) return;
+    const cc = c.querySelector(".rk-c"); if (cc) { cc.style.paddingTop = ""; cc.style.paddingBottom = ""; }
     c.style.width = "";
     for (let i = 0; i < 3; i++) {
       const W0 = c.clientWidth, H0 = c.offsetHeight, lim = window.innerHeight * 0.92;
       if (H0 > lim && W0 > 230) c.style.width = Math.max(230, W0 * lim / H0) + "px"; else break;
     }
-    const W = c.clientWidth || 1, Hp = c.offsetHeight, H = Math.max(Hp * 300 / W, 150);
+    const W = c.clientWidth || 1, Hmin = RK_TOP[RK_TOP.length - 1][1] + 38 + 70;   /* minstens zo hoog dat de boog onderaan netjes rond blijft */
+    let Hp = c.offsetHeight;
+    if (Hp * 300 / W < Hmin && cc) { const ex = Hmin * W / 300 - Hp; cc.style.paddingTop = "calc(10cqw + " + (ex / 2).toFixed(1) + "px)"; cc.style.paddingBottom = "calc(11cqw + " + (ex / 2).toFixed(1) + "px)"; Hp = c.offsetHeight; }
+    const H = Math.max(Hp * 300 / W, Hmin);
     svg.setAttribute("viewBox", "0 0 300 " + H.toFixed(1));
     const d = rkArch(H);
     [].forEach.call(svg.querySelectorAll(".rk-p"), function (el) { el.setAttribute("d", d); });
