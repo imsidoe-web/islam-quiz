@@ -17513,7 +17513,7 @@ return exports;})();
       case "hub": play("click"); screen = "hub"; render(); break;
       case "play": play("click"); screen = "play"; render(); break;
       case "play-game": openPlayGame(el.dataset.id); break;
-      case "klas": play("click"); try { sessionStorage.setItem("iq-from-klas", "1"); } catch (e) {} location.href = "/klas/"; break;
+      case "klas": play("click"); try { sessionStorage.setItem("iq-from-klas", "1"); } catch (e) {} location.href = "/halaqa/"; break;
       case "maktabah": if (!mkOwner()) break; play("click"); screen = "maktabah"; render(); break;
       case "lab": case "lab-new": case "lab-open": case "lab-join": case "lab-role": case "lab-add-les": case "lab-add-q": case "lab-del": case "lab-del-room": case "lab-copy": case "lab-quiz": case "lab-ans": case "lab-next": case "lab-back": labAction(act, el); break;
       case "fout": play("click"); screen = "fout"; render(); break;
