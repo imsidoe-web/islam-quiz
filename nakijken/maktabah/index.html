@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>NurSpark – Maktabah: nakijken van hadith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF7EE;--paper:#FFFFFF;--ink:#1F2A24;--muted:#5A6660;--line:#E3DCCB;--green:#1E4D3A;--green-2:#2C6B52;--gold:#A97B1F;--gold-soft:#F3E7C8;--g-bg:#E7F3EA;--r-bg:#FBE4E1;--focus:#0B5FFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0;color:var(--green);line-height:1.25}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--green);color:#fff;padding:22px 16px}
+header .wrap{padding-bottom:0}
+header h1{color:#fff;font-size:1.5rem}
+header p{margin:6px 0 0;color:#e9dfc2;font-size:.95rem}
+.box{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box h2{font-size:1.2rem;margin-bottom:8px}
+.box ol,.box ul{margin:6px 0 0;padding-left:22px}
+.box li{margin:4px 0}
+.tema{margin:26px 0 8px;font-size:1.3rem}
+.hd{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.hd .ref{font-weight:800;color:var(--green)}
+.hd .zin{margin:6px 0 10px}
+.ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.35rem;line-height:2;text-align:right;direction:rtl;background:var(--gold-soft);border-radius:10px;padding:8px 14px;margin:8px 0}
+.kop{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:700;color:var(--green-2)}
+.keten{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--muted);font-size:1.05rem;line-height:1.9;margin-top:6px}
+.kies{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px;border:0;padding:0}
+.kies legend{font-weight:700;margin-bottom:6px;padding:0}
+.kies label{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;background:#fff}
+.kies input{width:20px;height:20px;accent-color:var(--green)}
+.kies label:has(input:checked){border-color:var(--green);background:var(--g-bg)}
+.kies label.nee:has(input:checked){border-color:#9B1C1C;background:var(--r-bg)}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.hint{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+.melding{padding:10px 14px;border-radius:10px;background:var(--gold-soft);font-weight:700}
+.balk{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--gold);padding:10px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.balk .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tel{font-weight:800;color:var(--green)}
+button.knop{font:inherit;font-weight:800;padding:12px 18px;border-radius:12px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+button.knop.licht{background:#fff;color:var(--green)}
+.acties{display:flex;gap:10px;flex-wrap:wrap}
+#uitkomst{display:none;margin:18px 0}
+#uitkomst textarea{min-height:200px;font-size:.95rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Maktabah: nakijken van hadith</h1>
+  <p>NurSpark · Al-Maktabah al-Mutaqaddimah</p>
+</div></header>
+<main class="wrap">
+
+<section class="box" aria-labelledby="w">
+  <h2 id="w">As-salaamu ‘alaykum, dank dat u wilt meekijken</h2>
+  <p>NurSpark is een gratis app. In het onderdeel Maktabah staan hadith uit Sahih al-Bukhari en Sahih Muslim, gerangschikt per onderwerp. Voordat dit voor anderen opengaat, vragen wij u eenmalig om te kijken of het klopt. Het duurt ongeveer 10 minuten.</p>
+  <h3 style="font-size:1.05rem;margin-top:10px">Wat u doet</h3>
+  <ol>
+    <li>Lees per hadith de Arabische tekst en de Nederlandse zin eronder.</li>
+    <li>Kies <b>Ja</b> als het klopt: de hadith past bij het onderwerp en de Nederlandse zin is goed.</li>
+    <li>Kies <b>Nee</b> als er iets niet klopt, en schrijf kort wat er anders moet.</li>
+    <li>Beantwoord onderaan de laatste vraag over de geleerden.</li>
+    <li>Druk op <b>Verstuur via WhatsApp</b>. Uw antwoord staat dan klaar om te versturen.</li>
+  </ol>
+  <p class="hint">U hoeft niet in één keer klaar te zijn. Uw keuzes blijven bewaard op dit toestel. De Arabische tekst is de volledige tekst uit het boek. De keten van overleveraars (Isnad) staat ingeklapt: klik op “Keten tonen” om hem te zien.</p>
+</section>
+
+<div class="box">
+  <label for="naam"><b>Uw naam</b> (zodat wij weten van wie het antwoord is)</label>
+  <input type="text" id="naam" autocomplete="name">
+</div>
+
+<div id="lijst" aria-live="polite"><p class="melding">De hadith worden opgehaald…</p></div>
+
+<section class="box" aria-labelledby="gl">
+  <h2 id="gl">Laatste vraag: de geleerden voor de beoordeling</h2>
+  <p>Bij elke hadith tonen wij of hij authentiek is. Wij gebruiken alleen de beoordeling van de volgende geleerden. Bij Bukhari en Muslim staat er: “Sahih, opgenomen in Sahih al-Bukhari / Sahih Muslim”.</p>
+  <ul>
+    <li>Imam al-Bukhari en Imam Muslim (in hun eigen boeken)</li>
+    <li>Imam at-Tirmidhi</li>
+    <li>Imam an-Nawawi</li>
+    <li>Ibn Hajar al-‘Asqalani</li>
+    <li>Hanafi-geleerden, zoals az-Zayla‘i, al-‘Ayni en Zafar Ahmad ‘Uthmani</li>
+  </ul>
+  <p class="hint">De basis van de app is Ahl as-Sunnah wal-Jama‘ah, met Hanafi als basis.</p>
+  <fieldset class="kies" id="f-gl">
+    <legend>Bent u akkoord met deze lijst?</legend>
+    <label><input type="radio" name="gl" value="Ja"> Ja</label>
+    <label class="nee"><input type="radio" name="gl" value="Nee"> Nee</label>
+  </fieldset>
+  <label for="gl-op"><b>Ontbreekt er iemand, of hoort iemand er niet bij?</b> (niet verplicht)</label>
+  <textarea id="gl-op"></textarea>
+</section>
+
+<section class="box" aria-labelledby="ov">
+  <h2 id="ov">Nog iets wat u wilt zeggen?</h2>
+  <textarea id="alg" aria-labelledby="ov"></textarea>
+</section>
+
+<div id="uitkomst" class="box" role="region" aria-label="Uw antwoord">
+  <h2>Uw antwoord</h2>
+  <p>WhatsApp werd geopend. Als dat niet gelukt is, kopieert u de tekst hieronder en plakt u die in een bericht aan de afzender van deze link.</p>
+  <textarea id="uit" readonly aria-label="Antwoord als tekst"></textarea>
+  <div class="acties" style="margin-top:10px"><button type="button" class="knop licht" id="kopieer">Kopieer de tekst</button></div>
+</div>
+
+</main>
+
+<div class="balk"><div class="in">
+  <span class="tel" id="tel" aria-live="polite"></span>
+  <span class="acties"><button type="button" class="knop" id="stuur">Verstuur via WhatsApp</button></span>
+</div></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "mk-nakijken-v1";
+  /* [boek, nummer, nederlandse zin, aantal woorden van de keten] */
+  var TEMA = [
+    { t: "Niyyah (intentie)", l: [
+      ["bukhari", 1, "Daden worden beoordeeld naar de intentie. De Hijrah is het voorbeeld.", 58],
+      ["muslim", 4927, "Dezelfde hadith van ‘Umar over intentie en Hijrah.", 35] ] },
+    { t: "Wudhu", l: [
+      ["bukhari", 135, "Het gebed van wie Hadath heeft wordt niet aanvaard tot hij Wudhu doet.", 30],
+      ["bukhari", 159, "‘Uthman laat zien hoe de Profeet ﷺ de Wudhu deed.", 26],
+      ["muslim", 534, "Reinheid is de helft van het geloof.", 33],
+      ["muslim", 540, "‘Uthman over een goede Wudhu en het vergeven van zonden tussen twee gebeden.", 36] ] },
+    { t: "Salah", l: [
+      ["bukhari", 8, "De Islam is gebouwd op vijf pijlers, waaronder de Salah.", 33],
+      ["bukhari", 528, "De vijf gebeden zijn als een rivier voor je deur waarin je vijf keer per dag baadt.", 35],
+      ["muslim", 1523, "Dezelfde vergelijking met de rivier, overgeleverd door Jabir.", 35],
+      ["muslim", 550, "De vijf gebeden en vrijdag tot vrijdag zijn een boetedoening als grote zonden worden vermeden.", 46] ] },
+    { t: "Ouders", l: [
+      ["bukhari", 5971, "Wie verdient mijn beste behandeling? Je moeder.", 24],
+      ["muslim", 6500, "Moeder, moeder, moeder, en daarna je vader.", 26],
+      ["muslim", 6501, "Moeder, dan je vader, dan je naaste verwanten.", 23] ] },
+    { t: "Geduld (Sabr)", l: [
+      ["bukhari", 1469, "Wie geduldig blijft, maakt Allah geduldig. Niemand kreeg iets beters dan geduld.", 24],
+      ["muslim", 7500, "Alles is goed voor de gelovige: dankbaar bij voorspoed, geduldig bij tegenspoed.", 39] ] }
+  ];
+  var BOEK = { bukhari: "Sahih al-Bukhari", muslim: "Sahih Muslim" };
+  var ALLE = [];
+  TEMA.forEach(function (t) { t.l.forEach(function (h) { ALLE.push({ tema: t.t, b: h[0], n: h[1], zin: h[2], k: h[3] }); }); });
+
+  var S = { naam: "", gl: "", glop: "", alg: "", h: {} };
+  try { var o = JSON.parse(localStorage.getItem(KEY) || "{}"); if (o && typeof o === "object") S = Object.assign(S, o); if (!S.h) S.h = {}; } catch (e) {}
+  function bewaar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function tel() {
+    var n = 0; ALLE.forEach(function (h, i) { if (S.h[i] && S.h[i].k) n++; });
+    $("tel").textContent = n + " van " + ALLE.length + " hadith beantwoord";
+  }
+
+  function kaart(h, i, hd) {
+    var box = el("article", "hd"); box.setAttribute("aria-labelledby", "r" + i);
+    var ref = el("div", "ref", BOEK[h.b] + ", nr. " + h.n); ref.id = "r" + i; box.appendChild(ref);
+    if (h.b === "muslim") box.appendChild(el("p", "hint", "Het nummer volgt onze gegevens en kan afwijken van Sunnah.com."));
+    box.appendChild(el("p", "zin", "Nederlandse zin: " + h.zin));
+    if (hd && hd.text) {
+      var tk = String(hd.text).split(/\s+/).filter(Boolean);
+      if (h.k > 0 && h.k < tk.length) {
+        var d = el("details"); d.appendChild(el("summary", "", "Keten van overleveraars (Isnad) tonen"));
+        d.appendChild(el("div", "keten", tk.slice(0, h.k).join(" "))); box.appendChild(d);
+        box.appendChild(el("div", "kop", "De hadith (Matn)"));
+        var a = el("div", "ar", tk.slice(h.k).join(" ")); a.lang = "ar"; a.dir = "rtl"; box.appendChild(a);
+      } else {
+        box.appendChild(el("div", "kop", "Volledige tekst"));
+        var a2 = el("div", "ar", hd.text); a2.lang = "ar"; a2.dir = "rtl"; box.appendChild(a2);
+      }
+    } else box.appendChild(el("p", "melding", "De Arabische tekst kon niet worden opgehaald. Probeer het later opnieuw."));
+    var fs = el("fieldset", "kies"); fs.appendChild(el("legend", "", "Klopt dit? (de hadith past bij het onderwerp én de Nederlandse zin is goed)"));
+    [["Ja", ""], ["Nee", "nee"]].forEach(function (x) {
+      var lb = el("label", x[1]), inp = document.createElement("input"); inp.type = "radio"; inp.name = "h" + i; inp.value = x[0];
+      if (S.h[i] && S.h[i].k === x[0]) inp.checked = true;
+      inp.addEventListener("change", function () { S.h[i] = S.h[i] || {}; S.h[i].k = x[0]; bewaar(); tel(); });
+      lb.appendChild(inp); lb.appendChild(document.createTextNode(" " + x[0])); fs.appendChild(lb);
+    });
+    box.appendChild(fs);
+    var lab = el("label", "", "Opmerking (bij Nee: wat moet er anders?)"); lab.setAttribute("for", "o" + i); lab.style.fontWeight = "700"; box.appendChild(lab);
+    var ta = document.createElement("textarea"); ta.id = "o" + i; ta.value = (S.h[i] && S.h[i].o) || "";
+    ta.addEventListener("input", function () { S.h[i] = S.h[i] || {}; S.h[i].o = ta.value; bewaar(); });
+    box.appendChild(ta);
+    return box;
+  }
+
+  function bouw(data) {
+    var lijst = $("lijst"); lijst.textContent = "";
+    var i = 0;
+    TEMA.forEach(function (t) {
+      lijst.appendChild(el("h2", "tema", t.t));
+      t.l.forEach(function () { lijst.appendChild(kaart(ALLE[i], i, data[i])); i++; });
+    });
+    tel();
+  }
+
+  Promise.all(ALLE.map(function (h) {
+    return fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-" + h.b + "/" + h.n + ".json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.hadiths && d.hadiths[0] ? d.hadiths[0] : null; })
+      .catch(function () { return null; });
+  })).then(bouw);
+
+  /* vaste velden */
+  $("naam").value = S.naam || ""; $("naam").addEventListener("input", function () { S.naam = $("naam").value; bewaar(); });
+  $("gl-op").value = S.glop || ""; $("gl-op").addEventListener("input", function () { S.glop = $("gl-op").value; bewaar(); });
+  $("alg").value = S.alg || ""; $("alg").addEventListener("input", function () { S.alg = $("alg").value; bewaar(); });
+  document.querySelectorAll("input[name=gl]").forEach(function (r) {
+    if (S.gl === r.value) r.checked = true;
+    r.addEventListener("change", function () { S.gl = r.value; bewaar(); });
+  });
+
+  function tekst() {
+    var r = ["NAKIJKEN MAKTABAH (NurSpark)", "Van: " + (S.naam || "(naam niet ingevuld)"), ""];
+    var vorig = "";
+    ALLE.forEach(function (h, i) {
+      if (h.tema !== vorig) { r.push(h.tema.toUpperCase()); vorig = h.tema; }
+      var a = S.h[i] || {};
+      r.push("- " + BOEK[h.b] + " " + h.n + ": " + (a.k || "niet beantwoord") + (a.o ? " (" + a.o.replace(/\s+/g, " ").trim() + ")" : ""));
+    });
+    r.push("", "LIJST VAN GELEERDEN VOOR DE BEOORDELING: " + (S.gl || "niet beantwoord") + (S.glop ? " (" + S.glop.replace(/\s+/g, " ").trim() + ")" : ""));
+    if (S.alg && S.alg.trim()) r.push("", "OPMERKING: " + S.alg.replace(/\s+/g, " ").trim());
+    return r.join("\n");
+  }
+
+  $("stuur").addEventListener("click", function () {
+    var open = ALLE.filter(function (h, i) { return !(S.h[i] && S.h[i].k); }).length;
+    if (open && !window.confirm(open + " hadith zijn nog niet beantwoord. Toch versturen?")) return;
+    var t = tekst(); $("uit").value = t; $("uitkomst").style.display = "block";
+    window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
+    $("uitkomst").scrollIntoView({ block: "center" });
+  });
+  $("kopieer").addEventListener("click", function () {
+    var u = $("uit"); u.select();
+    try { (navigator.clipboard ? navigator.clipboard.writeText(u.value) : Promise.reject()).then(function () { $("kopieer").textContent = "Gekopieerd"; }, function () { document.execCommand("copy"); $("kopieer").textContent = "Gekopieerd"; }); }
+    catch (e) { try { document.execCommand("copy"); $("kopieer").textContent = "Gekopieerd"; } catch (e2) {} }
+  });
+})();
+</script>
+</body>
+</html>
