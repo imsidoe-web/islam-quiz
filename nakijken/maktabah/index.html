@@ -70,7 +70,7 @@ button.knop.licht{background:#fff;color:var(--green)}
     <li>Beantwoord onderaan de laatste vraag over de geleerden.</li>
     <li>Druk op <b>Verstuur via WhatsApp</b>. Uw antwoord staat dan klaar om te versturen.</li>
   </ol>
-  <p class="hint">U hoeft niet in één keer klaar te zijn. Uw keuzes blijven bewaard op dit toestel. De Arabische tekst is de volledige tekst uit het boek. De keten van overleveraars (Isnad) staat ingeklapt: klik op “Keten tonen” om hem te zien.</p>
+  <p class="hint">U hoeft niet in één keer klaar te zijn. Uw keuzes blijven bewaard op dit toestel. De Arabische tekst komt van Sunnah.com. De keten van overleveraars (Isnad) staat ingeklapt: klik op “Keten tonen” om hem te zien.</p>
 </section>
 
 <div class="box">
@@ -122,29 +122,26 @@ button.knop.licht{background:#fff;color:var(--green)}
 <script>
 (function () {
   "use strict";
-  var KEY = "mk-nakijken-v1";
+  var KEY = "mk-nakijken-v2";
   /* [boek, nummer, nederlandse zin, aantal woorden van de keten] */
   var TEMA = [
     { t: "Niyyah (intentie)", l: [
-      ["bukhari", 1, "Daden worden beoordeeld naar de intentie. De Hijrah is het voorbeeld.", 58],
-      ["muslim", 4927, "Dezelfde hadith van ‘Umar over intentie en Hijrah.", 35] ] },
+      ["bukhari", "1", "Daden worden beoordeeld naar de intentie. De Hijrah is het voorbeeld.", 48] ] },
     { t: "Wudhu", l: [
-      ["bukhari", 135, "Het gebed van wie Hadath heeft wordt niet aanvaard tot hij Wudhu doet.", 30],
-      ["bukhari", 159, "‘Uthman laat zien hoe de Profeet ﷺ de Wudhu deed.", 26],
-      ["muslim", 534, "Reinheid is de helft van het geloof.", 33],
-      ["muslim", 540, "‘Uthman over een goede Wudhu en het vergeven van zonden tussen twee gebeden.", 36] ] },
+      ["bukhari", "135", "Het gebed van wie Hadath heeft wordt niet aanvaard tot hij Wudhu doet.", 29],
+      ["bukhari", "159", "‘Uthman laat zien hoe de Profeet ﷺ de Wudhu deed.", 26],
+      ["muslim", "223", "Reinheid is de helft van het geloof.", 31],
+      ["muslim", "227a", "‘Uthman over een goede Wudhu en het vergeven van zonden tussen twee gebeden.", 36] ] },
     { t: "Salah", l: [
-      ["bukhari", 8, "De Islam is gebouwd op vijf pijlers, waaronder de Salah.", 33],
-      ["bukhari", 528, "De vijf gebeden zijn als een rivier voor je deur waarin je vijf keer per dag baadt.", 35],
-      ["muslim", 1523, "Dezelfde vergelijking met de rivier, overgeleverd door Jabir.", 35],
-      ["muslim", 550, "De vijf gebeden en vrijdag tot vrijdag zijn een boetedoening als grote zonden worden vermeden.", 46] ] },
+      ["bukhari", "8", "De Islam is gebouwd op vijf pijlers, waaronder de Salah.", 32],
+      ["bukhari", "528", "De vijf gebeden zijn als een rivier voor je deur waarin je vijf keer per dag baadt.", 35],
+      ["muslim", "668", "Dezelfde vergelijking met de rivier, overgeleverd door Jabir.", 33],
+      ["muslim", "233a", "De vijf gebeden en vrijdag tot vrijdag zijn een boetedoening als grote zonden worden vermeden.", 44] ] },
     { t: "Ouders", l: [
-      ["bukhari", 5971, "Wie verdient mijn beste behandeling? Je moeder.", 24],
-      ["muslim", 6500, "Moeder, moeder, moeder, en daarna je vader.", 26],
-      ["muslim", 6501, "Moeder, dan je vader, dan je naaste verwanten.", 23] ] },
+      ["bukhari", "5971", "Wie verdient mijn beste behandeling? Je moeder.", 24] ] },
     { t: "Geduld (Sabr)", l: [
-      ["bukhari", 1469, "Wie geduldig blijft, maakt Allah geduldig. Niemand kreeg iets beters dan geduld.", 24],
-      ["muslim", 7500, "Alles is goed voor de gelovige: dankbaar bij voorspoed, geduldig bij tegenspoed.", 39] ] }
+      ["bukhari", "1469", "Wie geduldig blijft, maakt Allah geduldig. Niemand kreeg iets beters dan geduld.", 24],
+      ["muslim", "2999", "Alles is goed voor de gelovige: dankbaar bij voorspoed, geduldig bij tegenspoed.", 37] ] }
   ];
   var BOEK = { bukhari: "Sahih al-Bukhari", muslim: "Sahih Muslim" };
   var ALLE = [];
@@ -164,7 +161,7 @@ button.knop.licht{background:#fff;color:var(--green)}
   function kaart(h, i, hd) {
     var box = el("article", "hd"); box.setAttribute("aria-labelledby", "r" + i);
     var ref = el("div", "ref", BOEK[h.b] + ", nr. " + h.n); ref.id = "r" + i; box.appendChild(ref);
-    if (h.b === "muslim") box.appendChild(el("p", "hint", "Het nummer volgt onze gegevens en kan afwijken van Sunnah.com."));
+    box.appendChild(el("p", "hint", "Nummering en Arabische tekst: Sunnah.com."));
     box.appendChild(el("p", "zin", "Nederlandse zin: " + h.zin));
     if (hd && hd.text) {
       var tk = String(hd.text).split(/\s+/).filter(Boolean);
@@ -203,12 +200,13 @@ button.knop.licht{background:#fff;color:var(--green)}
     tel();
   }
 
-  Promise.all(ALLE.map(function (h) {
-    return fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-" + h.b + "/" + h.n + ".json")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { return d && d.hadiths && d.hadiths[0] ? d.hadiths[0] : null; })
-      .catch(function () { return null; });
-  })).then(bouw);
+  fetch("/api/hadith?refs=" + encodeURIComponent(ALLE.map(function (h) { return h.b + ":" + h.n; }).join(",")))
+    .then(function (r) { return r.ok ? r.json() : { data: [] }; })
+    .catch(function () { return { data: [] }; })
+    .then(function (j) {
+      var m = {}; (j.data || []).forEach(function (h) { m[h.collection + ":" + h.hadithNumber] = h; });
+      bouw(ALLE.map(function (h) { return m[h.b + ":" + h.n] || null; }));
+    });
 
   /* vaste velden */
   $("naam").value = S.naam || ""; $("naam").addEventListener("input", function () { S.naam = $("naam").value; bewaar(); });
