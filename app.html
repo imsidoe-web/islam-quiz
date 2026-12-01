@@ -3616,6 +3616,50 @@ html[data-nur-theme="light"] .dash.nd .nd-theme .moon { display: block; }
 .dash.nd .nd-nav svg { width: 22px; height: 22px; stroke: var(--gold); }
 .dash.nd .nd-nav button[aria-current] { color: var(--gold-text); }
 .dash.nd .nd-nav button[aria-current]::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); margin-top: 1px; }
+/* ── nw: nieuw startscherm (4 slides). Alleen onder .dash.nd.nw; met ?oud=1 blijft het oude startscherm. ── */
+body.dashfull:has(.dash.nw) { background: #101513; color: #F4EFE6; }
+html[data-nur-theme="light"] body.dashfull:has(.dash.nw) { background: #FAF6EE; color: #1A211E; }
+html[data-nur-theme="light"]:has(.dash.nw) { background: #FAF6EE; }
+.dash.nd.nw { --card: #1B2320; --line: #34423B; --edge: #5C7068; --gold: #E5B232; --gold-text: #E5B232; --ink: #111613; --text: #F4EFE6; --muted: #B4BCB6; --soft: rgba(229, 178, 50, .14); --track: #2F3B35; --emer: #28A47B; --bgp: #101513; --card2: #243029; --grnbg: #173A2E; --chip: #8EDDBE; --goldedge: #9A7516; --navbg: #2C2A16; --nd-nav: #1B2320; font-size: 15px; gap: 8px; }
+html[data-nur-theme="light"] .dash.nd.nw { --card: #F0E8D8; --line: #D3C5A0; --edge: #8E7B4E; --gold: #D9A426; --gold-text: #7A5710; --ink: #1A211E; --text: #1A211E; --muted: #4A524D; --soft: rgba(217, 164, 38, .16); --track: #DDD0B0; --emer: #156B52; --bgp: #FAF6EE; --card2: #E8DCC0; --grnbg: #D3E6DB; --chip: #156B52; --goldedge: #8F6A12; --navbg: #D3E6DB; --nd-nav: #F0E8D8; }
+.dash.nw .nw { display: flex; flex-direction: column; gap: 8px; }
+.dash.nw .nw-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.dash.nw .nw-tab { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; padding: 5px 2px; border-radius: 12px; border: 2px solid var(--edge); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.dash.nw .nw-tab[aria-selected="true"] { background: var(--emer); border-color: var(--emer); color: var(--bgp); }
+.dash.nw .nw-vp { overflow: hidden; border-radius: 14px; transition: height .3s ease; }
+.dash.nw .nw-tr { display: flex; align-items: flex-start; transition: transform .35s ease; touch-action: pan-y; }
+.dash.nw .nw-sl { flex: 0 0 100%; min-width: 0; display: flex; align-self: flex-start; }
+.dash.nw .nw-card { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 10px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--emer) 35%, var(--line)); background: linear-gradient(170deg, color-mix(in srgb, var(--emer) 26%, var(--card)) 0%, color-mix(in srgb, var(--emer) 10%, var(--card)) 45%, var(--card) 85%); color: var(--text); }
+.dash.nw .nw-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dash.nw .nw-hd h2 { margin: 0; font-family: inherit; font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: 0; }
+.dash.nw .nw-chip { min-width: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--grnbg); color: var(--chip); }
+.dash.nw .nw-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; }
+.dash.nw .nw-row b { font-size: 16px; font-weight: 700; }
+.dash.nw .nw-row span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dash.nw .nw-bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.dash.nw .nw-bar i { display: block; height: 100%; background: var(--emer); border-radius: 4px; }
+.dash.nw .nw-sm { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.dash.nw .nw-tx { margin: 0; font-size: 14.5px; color: var(--muted); }
+.dash.nw .nw-verse { background: color-mix(in srgb, var(--bgp) 55%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.dash.nw .nw-verse p { margin: 3px 0 2px; font-size: 14.5px; line-height: 1.4; }
+.dash.nw .nw-link { appearance: none; background: none; border: 0; padding: 4px 0; font-size: 14px; font-weight: 700; color: var(--gold-text); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.dash.nw .nw-route { display: block; }
+.dash.nw .nw-wheelrow { display: flex; align-items: center; gap: 14px; }
+.dash.nw .nw-wheel { flex: none; }
+.dash.nw .nw-gold { appearance: none; width: 100%; min-height: 52px; border: 0; border-bottom: 4px solid var(--goldedge); border-radius: 14px; background: var(--gold); color: var(--ink); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.dash.nw .nw-gold:active { transform: translateY(2px); border-bottom-width: 2px; }
+.dash.nw .nw-ctl { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dash.nw .nw-arrow { appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--edge); background: var(--card); color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.dash.nw .nw-cnt { flex: 1; text-align: center; font-size: 16px; font-weight: 700; color: var(--text); }
+.dash.nd.nw .nd-tile { border-width: 2px; border-color: var(--edge); }
+.dash.nd.nw .nd-strip, .dash.nd.nw .nd-prayers { border-width: 1px; border-color: var(--line); }
+.dash.nd.nw .nd-btn { background: var(--gold); border: 0; border-bottom: 4px solid var(--goldedge); box-shadow: none; color: var(--ink); }
+.dash.nd.nw .nd-nav { background: var(--card); border-top: 2px solid var(--edge); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.dash.nd.nw .nd-nav button { color: var(--text); font-size: 12.5px; font-weight: 600; min-height: 56px; }
+.dash.nd.nw .nd-nav svg { stroke: currentColor; width: 24px; height: 24px; }
+.dash.nd.nw .nd-nav button[aria-current] { color: var(--gold-text); background: var(--navbg); box-shadow: inset 0 3px 0 var(--gold); }
+.dash.nd.nw .nd-nav button[aria-current]::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .dash.nw .nw-tr, .dash.nw .nw-vp { transition: none; } }
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
@@ -8885,8 +8929,98 @@ return exports;})();
       '<button type="button" data-act="board">' + I('<path d="M5 20V11M12 20V4M19 20v-6"/>') + "<span>" + T("dash.score") + "</span></button>" +
       '<button type="button" data-act="bazaar">' + I('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>') + "<span>" + T("dash.bazaar") + "</span></button></nav>";
   }
+  /* ── nw: nieuw startscherm met 4 slides (Reis, Dagboek, Halaqa, Wiel). Alleen op de preview; ?oud=1 toont het oude startscherm. ── */
+  (function () {
+    const D = {
+      nl: { "nw.tab.reis": "Reis", "nw.tab.dag": "Dagboek", "nw.tab.hal": "Halaqa", "nw.tab.wiel": "Wiel", "nw.of": "{n} van {t}", "nw.play": "Speel level {n}", "nw.last": "Verder waar je was", "nw.verses": "{n} van 6.236 verzen", "nw.refl": "Reflecteer", "nw.votd": "Vers van de dag", "nw.read": "Lees vers", "nw.hal.x": "Speel samen met je klas of gezin. Maak een leerkring en leer samen.", "nw.hal.btn": "Open Halaqa Spark", "nw.hal.chip": "Leerkring", "nw.rad.x": "Elke dag één draai. Geen inzet, je ontdekt alleen iets nieuws.", "nw.rad.left": "Nog {n} draaien vandaag", "nw.rad.btn": "Draai nu", "nw.prev": "Vorige slide", "nw.next": "Volgende slide", "nw.nav": "Onderdelen van je startscherm" },
+      en: { "nw.tab.reis": "Journey", "nw.tab.dag": "Journal", "nw.tab.hal": "Halaqa", "nw.tab.wiel": "Wheel", "nw.of": "{n} of {t}", "nw.play": "Play level {n}", "nw.last": "Where you left off", "nw.verses": "{n} of 6,236 verses", "nw.refl": "Reflect", "nw.votd": "Verse of the day", "nw.read": "Read verse", "nw.hal.x": "Play together with your class or family. Start a learning circle and learn together.", "nw.hal.btn": "Open Halaqa Spark", "nw.hal.chip": "Learning circle", "nw.rad.x": "One spin a day. No stakes, you just discover something new.", "nw.rad.left": "{n} spins left today", "nw.rad.btn": "Spin now", "nw.prev": "Previous slide", "nw.next": "Next slide", "nw.nav": "Parts of your home screen" },
+      tr: { "nw.tab.reis": "Yolculuk", "nw.tab.dag": "Günlük", "nw.tab.hal": "Halaqa", "nw.tab.wiel": "Çark", "nw.of": "{n} / {t}", "nw.play": "{n}. seviyeyi oyna", "nw.last": "Kaldığın yer", "nw.verses": "6.236 ayetten {n}", "nw.refl": "Düşün", "nw.votd": "Günün ayeti", "nw.read": "Ayeti oku", "nw.hal.x": "Sınıfınla veya ailenle birlikte oyna. Bir öğrenme halkası kur ve birlikte öğren.", "nw.hal.btn": "Halaqa Spark’ı aç", "nw.hal.chip": "Öğrenme halkası", "nw.rad.x": "Günde bir çevirme. Bahis yok, sadece yeni bir şey keşfedersin.", "nw.rad.left": "Bugün {n} çevirme hakkın var", "nw.rad.btn": "Şimdi çevir", "nw.prev": "Önceki", "nw.next": "Sonraki", "nw.nav": "Ana ekranın bölümleri" }
+    };
+    ["nl", "en", "tr"].forEach(function (l) { if (typeof TXT !== "undefined" && TXT[l]) Object.assign(TXT[l], D[l]); });
+  })();
+  let nwI = 0;
+  const NW_IC = {
+    reis: '<path d="M9 4 3 6.5v13L9 17m0-13 6 2.5M9 4v13m6-10.5L21 4v13l-6 2.5m0-13v13"/>',
+    dag: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H18a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.5.5H6a2 2 0 0 1-2-2z"/><path d="M8 8h8M8 12h6"/>',
+    hal: '<circle cx="9" cy="8" r="3"/><path d="M3 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1"/><path d="M16 5a3 3 0 0 1 0 6M21 19v-1a4 4 0 0 0-3-3.9"/>',
+    wiel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.5 4.5M13.5 13.5 18 18M18 6l-4.5 4.5M10.5 13.5 6 18"/>'
+  };
+  function nwSvg(p, sz) { return '<svg viewBox="0 0 24 24" width="' + (sz || 22) + '" height="' + (sz || 22) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + "</svg>"; }
+  function nwRoute(cur, n) {
+    const start = Math.max(1, Math.min(cur - 2, n - 3)), end = Math.min(n, start + 3), k = end - start + 1;
+    const xAt = function (i) { return k > 1 ? 28 + (213 / (k - 1)) * i : 120; };
+    let s = '<svg class="nw-route" viewBox="0 0 320 56" width="100%" aria-hidden="true" focusable="false"><path d="M28 28H292" stroke="var(--track)" stroke-width="6" stroke-linecap="round"/>';
+    if (cur - start > 0) s += '<path d="M28 28H' + xAt(cur - start).toFixed(1) + '" stroke="var(--emer)" stroke-width="6" stroke-linecap="round"/>';
+    for (let i = 0; i < k; i++) {
+      const num = start + i, x = xAt(i).toFixed(1);
+      if (num < cur) s += '<circle cx="' + x + '" cy="28" r="15" fill="var(--emer)"/><text x="' + x + '" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bgp)">' + num + "</text>";
+      else if (num === cur) s += '<circle cx="' + x + '" cy="28" r="18" fill="var(--gold)" stroke="var(--text)" stroke-width="2"/><text x="' + x + '" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">' + num + "</text>";
+      else s += '<circle cx="' + x + '" cy="28" r="15" fill="var(--card2)" stroke="var(--edge)" stroke-width="1.5"/><text x="' + x + '" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">' + num + "</text>";
+    }
+    return s + '<rect x="277" y="12" width="32" height="32" rx="7" fill="var(--card2)" stroke="var(--gold)" stroke-width="2"/><path d="M277 25H309" stroke="var(--gold)" stroke-width="2"/><rect x="289" y="24" width="8" height="8" rx="2" fill="var(--gold)"/></svg>';
+  }
+  function nwDagboek() {
+    const seen = kdGet(); let ls = 0; try { ls = parseInt(localStorage.getItem("nspark_kd_lasts") || "0", 10); } catch (e) {}
+    let s = ls >= 1 && ls <= 114 ? ls : 1;
+    if (ls && (seen[s] || 0) >= Q_N[s - 1] && s < 114) s = s + 1;
+    const n = Q_N[s - 1], l = Math.min(seen[s] || 0, n); let tot = 0;
+    for (let i = 1; i <= 114; i++) tot += Math.min(seen[i] || 0, Q_N[i - 1] || 0);
+    return { s: s, n: n, l: l, tot: tot };
+  }
+  function nwVerse() {
+    const v = dvPick(), s = v[0], a = v[1]; let nl = "";
+    if (!KT[s]) { ktLoad(s); nl = T("dv.load"); } else { const vs = KT[s][a - 1] || ["", ""]; nl = vs[1] || ""; }
+    if (nl.length > 130) nl = nl.slice(0, 127).replace(/\s+\S*$/, "") + "…";
+    return { ref: T("dv.surah") + " " + Q_TR[s - 1] + " • " + s + ":" + a, nl: nl };
+  }
+  function nwSlidesHtml(x) {
+    const st = x.st, cur = x.cur, pct = x.pct, dg = nwDagboek(), vd = nwVerse(); let left = 0;
+    try { left = radLeft(P); } catch (e) {}
+    const goldBtn = function (act, ic, txt) { return '<button type="button" class="nw-gold" data-act="' + act + '">' + nwSvg(ic, 20) + "<span>" + txt + "</span></button>"; };
+    const head = function (t, chip) { return '<div class="nw-hd"><h2>' + t + '</h2><span class="nw-chip">' + chip + "</span></div>"; };
+    const tabs = [["reis", "nw.tab.reis"], ["dag", "nw.tab.dag"], ["hal", "nw.tab.hal"], ["wiel", "nw.tab.wiel"]];
+    let h = '<section class="nw" aria-label="' + T("nw.nav") + '"><div class="nw-tabs" role="tablist">' + tabs.map(function (t, i) {
+      return '<button type="button" role="tab" class="nw-tab" id="nwTab' + i + '" aria-controls="nwSl' + i + '" aria-selected="' + (i === nwI) + '" data-act="nw-tab" data-i="' + i + '">' + nwSvg(NW_IC[t[0]], 21) + "<span>" + T(t[1]) + "</span></button>";
+    }).join("") + '</div><div class="nw-vp" id="nwVp"><div class="nw-tr" id="nwTr">';
+    h += '<div class="nw-sl" id="nwSl0" role="tabpanel" aria-labelledby="nwTab0"><div class="nw-card">' + head("Rihlat al-‘Ilm", esc(T("dash.land", { n: x.li + 1, title: landT(x.c) }))) + nwRoute(cur, st.n) +
+      '<div><div class="nw-row"><span>' + T("nd.prog") + "</span><b>" + st.passed + "/" + st.n + '</b></div><div class="nw-bar"><i style="width:' + pct + '%"></i></div></div>' + goldBtn("journey", '<path d="m8 5 11 7-11 7z"/>', T("nw.play", { n: cur })) + "</div></div>";
+    h += '<div class="nw-sl" id="nwSl1" role="tabpanel" aria-labelledby="nwTab1"><div class="nw-card">' + head("Mijn Qur’an Dagboek", T("nw.last")) +
+      '<div><div class="nw-row"><b>Soera ' + dg.s + " · " + esc(Q_TR[dg.s - 1]) + "</b><span>" + dg.l + "/" + dg.n + '</span></div><div class="nw-bar"><i style="width:' + Math.round(dg.n ? dg.l / dg.n * 100 : 0) + '%"></i></div><p class="nw-sm">' + T("nw.verses", { n: dg.tot.toLocaleString("nl-NL") }) + "</p></div>" +
+      '<div class="nw-verse"><span class="nw-sm">' + T("nw.votd") + " · " + esc(vd.ref) + "</span><p>" + esc(vd.nl) + '</p><button type="button" class="nw-link" data-act="dv-open">' + T("nw.read") + "</button></div>" +
+      goldBtn("kd", '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', T("nw.refl")) + "</div></div>";
+    h += '<div class="nw-sl" id="nwSl2" role="tabpanel" aria-labelledby="nwTab2"><div class="nw-card">' + head("Halaqa Spark", T("nw.hal.chip")) + '<p class="nw-tx">' + T("nw.hal.x") + "</p>" + goldBtn("klas", '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>', T("nw.hal.btn")) + "</div></div>";
+    h += '<div class="nw-sl" id="nwSl3" role="tabpanel" aria-labelledby="nwTab3"><div class="nw-card">' + head("ʿAjalat al-ʿIlm", T("nw.rad.left", { n: left })) + '<div class="nw-wheelrow"><svg class="nw-wheel" viewBox="-100 -100 200 200" width="96" height="96" aria-hidden="true" focusable="false">' + (function () {
+      let w = "";
+      for (let k = 0; k < 8; k++) { const a1 = (k * 45 - 22.5 - 90) * Math.PI / 180, a2 = ((k + 1) * 45 - 22.5 - 90) * Math.PI / 180; w += '<path d="M0 0 L' + (90 * Math.cos(a1)).toFixed(1) + " " + (90 * Math.sin(a1)).toFixed(1) + " A90 90 0 0 1 " + (90 * Math.cos(a2)).toFixed(1) + " " + (90 * Math.sin(a2)).toFixed(1) + ' Z" fill="' + (k % 2 ? "var(--card2)" : "var(--emer)") + '" stroke="var(--gold)" stroke-width="3"/>'; }
+      return w + '<circle r="90" fill="none" stroke="var(--gold)" stroke-width="5"/><polygon points="0,-98 -8,-84 8,-84" fill="var(--gold)" stroke="var(--text)" stroke-width="2"/><circle r="24" fill="var(--card)" stroke="var(--gold)" stroke-width="4"/><path d="M-11 -8Q-5 -11 0 -8Q5 -11 11 -8V9Q5 6 0 9Q-5 6 -11 9Z" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/><path d="M0 -8V9" stroke="var(--text)" stroke-width="3"/>';
+    })() + '</svg><p class="nw-tx">' + T("nw.rad.x") + "</p></div>" + goldBtn("rad", '<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>', T("nw.rad.btn")) + "</div></div>";
+    h += '</div></div><div class="nw-ctl"><button type="button" class="nw-arrow" data-act="nw-prev" aria-label="' + T("nw.prev") + '">' + nwSvg('<path d="m15 6-6 6 6 6"/>', 24) + '</button><span class="nw-cnt" id="nwCnt" aria-live="polite">' + T("nw.of", { n: nwI + 1, t: 4 }) + '</span><button type="button" class="nw-arrow" data-act="nw-next" aria-label="' + T("nw.next") + '">' + nwSvg('<path d="m9 6 6 6-6 6"/>', 24) + "</button></div></section>";
+    return h;
+  }
+  function nwFit() { const vp = document.getElementById("nwVp"), sl = document.getElementById("nwSl" + nwI); if (vp && sl) vp.style.height = sl.offsetHeight + "px"; }
+  function nwGo(k, quick) {
+    nwI = (k + 4) % 4;
+    const tr = document.getElementById("nwTr"); if (!tr) return;
+    if (quick) { tr.style.transition = "none"; }
+    tr.style.transform = "translateX(-" + nwI * 100 + "%)";
+    if (quick) { void tr.offsetWidth; tr.style.transition = ""; }
+    document.querySelectorAll(".nw-tab").forEach(function (b, i) { b.setAttribute("aria-selected", String(i === nwI)); });
+    document.querySelectorAll(".nw-sl").forEach(function (s, i) { if (i === nwI) s.removeAttribute("inert"); else s.setAttribute("inert", ""); });
+    const c = document.getElementById("nwCnt"); if (c) c.textContent = T("nw.of", { n: nwI + 1, t: 4 });
+    nwFit();
+  }
+  function nwInit() {
+    const vp = document.getElementById("nwVp"); if (!vp) return;
+    nwGo(nwI, true);
+    setTimeout(nwFit, 150); setTimeout(nwFit, 600);
+    let sx = null;
+    vp.addEventListener("pointerdown", function (e) { sx = e.clientX; });
+    vp.addEventListener("pointerup", function (e) { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) nwGo(d < 0 ? nwI + 1 : nwI - 1); });
+    vp.addEventListener("pointercancel", function () { sx = null; });
+  }
   function viewDash() {
     ndThemeApply();
+    const NW = !/[?&]oud=1/.test(location.search);
     const LS = landsFor(P.mode), li = Math.min(defaultLand(), LS.length - 1), c = LS[li], st = jLandStats(P.mode, c.id);
     const cur = Math.min(st.passed + 1, st.n), pct = st.n ? Math.round(st.passed / st.n * 100) : 0;
     const lp = qResume() || [0, 0], sn = +lp[0], an = +lp[1], hasQ = sn >= 1 && sn <= 114 && an >= 1;
@@ -8895,17 +9029,19 @@ return exports;})();
     h += '<div class="nd-brandrow"><span role="img" aria-label="NurSpark" style="display:block;line-height:0">' + ND_WM + '</span><span class="nd-br"><button type="button" class="nd-lang" data-act="lang" aria-label="' + T("lang.btn", { taal: T("lang.name") }) + '">' + langFlag(LANG()) + '</button><button type="button" class="nd-av" data-act="profile-menu" aria-label="' + T("dash.profile") + '">' + avatarHtml(P, 44) + "</button></span></div>";
     h += '<header class="nd-top"><div class="nd-greet"><small>' + T("dash.salam") + '</small><div class="nd-name">' + esc(P.name) + '</div></div><ul class="nd-badges" aria-label="' + T("dash.h1") + '"><li>' + streakPillHtml() + "</li><li>" + lifeBtnHtml() + '</li><li><button type="button" class="nd-theme" data-act="nd-theme" aria-label="' + T("nd.theme") + '">' + SUN + '</button></li><li><button type="button" class="nd-level" data-act="switch-mode" aria-label="' + T("dash.mode.aria", { mode: modeName(P.mode) }) + '">' + T("nd.level", { mode: modeName(P.mode) }) + "</button></li></ul></header>";
     h += ndStripHtml();
+    if (NW) { h += ndPrayersHtml(); h += nwSlidesHtml({ li: li, c: c, st: st, cur: cur, pct: pct }); } else {
     h += '<div class="nd-row2">';
     h += '<section class="nd-tile nd-hero" aria-labelledby="ndHeroT">' + ndScene(cur > 1 ? cur - 1 : 0, cur) + '<span class="nd-eye">Rihlat al-‘Ilm</span><h2 class="nd-h2" id="ndHeroT">' + T("dash.land", { n: li + 1, title: esc(landT(c)) }) + '</h2><p class="nd-sub">' + T("nd.quiz", { n: cur }) + '</p><div class="nd-progress"><div class="nd-goalrow"><span>' + T("nd.prog") + "</span><span>" + st.passed + "/" + st.n + '</span></div><div class="nd-track"><div class="nd-fill" style="width:' + pct + '%"></div></div></div><button type="button" class="nd-btn" data-act="journey" aria-label="' + T("dash.rihla.aria", { mode: modeName(P.mode), n: li + 1, title: esc(landT(c)), cur: cur, tot: st.n }) + '">' + T("nd.play", { n: cur }) + "</button></section>";
     h += '<section class="nd-tile nd-tad" aria-labelledby="ndTadT"><span class="nd-eye">Tadabbur Qur’an</span><h2 class="nd-h2" id="ndTadT">' + T("nd.tad.t") + '</h2><p class="nd-sub">' + T("nd.tad.s") + '</p><div class="nd-photo"><img src="journaal/tadabbur-tegel.jpg" alt="' + esc(T("nd.tad.alt")) + '" width="1520" height="614"></div><button type="button" class="nd-btn" data-act="kd">' + T("nd.tad.btn") + "</button></section>";
     h += "</div>";
     h += ndVerseHtml();
     h += ndPrayersHtml();
+    }
     h += '<div class="nd-row2"><section class="nd-tile nd-quran" aria-labelledby="ndQT"><span class="nd-eye">Al-Qur’an</span><h3 id="ndQT" lang="ar" dir="rtl">الْقُرْآنُ الْكَرِيمُ</h3><span class="nd-lbl">' + (hasQ ? T("nd.q.more") : T("qt.first")) + '</span><span class="nd-ref">' + (hasQ ? esc(T("dv.surah") + " " + Q_TR[sn - 1] + " • " + sn + ":" + an) : "&nbsp;") + '</span><button type="button" class="nd-btn sm" data-act="quran">' + T("nd.q.open") + "</button></section>" +
       '<section class="nd-tile nd-small" aria-labelledby="ndMT"><svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><h3 id="ndMT">' + T("nd.mk") + '</h3><p class="nd-quote">' + T("nd.mk.q") + '</p><p class="nd-src">' + T("nd.mk.s") + '</p><button type="button" class="nd-link" data-act="nd-mk">' + T("nd.mk.open") + "</button></section></div>";
     h += '<button type="button" class="nd-tile nd-play" data-act="play" aria-label="' + T("dash.play.aria") + '"><span aria-hidden="true">' + dIc("pad", "#E2BE5B", 28) + "</span><span><b>NurPlay</b><small>" + T("dash.play.sub") + '</small></span><span class="nd-chev" aria-hidden="true">›</span></button>';
     h += ndNavHtml();
-    return '<section class="dash nd">' + h + "</section>";
+    return '<section class="dash nd' + (NW ? " nw" : "") + '">' + h + "</section>";
   }
   /* af en toe een tip voor de Kosmos-look: hooguit 3 keer, minstens 5 dagen na de vorige, nooit als hij al aan staat */
   function maybeKosmosPromo(tries) {
@@ -8922,6 +9058,7 @@ return exports;})();
     }, 2300);
   }
   function afterDashRender() {
+    if (document.getElementById("nwVp")) nwInit();
     maybeNurPlayNews(0);
     maybeFeedbackNews(0);
     maybeNews(0);
@@ -17400,6 +17537,9 @@ return exports;})();
       case "dash-city": play("click"); cityDialog(); break;
       case "dash-hijri": play("click"); hijriDialog(); break;
       case "nd-theme": play("click"); ndThemeToggle(); break;
+      case "nw-tab": play("click"); nwGo(+el.dataset.i); break;
+      case "nw-prev": play("click"); nwGo(nwI - 1); break;
+      case "nw-next": play("click"); nwGo(nwI + 1); break;
       case "nd-mk": play("click"); if (mkOwner()) { screen = "maktabah"; render(); } else infoDialog(T("nd.mk"), "<p>" + T("nd.mk.soon") + "</p>"); break;
       case "journey": play("click"); landFly = null; if (!voiceOnce.reis) { voiceOnce.reis = 1; voice("reis", undefined, 500); } stopTimer(); journeyReturn = false; journeyLand = null; screen = "journey"; render(); break;
       case "journey-back": { if (mg && !mg.saved && mg.catId !== undefined && (screen === "chestopen" || screen === "minigame")) chestSkip[mg.level + ":" + mg.catId + ":" + mg.i] = true; const fromRB = screen === "rad" || screen === "bazaar"; if (screen === "rad" && (radNet || rad && rad.online)) { radNetLeave(); rad = null; } play("click"); stopTimer(); if (mg && mg.saved) flyerPending = true; screen = fromRB ? (lastRoot || "journey") : "journey"; render(); break; }
