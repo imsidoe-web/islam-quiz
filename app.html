@@ -3120,6 +3120,23 @@ body.mk-typing .mk-card>:not(.mk-soort):not(h3){display:none}
 body.mk-typing .mk-card{padding:10px 14px;cursor:pointer}
 body.mk-typing .mk-card h3{margin:4px 0 0;font-size:1rem}
 body.mk-typing .mk-res{gap:8px}
+.mk-had{display:flex;flex-direction:column;gap:12px}
+.mk-had[hidden]{display:none}
+.mk-had .mk-blok{background:#fbf8ef;color:#2a2a24;border-radius:16px;border-left:5px solid #c9a24a;padding:14px 16px;box-shadow:0 2px 8px rgba(15,59,46,.08)}
+.mk-had h3{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:#0f3b2e}
+.mk-ond{display:flex;flex-wrap:wrap;gap:8px}
+.mk-ond button,.mk-zoek button{appearance:none;font:inherit;font-size:.88rem;font-weight:800;padding:9px 14px;border-radius:999px;border:1.5px solid #c9a24a;background:#fbf8ef;color:#16503e;cursor:pointer}
+.mk-ond button[aria-pressed=true]{background:#c9a24a;color:#1b2a1f}
+.mk-ond button[hidden]{display:none}
+.mk-ond button:focus-visible,.mk-zoek button:focus-visible,.mk-zoek select:focus-visible,.mk-zoek input:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
+.mk-zoek{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mk-zoek select,.mk-zoek input{font:inherit;font-size:.95rem;font-weight:700;padding:9px 10px;border-radius:10px;border:1.5px solid #c9a24a;background:#fff;color:#2a2a24;min-width:0}
+.mk-zoek input{width:7.5em}
+.mk-zoek button{background:#c9a24a;color:#1b2a1f}
+.mk-uitleg{margin:0 0 10px;font-size:.88rem;color:#5d5747;line-height:1.5}
+.mk-hres{display:flex;flex-direction:column;gap:12px}
+.mk-gr{display:inline-block;background:#e3f1e6;color:#16503e;border-radius:6px;padding:1px 8px;font-weight:800}
+.mk-melding{margin:0;padding:10px 12px;border-radius:10px;background:#f1e9d4;color:#5d5747;font-size:.88rem;font-weight:700}
 
 /* v124: één doorlopende reis */
 .jmap-scroll.jreis { background: #12362a; }
@@ -8985,6 +9002,76 @@ return exports;})();
       h: '<p><b>Positie:</b> het aanraken van je eigen geslachtsdeel breekt de Wudhu niet.</p><h4>De twee overleveringen</h4><ul><li><b>Talq ibn ‘Ali:</b> <span lang="ar" dir="rtl">هَلْ هُوَ إِلَّا بَضْعَةٌ مِنْكَ</span> (“Het is toch maar een deel van jou?”)</li><li><b>Busrah bint Safwan:</b> “wie zijn geslachtsdeel aanraakt, moet Wudhu doen.”</li></ul><h4>Hoe de school kiest (<i>tarjih</i>)</h4><ul><li>Talq past bij de <i>qiyas</i>: een ander lichaamsdeel aanraken breekt ook niet.</li><li>Wat iedereen steeds overkomt (<i>‘umum al-balwa</i>) zou breed overgeleverd moeten zijn.</li><li>Van ‘Ali, Ibn Mas‘ud en ‘Ammar wordt overgeleverd dat zij het niet als brekend zagen <span class="mk-warn">⚠</span></li><li>Het bevel bij Busrah wordt uitgelegd als handen wassen of als aanbeveling.</li></ul>',
       b: "Talq en Busrah: Abu Dawud, Tirmidhi (⚠ nummers)", c: "al-Hidayah → Bada’i‘ as-Sana’i‘ → Fath al-Qadir" }
   ];
+  /* v459: Hadith in Maktabah (CONCEPT, alleen beheerder). De tekst wordt live opgehaald bij het openen en niet bij ons bewaard.
+     Bron: hadith-api (fawazahmed0, vrije licentie), Arabisch. Alleen Sahih al-Bukhari en Sahih Muslim. Nummering van Muslim kan afwijken van Sunnah.com. */
+  const MK_BOEK = {
+    bukhari: { n: "Sahih al-Bukhari", gr: "Sahih, opgenomen in Sahih al-Bukhari" },
+    muslim: { n: "Sahih Muslim", gr: "Sahih, opgenomen in Sahih Muslim" }
+  };
+  const MK_OND = [
+    { id: "niyyah", t: "Niyyah (intentie)", k: "niyyah intentie bedoeling hijrah", l: [
+      ["bukhari", 1, "Daden worden beoordeeld naar de intentie. De Hijrah is het voorbeeld."],
+      ["muslim", 4927, "Dezelfde hadith van ‘Umar over intentie en Hijrah."] ] },
+    { id: "wudhu", t: "Wudhu", k: "wudhu reinheid tahaarah hadath gebed uthman", l: [
+      ["bukhari", 135, "Het gebed van wie Hadath heeft wordt niet aanvaard tot hij Wudhu doet."],
+      ["bukhari", 159, "‘Uthman laat zien hoe de Profeet ﷺ de Wudhu deed."],
+      ["muslim", 534, "Reinheid is de helft van het geloof."],
+      ["muslim", 540, "‘Uthman over een goede Wudhu en het vergeven van zonden tussen twee gebeden."] ] },
+    { id: "salah", t: "Salah", k: "salah gebed vijf gebeden pijlers rivier vrijdag", l: [
+      ["bukhari", 8, "De Islam is gebouwd op vijf pijlers, waaronder de Salah."],
+      ["bukhari", 528, "De vijf gebeden zijn als een rivier voor je deur waarin je vijf keer per dag baadt."],
+      ["muslim", 1523, "Dezelfde vergelijking met de rivier, overgeleverd door Jabir."],
+      ["muslim", 550, "De vijf gebeden en vrijdag tot vrijdag zijn een boetedoening als grote zonden worden vermeden."] ] },
+    { id: "ouders", t: "Ouders", k: "ouders moeder vader behandeling goed", l: [
+      ["bukhari", 5971, "Wie verdient mijn beste behandeling? Je moeder."],
+      ["muslim", 6500, "Moeder, moeder, moeder, en daarna je vader."],
+      ["muslim", 6501, "Moeder, dan je vader, dan je naaste verwanten."] ] },
+    { id: "sabr", t: "Geduld (Sabr)", k: "sabr geduld dankbaarheid shukr tegenspoed voorspoed", l: [
+      ["bukhari", 1469, "Wie geduldig blijft, maakt Allah geduldig. Niemand kreeg iets beters dan geduld."],
+      ["muslim", 7500, "Alles is goed voor de gelovige: dankbaar bij voorspoed, geduldig bij tegenspoed."] ] }
+  ];
+  const mkHadCache = {};
+  function mkHaal(boek, nr) {
+    const sl = boek + "/" + nr;
+    if (mkHadCache[sl]) return Promise.resolve(mkHadCache[sl]);
+    return fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-" + boek + "/" + nr + ".json").then(function (r) {
+      if (r.status === 404) return { weg: true };
+      if (!r.ok) throw new Error("http");
+      return r.json().then(function (d) {
+        const h = d && d.hadiths && d.hadiths[0];
+        if (!h || !h.text) return { weg: true };
+        mkHadCache[sl] = h; return h;
+      });
+    });
+  }
+  function mkHadKaart(boek, nr, uitleg, h) {
+    const b = MK_BOEK[boek], ref = h.reference || {};
+    return '<article class="mk-card"><div class="mk-soort">Hadith · ' + b.n + ' <span class="mk-con">Concept</span></div>' +
+      "<h3>" + b.n + ", nr. " + esc(String(nr)) + "</h3>" +
+      (uitleg ? "<p>" + esc(uitleg) + "</p>" : "") +
+      '<div class="mk-ar" lang="ar" dir="rtl">' + esc(h.text) + "</div>" +
+      '<div class="mk-bron"><b>Beoordeling:</b> <span class="mk-gr">' + b.gr + "</span><br>" +
+      "<b>Bron:</b> " + b.n + ", nr. " + esc(String(nr)) + (ref.book ? " (boek " + esc(String(ref.book)) + ", nr. " + esc(String(ref.hadith)) + " in het boek)" : "") + "<br>" +
+      (boek === "muslim" ? "<b>Let op:</b> dit nummer volgt onze gegevens en kan afwijken van Sunnah.com.<br>" : "") +
+      '<b>Tekst:</b> Arabisch, live opgehaald (hadith-api)<br><b>Nagekeken door:</b> <span class="mk-leeg">nog niet</span></div></article>';
+  }
+  function mkHadToon(lijst, doel) {
+    doel.innerHTML = '<p class="mk-melding" role="status">Hadith ophalen…</p>';
+    Promise.all(lijst.map(function (x) {
+      return mkHaal(x[0], x[1]).then(function (h) { return h.weg ? '<p class="mk-melding">' + MK_BOEK[x[0]].n + ", nr. " + esc(String(x[1])) + " bestaat niet.</p>" : mkHadKaart(x[0], x[1], x[2], h); });
+    })).then(function (delen) { doel.innerHTML = delen.join(""); })
+      .catch(function () { doel.innerHTML = '<p class="mk-melding" role="alert">Geen verbinding. Probeer het later opnieuw.</p>'; });
+  }
+  function mkHadPaneel() {
+    let h = '<div class="mk-had" id="mkHad" hidden>' +
+      '<div class="mk-blok"><h3>Onderwerpen</h3><p class="mk-uitleg">Kies een onderwerp. De hadith worden op dat moment opgehaald. Alleen Sahih al-Bukhari en Sahih Muslim.</p><div class="mk-ond" id="mkOnd" role="group" aria-label="Onderwerpen">';
+    MK_OND.forEach(function (o) { h += '<button type="button" data-ond="' + o.id + '" data-k="' + esc(mkNorm(o.t + " " + o.k)) + '" aria-pressed="false">' + o.t + "</button>"; });
+    h += '</div></div><div class="mk-hres" id="mkOndRes"></div>' +
+      '<div class="mk-blok"><h3>Zoek op boek en nummer</h3><div class="mk-zoek"><label class="sr-only" for="mkBk">Boek</label><select id="mkBk"><option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option></select>' +
+      '<label class="sr-only" for="mkNr">Nummer</label><input id="mkNr" type="number" inputmode="numeric" min="1" max="9999" placeholder="Nummer"><button type="button" id="mkGa">Zoek</button></div></div>' +
+      '<div class="mk-hres" id="mkNrRes" aria-live="polite"></div></div>';
+    return h;
+  }
   function mkNorm(x) { return String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ‘’'’‘ʿʾ\-]/g, ""); }
   function viewMaktabah() {
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
@@ -8999,8 +9086,7 @@ return exports;})();
         '<div class="mk-bron">' + (c.b ? "<b>Bewijs:</b> " + c.b + "<br>" : "") + "<b>Keten:</b> " + c.c + '<br><b>Uitgave:</b> <span class="mk-leeg">uitgeverij, deel, pagina</span><br><b>Nagekeken door:</b> <span class="mk-leeg">nog niet</span></div></article>';
     });
     h += '<div class="mk-leeg-blok" data-leeg="bib">De Bibliotheek is nog leeg. Hier komen de klassieke boeken uit de Dars-e-Nizami, Arabisch met Nederlandse vertaling.</div>' +
-      '<div class="mk-leeg-blok" data-leeg="had">Hadith is nog leeg. Hier komen hadith, vertaald uit het Arabisch, met beoordeling.</div>' +
-      '<div class="mk-leeg-blok" data-leeg="geen">Niets gevonden. Probeer een ander woord, bijv. Wudhu, braken of Niyyah.</div></div></section>';
+      '<div class="mk-leeg-blok" data-leeg="geen">Niets gevonden. Probeer een ander woord, bijv. Wudhu, braken of Niyyah.</div></div>' + mkHadPaneel() + '</section>';
     return h;
   }
   function mkFilter() {
@@ -9012,7 +9098,14 @@ return exports;})();
     document.querySelectorAll(".mk-leeg-blok").forEach(function (el) {
       const k = el.dataset.leeg; el.hidden = !(k === mkTab || (k === "geen" && n === 0 && mkTab !== "bib" && mkTab !== "had"));
     });
-    const nEl = document.getElementById("mkN"); if (nEl) nEl.textContent = n + " kaartje" + (n === 1 ? "" : "s") + (q ? " gevonden" : "");
+    const hp = document.getElementById("mkHad"); if (hp) hp.hidden = mkTab !== "had";
+    let on = 0;
+    document.querySelectorAll("#mkOnd button").forEach(function (b) {
+      const ok = !q || q.split(/\s+/).every(function (w) { return b.dataset.k.indexOf(w) !== -1; });
+      b.hidden = !ok; if (ok) on++;
+    });
+    const nEl = document.getElementById("mkN");
+    if (nEl) nEl.textContent = mkTab === "had" ? on + " onderwerp" + (on === 1 ? "" : "en") + (q ? " gevonden" : "") : n + " kaartje" + (n === 1 ? "" : "s") + (q ? " gevonden" : "");
   }
   function afterMaktabahRender() {
     const inp = document.getElementById("mkIn");
@@ -9033,6 +9126,27 @@ return exports;})();
     document.querySelectorAll(".mk-tab").forEach(function (b) {
       b.addEventListener("click", function () { mkTab = b.dataset.mk; play("click"); document.querySelectorAll(".mk-tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); mkFilter(); });
     });
+    /* v459: hadith per onderwerp en op boek en nummer */
+    document.querySelectorAll("#mkOnd button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        play("click");
+        const o = MK_OND.filter(function (x) { return x.id === b.dataset.ond; })[0], res = document.getElementById("mkOndRes");
+        const open = b.getAttribute("aria-pressed") === "true";
+        document.querySelectorAll("#mkOnd button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        if (open || !o) { res.innerHTML = ""; return; }
+        b.setAttribute("aria-pressed", "true");
+        mkHadToon(o.l, res);
+        res.scrollIntoView({ block: "nearest" });
+      });
+    });
+    const ga = document.getElementById("mkGa"), nrIn = document.getElementById("mkNr");
+    function mkZoekNr() {
+      const bk = document.getElementById("mkBk").value, nr = parseInt(nrIn.value, 10), res = document.getElementById("mkNrRes");
+      if (!nr || nr < 1) { res.innerHTML = '<p class="mk-melding" role="alert">Vul een nummer in.</p>'; return; }
+      mkHadToon([[bk, nr, ""]], res);
+    }
+    if (ga) ga.addEventListener("click", function () { play("click"); mkZoekNr(); });
+    if (nrIn) nrIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); mkZoekNr(); } });
     mkFilter();
   }
 
