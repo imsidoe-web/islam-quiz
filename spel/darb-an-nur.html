@@ -203,6 +203,8 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   }
   function finish(win) {
     state = win ? "win" : "lose"; say(win ? t("s.win") : t("s.lose"));
+    /* v465: laat de app weten dat er een ronde is afgerond, zodat het meetelt voor de dagreeks (geen edelstenen) */
+    try { if (window.parent !== window) parent.postMessage({ nurspark: 1, type: "result", ok: true, win: !!win, score: G.score, gems: 0 }, location.origin); } catch (e) {}
     setTimeout(function () { showOv(win ? "end-win" : "end-lose"); }, 500);
   }
 
