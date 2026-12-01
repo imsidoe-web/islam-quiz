@@ -17854,7 +17854,7 @@ return exports;})();
         else if (t === "toets") { bdClose(); startToets("gebed", null, true); break; }
         else if (t === "imam") { imamDemo("dash"); break; }
         else if (t === "imamfout") { imamDemo("fail"); break; }
-        document.querySelectorAll(".bm-wrap").forEach(function (w) { w.style.zIndex = 6000; });
+        document.querySelectorAll(".bm-wrap, #peerDlg").forEach(function (w) { w.style.zIndex = 6000; });
         break;
       }
       case "bd-ideas": case "bd-ideas-back": { if (!mkOwner()) break; play("click"); bdMode = act === "bd-ideas" ? "ideas" : "main"; bdEdit = null; bdDel = null; bdDraw(); const bs = document.querySelector("#bdWrap .bd"); if (bs) bs.scrollTop = 0; break; }
