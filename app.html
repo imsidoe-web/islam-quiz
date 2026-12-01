@@ -13421,7 +13421,7 @@ return exports;})();
   function maybeJummah() {
     if (jumAsked || !jumDue() || document.getElementById("bmWrap") || document.getElementById("jmWrap")) return false;
     jumAsked = true;
-    setTimeout(function () { if (screen === "journey" && jumDue() && !document.getElementById("bmWrap") && !document.getElementById("jmWrap")) jummahDialog(); }, 1100);
+    setTimeout(function () { if (screen === "journey" && jumDue() && !document.getElementById("bmWrap") && !document.getElementById("jmWrap")) jummahDialog(false, true); }, 1100);
     return true;
   }
   function jmLantern(x, delay) {
