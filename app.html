@@ -11998,7 +11998,8 @@ return exports;})();
     else finishQuiz();
   }
 
-  /* v464: een speeldag telt voor de reeks bij elk afgerond level, minigame, puzzel, bonusspel, NurPlay-spel en het draaispel.
+  /* v466: een speeldag telt alleen bij spellen waarvan je iets leert: levels, puzzels, minigames in de schatkist, Thawr, Tayyibat en het draaispel (Ajalat al-'Ilm).
+     Pac-Man (Darb an-Nur) en de Schatjacht tellen niet mee.
      Een nieuwe dag begint om 00:00 (tijd van het toestel). De reeks-bewaarder dekt één gemiste dag. */
   function streakTouch() {
     const t = todayStr();
@@ -16241,9 +16242,8 @@ return exports;})();
     P.sg[lv][catId] = { stars: Math.max(prev, stars), t: Date.now() };
     { const jb = jBest(lv, catId, k); if (!jb || (jb.stars || 0) < stars) jSave(lv, catId, k, { score: 1, total: 1, stars: stars }); }
     addReward(lv, xp, gems); if (coins) P.coins = (P.coins || 0) + coins;
-    streakTouch();
     saveState(); pushMember();
-    if (sbUser && P.sbId === sbUser.id) { sbSyncSoon(lv); streakSyncNow(); } else if (!P.sbId) guestSyncSoon(P, lv);
+    if (sbUser && P.sbId === sbUser.id) sbSyncSoon(lv); else if (!P.sbId) guestSyncSoon(P, lv);
     c.msg = "🎉 Schatjacht gehaald! " + (gems ? "💎 +" + gems + "  " : "") + (xp ? "XP +" + xp + "  " : "") + (coins ? "🪙 +" + coins : "");
   }
   function bonusResult(d) {
