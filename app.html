@@ -3136,6 +3136,13 @@ body.mk-typing .mk-res{gap:8px}
 .mk-uitleg{margin:0 0 10px;font-size:.88rem;color:#5d5747;line-height:1.5}
 .mk-hres{display:flex;flex-direction:column;gap:12px}
 .mk-gr{display:inline-block;background:#e3f1e6;color:#16503e;border-radius:6px;padding:1px 8px;font-weight:800}
+.mk-isnad{margin:8px 0 4px}
+.mk-keten-knop{appearance:none;font:inherit;font-size:.82rem;font-weight:800;padding:7px 12px;border-radius:10px;border:1.5px solid #c9a24a;background:#fbf8ef;color:#16503e;cursor:pointer}
+.mk-keten-knop:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
+.mk-keten{font-family:"Amiri","Scheherazade New",serif;font-size:1rem;line-height:1.8;text-align:right;color:#5d5747;background:#f6f1e3;border-radius:10px;padding:8px 12px;margin-top:6px}
+.mk-keten[hidden]{display:none}
+.mk-matn-kop{margin:10px 0 0;font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#16503e}
+.mk-matn{border-right:4px solid #c9a24a;background:#f1e9d4;margin-top:4px}
 .mk-melding{margin:0;padding:10px 12px;border-radius:10px;background:#f1e9d4;color:#5d5747;font-size:.88rem;font-weight:700}
 
 /* v124: één doorlopende reis */
@@ -9010,25 +9017,25 @@ return exports;})();
   };
   const MK_OND = [
     { id: "niyyah", t: "Niyyah (intentie)", k: "niyyah intentie bedoeling hijrah", l: [
-      ["bukhari", 1, "Daden worden beoordeeld naar de intentie. De Hijrah is het voorbeeld."],
-      ["muslim", 4927, "Dezelfde hadith van ‘Umar over intentie en Hijrah."] ] },
+      ["bukhari", 1, "Daden worden beoordeeld naar de intentie. De Hijrah is het voorbeeld.", 58],
+      ["muslim", 4927, "Dezelfde hadith van ‘Umar over intentie en Hijrah.", 35] ] },
     { id: "wudhu", t: "Wudhu", k: "wudhu reinheid tahaarah hadath gebed uthman", l: [
-      ["bukhari", 135, "Het gebed van wie Hadath heeft wordt niet aanvaard tot hij Wudhu doet."],
-      ["bukhari", 159, "‘Uthman laat zien hoe de Profeet ﷺ de Wudhu deed."],
-      ["muslim", 534, "Reinheid is de helft van het geloof."],
-      ["muslim", 540, "‘Uthman over een goede Wudhu en het vergeven van zonden tussen twee gebeden."] ] },
+      ["bukhari", 135, "Het gebed van wie Hadath heeft wordt niet aanvaard tot hij Wudhu doet.", 30],
+      ["bukhari", 159, "‘Uthman laat zien hoe de Profeet ﷺ de Wudhu deed.", 26],
+      ["muslim", 534, "Reinheid is de helft van het geloof.", 33],
+      ["muslim", 540, "‘Uthman over een goede Wudhu en het vergeven van zonden tussen twee gebeden.", 36] ] },
     { id: "salah", t: "Salah", k: "salah gebed vijf gebeden pijlers rivier vrijdag", l: [
-      ["bukhari", 8, "De Islam is gebouwd op vijf pijlers, waaronder de Salah."],
-      ["bukhari", 528, "De vijf gebeden zijn als een rivier voor je deur waarin je vijf keer per dag baadt."],
-      ["muslim", 1523, "Dezelfde vergelijking met de rivier, overgeleverd door Jabir."],
-      ["muslim", 550, "De vijf gebeden en vrijdag tot vrijdag zijn een boetedoening als grote zonden worden vermeden."] ] },
+      ["bukhari", 8, "De Islam is gebouwd op vijf pijlers, waaronder de Salah.", 33],
+      ["bukhari", 528, "De vijf gebeden zijn als een rivier voor je deur waarin je vijf keer per dag baadt.", 35],
+      ["muslim", 1523, "Dezelfde vergelijking met de rivier, overgeleverd door Jabir.", 35],
+      ["muslim", 550, "De vijf gebeden en vrijdag tot vrijdag zijn een boetedoening als grote zonden worden vermeden.", 46] ] },
     { id: "ouders", t: "Ouders", k: "ouders moeder vader behandeling goed", l: [
-      ["bukhari", 5971, "Wie verdient mijn beste behandeling? Je moeder."],
-      ["muslim", 6500, "Moeder, moeder, moeder, en daarna je vader."],
-      ["muslim", 6501, "Moeder, dan je vader, dan je naaste verwanten."] ] },
+      ["bukhari", 5971, "Wie verdient mijn beste behandeling? Je moeder.", 24],
+      ["muslim", 6500, "Moeder, moeder, moeder, en daarna je vader.", 26],
+      ["muslim", 6501, "Moeder, dan je vader, dan je naaste verwanten.", 23] ] },
     { id: "sabr", t: "Geduld (Sabr)", k: "sabr geduld dankbaarheid shukr tegenspoed voorspoed", l: [
-      ["bukhari", 1469, "Wie geduldig blijft, maakt Allah geduldig. Niemand kreeg iets beters dan geduld."],
-      ["muslim", 7500, "Alles is goed voor de gelovige: dankbaar bij voorspoed, geduldig bij tegenspoed."] ] }
+      ["bukhari", 1469, "Wie geduldig blijft, maakt Allah geduldig. Niemand kreeg iets beters dan geduld.", 24],
+      ["muslim", 7500, "Alles is goed voor de gelovige: dankbaar bij voorspoed, geduldig bij tegenspoed.", 39] ] }
   ];
   const mkHadCache = {};
   function mkHaal(boek, nr) {
@@ -9044,12 +9051,23 @@ return exports;})();
       });
     });
   }
-  function mkHadKaart(boek, nr, uitleg, h) {
+  let mkKetenTel = 0;
+  function mkHadKaart(boek, nr, uitleg, h, nKeten) {
     const b = MK_BOEK[boek], ref = h.reference || {};
+    const tk = String(h.text).split(/\s+/).filter(Boolean);
+    let tekst;
+    if (nKeten > 0 && nKeten < tk.length) {
+      const id = "mkk" + (++mkKetenTel);
+      tekst = '<div class="mk-isnad"><button type="button" class="mk-keten-knop" aria-expanded="false" aria-controls="' + id + '">Keten van overleveraars (Isnad) tonen</button>' +
+        '<div id="' + id + '" class="mk-keten" lang="ar" dir="rtl" hidden>' + esc(tk.slice(0, nKeten).join(" ")) + "</div></div>" +
+        '<div class="mk-matn-kop">De hadith (Matn)</div><div class="mk-ar mk-matn" lang="ar" dir="rtl">' + esc(tk.slice(nKeten).join(" ")) + "</div>";
+    } else {
+      tekst = '<div class="mk-matn-kop">Volledige tekst (keten en hadith samen)</div><div class="mk-ar mk-matn" lang="ar" dir="rtl">' + esc(h.text) + "</div>";
+    }
     return '<article class="mk-card"><div class="mk-soort">Hadith · ' + b.n + ' <span class="mk-con">Concept</span></div>' +
       "<h3>" + b.n + ", nr. " + esc(String(nr)) + "</h3>" +
       (uitleg ? "<p>" + esc(uitleg) + "</p>" : "") +
-      '<div class="mk-ar" lang="ar" dir="rtl">' + esc(h.text) + "</div>" +
+      tekst +
       '<div class="mk-bron"><b>Beoordeling:</b> <span class="mk-gr">' + b.gr + "</span><br>" +
       "<b>Bron:</b> " + b.n + ", nr. " + esc(String(nr)) + (ref.book ? " (boek " + esc(String(ref.book)) + ", nr. " + esc(String(ref.hadith)) + " in het boek)" : "") + "<br>" +
       (boek === "muslim" ? "<b>Let op:</b> dit nummer volgt onze gegevens en kan afwijken van Sunnah.com.<br>" : "") +
@@ -9058,13 +9076,13 @@ return exports;})();
   function mkHadToon(lijst, doel) {
     doel.innerHTML = '<p class="mk-melding" role="status">Hadith ophalen…</p>';
     Promise.all(lijst.map(function (x) {
-      return mkHaal(x[0], x[1]).then(function (h) { return h.weg ? '<p class="mk-melding">' + MK_BOEK[x[0]].n + ", nr. " + esc(String(x[1])) + " bestaat niet.</p>" : mkHadKaart(x[0], x[1], x[2], h); });
+      return mkHaal(x[0], x[1]).then(function (h) { return h.weg ? '<p class="mk-melding">' + MK_BOEK[x[0]].n + ", nr. " + esc(String(x[1])) + " bestaat niet.</p>" : mkHadKaart(x[0], x[1], x[2], h, x[3] || 0); });
     })).then(function (delen) { doel.innerHTML = delen.join(""); })
       .catch(function () { doel.innerHTML = '<p class="mk-melding" role="alert">Geen verbinding. Probeer het later opnieuw.</p>'; });
   }
   function mkHadPaneel() {
     let h = '<div class="mk-had" id="mkHad" hidden>' +
-      '<div class="mk-blok"><h3>Onderwerpen</h3><p class="mk-uitleg">Kies een onderwerp. De hadith worden op dat moment opgehaald. Alleen Sahih al-Bukhari en Sahih Muslim.</p><div class="mk-ond" id="mkOnd" role="group" aria-label="Onderwerpen">';
+      '<div class="mk-blok"><h3>Onderwerpen</h3><p class="mk-uitleg">Kies een onderwerp. De hadith worden op dat moment opgehaald. Alleen Sahih al-Bukhari en Sahih Muslim. De <b>Isnad</b> is de keten van overleveraars, de <b>Matn</b> is de tekst van de hadith zelf.</p><div class="mk-ond" id="mkOnd" role="group" aria-label="Onderwerpen">';
     MK_OND.forEach(function (o) { h += '<button type="button" data-ond="' + o.id + '" data-k="' + esc(mkNorm(o.t + " " + o.k)) + '" aria-pressed="false">' + o.t + "</button>"; });
     h += '</div></div><div class="mk-hres" id="mkOndRes"></div>' +
       '<div class="mk-blok"><h3>Zoek op boek en nummer</h3><div class="mk-zoek"><label class="sr-only" for="mkBk">Boek</label><select id="mkBk"><option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option></select>' +
@@ -9125,6 +9143,15 @@ return exports;})();
     });
     document.querySelectorAll(".mk-tab").forEach(function (b) {
       b.addEventListener("click", function () { mkTab = b.dataset.mk; play("click"); document.querySelectorAll(".mk-tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); mkFilter(); });
+    });
+    /* v460: keten (Isnad) in- en uitklappen */
+    const hadP = document.getElementById("mkHad");
+    if (hadP) hadP.addEventListener("click", function (e) {
+      const kn = e.target.closest && e.target.closest(".mk-keten-knop"); if (!kn) return;
+      const doel = document.getElementById(kn.getAttribute("aria-controls")), open = kn.getAttribute("aria-expanded") === "true";
+      if (doel) doel.hidden = open;
+      kn.setAttribute("aria-expanded", String(!open));
+      kn.textContent = open ? "Keten van overleveraars (Isnad) tonen" : "Keten van overleveraars (Isnad) verbergen";
     });
     /* v459: hadith per onderwerp en op boek en nummer */
     document.querySelectorAll("#mkOnd button").forEach(function (b) {
