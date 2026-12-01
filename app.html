@@ -11998,6 +11998,24 @@ return exports;})();
     else finishQuiz();
   }
 
+  /* v464: een speeldag telt voor de reeks bij elk afgerond level, minigame, puzzel, bonusspel, NurPlay-spel en het draaispel.
+     Een nieuwe dag begint om 00:00 (tijd van het toestel). De reeks-bewaarder dekt één gemiste dag. */
+  function streakTouch() {
+    const t = todayStr();
+    let up = false, saved = false;
+    if (!P.streak) P.streak = { count: 0, last: null, max: 0, days: [] };
+    if (P.streak.last !== t) {
+      const twoAgo = (function () { const d = new Date(); d.setDate(d.getDate() - 2); return dateStr(d); })();
+      if (P.streak.last === twoAgo && (P.streakSave || 0) > 0) { P.streakSave--; P.streak.count++; saved = true; }   /* reeks-bewaarder uit de bazaar: één gemiste dag */
+      else P.streak.count = P.streak.last === yesterdayStr() ? P.streak.count + 1 : 1;
+      P.streak.last = t; up = true;
+      P.streak.max = Math.max(P.streak.max || 0, P.streak.count);
+    }
+    if (!Array.isArray(P.streak.days)) P.streak.days = [];
+    if (P.streak.days.indexOf(t) === -1) { P.streak.days.push(t); P.streak.days.sort(); if (P.streak.days.length > 28) P.streak.days = P.streak.days.slice(-28); }
+    return { up: up, saved: saved };
+  }
+  function streakSyncNow() { try { if (sbUser && P && P.sbId === sbUser.id) sbSyncStreak(); } catch (e) {} }
   function finishQuiz() {
     if (quiz.kind === "toets") { finishToets(); return; }
     const total = quiz.items.length, score = quiz.score;
@@ -12052,18 +12070,9 @@ return exports;})();
     const newBadges = (quiz.kind === "category" || quiz.kind === "journey") ? syncBadges() : [];
     const open4 = quiz.kind === "category" && quiz.tier === 3 && tier4Unlocked(quiz.level, quiz.catId);
 
-    // reeks (streak): opeenvolgende dagen met minstens één afgeronde quiz
+    // reeks (streak): opeenvolgende dagen met minstens één afgeronde quiz of spel
     const t = todayStr();
-    let streakUp = false, streakSaved = false;
-    if (P.streak.last !== t) {
-      const twoAgo = (function () { const d = new Date(); d.setDate(d.getDate() - 2); return dateStr(d); })();
-      if (P.streak.last === twoAgo && (P.streakSave || 0) > 0) { P.streakSave--; P.streak.count++; streakSaved = true; }   /* reeks-bewaarder uit de bazaar: één gemiste dag */
-      else P.streak.count = P.streak.last === yesterdayStr() ? P.streak.count + 1 : 1;
-      P.streak.last = t; streakUp = true;
-      P.streak.max = Math.max(P.streak.max || 0, P.streak.count);
-    }
-    if (!Array.isArray(P.streak.days)) P.streak.days = [];
-    if (P.streak.days.indexOf(t) === -1) { P.streak.days.push(t); P.streak.days.sort(); if (P.streak.days.length > 28) P.streak.days = P.streak.days.slice(-28); }
+    const skr = streakTouch(), streakUp = skr.up, streakSaved = skr.saved;
     /* NurSpark-munten (alleen voor sadaka): 1 bij het eerst halen van een level, 2 extra bij het eerst drie sterren, 1 per dag bij een dagreeks.
        Opnieuw spelen geeft geen munten, zodat het niet te farmen is. */
     let coinGain = 0, coinStreak = false, coinFirst = false;
@@ -13854,7 +13863,7 @@ return exports;})();
     return mgViewKwartet();
   }
   function mgFinishCommon() {
-    if (!mg.saved) { mg.saved = true; chestSave(mg.level, mg.catId, mg.i, mg.game); addReward(mg.level, 0, GEMS_CHEST); saveState(); }
+    if (!mg.saved) { mg.saved = true; chestSave(mg.level, mg.catId, mg.i, mg.game); addReward(mg.level, 0, GEMS_CHEST); streakTouch(); saveState(); streakSyncNow(); }
     play("win"); celebrate(true);
   }
   function mgDonePanel(title, msg, extra) {
@@ -14257,6 +14266,7 @@ return exports;})();
       let rw = null;
       const p = rad.online ? (pl.key === rad.online.me ? P : null) : (pl.kind !== "cpu" ? S.players.find(function (x) { return x.id === pl.pid; }) : null);
       if (p) {
+        asPlayer(p, function () { streakTouch(); streakSyncNow(); });
         const m = radMeta(p);
         if (win) m.wins = (m.wins || 0) + 1;
         if (m.n < RAD_DAY_MAX) {
@@ -16173,6 +16183,7 @@ return exports;})();
   const PLAY_DAY_CAP = 20;
   function playResult(d) {
     if (!d || !d.ok || !bonusCur) return;
+    streakTouch();
     const key = todayStr(); if (!P.playRw || P.playRw.d !== key) P.playRw = { d: key, g: 0 };
     const room = Math.max(0, PLAY_DAY_CAP - P.playRw.g), g = Math.min(room, Math.max(0, Math.min(10, d.gems | 0)));
     if (g) { addReward(P.mode, 0, g); P.playRw.g += g; bonusCur.msg = "💎 +" + g + " edelstenen uit NurPlay!"; }
@@ -16230,8 +16241,9 @@ return exports;})();
     P.sg[lv][catId] = { stars: Math.max(prev, stars), t: Date.now() };
     { const jb = jBest(lv, catId, k); if (!jb || (jb.stars || 0) < stars) jSave(lv, catId, k, { score: 1, total: 1, stars: stars }); }
     addReward(lv, xp, gems); if (coins) P.coins = (P.coins || 0) + coins;
+    streakTouch();
     saveState(); pushMember();
-    if (sbUser && P.sbId === sbUser.id) sbSyncSoon(lv); else if (!P.sbId) guestSyncSoon(P, lv);
+    if (sbUser && P.sbId === sbUser.id) { sbSyncSoon(lv); streakSyncNow(); } else if (!P.sbId) guestSyncSoon(P, lv);
     c.msg = "🎉 Schatjacht gehaald! " + (gems ? "💎 +" + gems + "  " : "") + (xp ? "XP +" + xp + "  " : "") + (coins ? "🪙 +" + coins : "");
   }
   function bonusResult(d) {
@@ -16242,6 +16254,7 @@ return exports;})();
     let gems = 0;
     if (d.ok) { if (!old.won) gems += Math.max(0, Math.min(20, d.gems | 0)); gems += Math.max(0, stars - old.stars) * BONUS_STAR_GEMS; }
     P.bonus[lv][id] = { stars: Math.max(old.stars, stars), plays: (old.plays || 0) + 1, won: old.won || !!d.ok };
+    if (d.ok) streakTouch();
     if (gems) { addReward(lv, 0, gems); c.msg = "💎 +" + gems + " edelstenen voor " + c.b.name + "!"; }
     else if (d.ok && old.won) c.msg = "🕸️ Goed gedaan! Edelstenen krijg je alleen voor nieuwe sterren.";
     saveState();
@@ -16341,8 +16354,9 @@ return exports;})();
       P.puz[lv][catId] = { score: words.length, total: words.length, stars: Math.max(prev, stars), hints: hints, t: Date.now() };
       { const jb = jBest(lv, catId, puzK(lv, catId)); if (!jb || (jb.stars || 0) < stars) jSave(lv, catId, puzK(lv, catId), { score: words.length, total: words.length, stars: stars }); }
       addReward(lv, xp, gems); if (coins) P.coins = (P.coins || 0) + coins;
+      streakTouch();
       saveState(); pushMember();
-      if (sbUser && P.sbId === sbUser.id) sbSyncSoon(lv); else if (!P.sbId) guestSyncSoon(P, lv);
+      if (sbUser && P.sbId === sbUser.id) { sbSyncSoon(lv); streakSyncNow(); } else if (!P.sbId) guestSyncSoon(P, lv);
       play("fanfare");
       const sstr = "★".repeat(stars) + '<span style="opacity:.3">' + "★".repeat(3 - stars) + "</span>";
       ov.innerHTML = '<div class="pz-top"><button class="pz-x" data-pz="x" aria-label="Terug naar de kaart">‹</button><div class="pz-tt"><b>Kruiswoordpuzzel</b><small>' + esc(landTitle) + '</small></div></div><div class="pz-res" role="status"><h2>MashaAllah!</h2><div class="pz-st" aria-label="' + stars + ' van 3 sterren">' + sstr + "</div>" +
