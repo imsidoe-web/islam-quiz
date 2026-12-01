@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaqa Spark – live quiz voor school, madrassa en gezin | NurSpark</title>
+<meta name="description" content="Halaqa Spark is de gratis live quiz van NurSpark voor de klas, de madrassa en het gezin. Maak een quiz, speel live op het digibord of geef huiswerk. Leerlingen hebben geen account nodig.">
+<link rel="canonical" href="https://nurspark.app/halaqa/">
+<meta name="theme-color" content="#1b4332">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NurSpark">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Halaqa Spark – samen leren met een live quiz">
+<meta property="og:description" content="Een gratis live quiz voor school, madrassa en gezin. Zonder account voor leerlingen.">
+<meta property="og:url" content="https://nurspark.app/halaqa/">
+<meta property="og:image" content="https://nurspark.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root { --em: #2d6a4f; --em-d: #1b4332; --gold: #d9a05b; --gold-l: #f6d25a; --cream: #fbf7ec; --ink: #1f2a24; --muted: #4a5a50; --line: #e6dcc3; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; font-size: 17px; }
+a { color: var(--em); font-weight: 700; } a:hover { color: var(--em-d); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid #ffb703; outline-offset: 3px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header.top { background: var(--em-d); padding: 14px 0; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header.top .wm { display: block; line-height: 0; }
+header.top .wm svg { height: 30px; width: auto; display: block; }
+header.top nav a { color: #f4efe2; font-weight: 700; text-decoration: none; margin-left: 16px; font-size: 15px; }
+header.top nav a:hover { color: var(--gold-l); }
+.hero { background: linear-gradient(180deg, var(--em) 0%, var(--em-d) 100%); color: #fff; text-align: center; padding: 48px 0 56px; }
+.hero .ic { width: 112px; height: 112px; margin: 0 auto 18px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
+.hero .ic svg { width: 100%; height: 100%; display: block; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(28px, 7vw, 40px); font-weight: 900; line-height: 1.2; }
+.hero p { margin: 0 auto; max-width: 560px; color: #e3f1e8; font-size: 18px; }
+.hero .ar { font-family: "Amiri", serif; font-weight: 700; color: var(--gold-l); font-size: 28px; margin: 18px 0 2px; }
+.hero .slogan { color: #fff6c2; font-weight: 700; font-size: 16px; }
+.btn { display: inline-block; margin-top: 26px; background: var(--gold-l); color: #2a1d08; font-weight: 900; text-decoration: none; padding: 14px 28px; border-radius: 16px; box-shadow: 0 5px 0 #a8742f; font-size: 18px; }
+.btn:hover { color: #2a1d08; filter: brightness(1.05); }
+main { padding: 36px 0 20px; }
+main h2 { color: var(--em-d); font-size: 26px; font-weight: 900; margin: 36px 0 10px; line-height: 1.25; }
+main h3 { color: var(--em-d); font-size: 19px; font-weight: 900; margin: 0 0 4px; }
+main p, main li { color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card .arn { font-family: "Amiri", serif; font-weight: 700; color: #8a5a12; font-size: 22px; line-height: 1.3; }
+.note { background: #f1f8e9; border-left: 4px solid var(--em); border-radius: 12px; padding: 14px 16px; }
+.todo { background: #fff3b0; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 40px; color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+@media (max-width: 480px) { header.top nav a { margin-left: 10px; font-size: 14px; } header.top .wm svg { height: 24px; } }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 16px 64px; position: relative; }
+.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--em); color: #fff; font-weight: 900; display: grid; place-items: center; }
+.shots { display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; }
+.shots img { height: 340px; width: auto; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; background: #fff; }
+.tag { display: inline-block; background: #efe3bd; color: #5a3d08; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 99px; margin-bottom: 6px; }
+details.q { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-top: 10px; }
+details.q summary { font-weight: 800; color: var(--em-d); cursor: pointer; }
+details.q p { margin: 8px 0 0; color: var(--muted); }
+
+.hero { text-align: left; padding: 40px 0 44px; overflow: hidden; }
+.hero .wrap { max-width: 900px; display: grid; gap: 26px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 760px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; } }
+.hero h1 { font-size: clamp(34px, 8vw, 52px); }
+.hero p { margin: 0 0 8px; max-width: 520px; }
+.live { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.live .lh { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #fff6c2; font-size: 14px; margin-bottom: 10px; }
+.live .code { background: var(--gold-l); color: #2a1d08; border-radius: 10px; padding: 2px 10px; font-weight: 900; letter-spacing: 2px; }
+.lrow { display: grid; grid-template-columns: 74px 1fr 38px; gap: 8px; align-items: center; margin: 7px 0; font-size: 15px; color: #fff; font-weight: 700; }
+.lbar { height: 14px; background: rgba(255,255,255,.16); border-radius: 99px; overflow: hidden; }
+.lbar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #f6d25a, #d9a05b); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.lrow b { text-align: right; font-variant-numeric: tabular-nums; }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 6px; }
+.seg button { font: inherit; font-weight: 800; padding: 10px 16px; border-radius: 99px; border: 2px solid var(--line); background: #fff; color: var(--em-d); cursor: pointer; min-height: 44px; transition: transform .15s; }
+.seg button:hover { transform: translateY(-2px); }
+.seg button[aria-selected="true"] { background: var(--em); border-color: var(--em); color: #fff; box-shadow: 0 4px 0 var(--em-d); }
+.pan { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-top: 8px; animation: pop .35s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pan ul { margin: 10px 0 0; padding-left: 20px; } .pan li { margin: 4px 0; }
+.demo { background: linear-gradient(180deg, #fff 0%, #f6efd9 100%); border: 1px solid var(--line); border-radius: 24px; padding: 18px; margin-top: 12px; box-shadow: 0 10px 26px rgba(60,45,15,.12); }
+.dtop { display: flex; justify-content: space-between; font-weight: 800; color: var(--em-d); font-size: 14px; }
+.tbar { height: 8px; background: #eadfbf; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+.tbar i { display: block; height: 100%; width: 100%; background: var(--em); transform-origin: left; }
+.dq { font-size: 20px; font-weight: 900; color: var(--ink); margin: 0 0 12px; line-height: 1.3; }
+.ans { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.ans button { font: inherit; font-weight: 800; min-height: 56px; padding: 10px; border-radius: 16px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: transform .12s, background .2s; }
+.ans button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--em); }
+.ans button.ok { background: #d8f0df; border-color: #2d8a55; } .ans button.no { background: #fbe0dc; border-color: #c4544a; }
+.dres { text-align: center; padding: 6px 0; } .dres .big { font-size: 40px; font-weight: 900; color: var(--em-d); }
+.sf { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 12px; }
+.sf button { font: inherit; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px; cursor: pointer; color: var(--ink); }
+.sf button[aria-pressed="true"] { border-color: var(--em); background: #eaf5ee; box-shadow: 0 4px 0 var(--em); }
+.sf b { display: block; color: var(--em-d); font-size: 18px; }
+.sfd { margin-top: 10px; background: #f1f8e9; border-left: 4px solid var(--em); border-radius: 12px; padding: 12px 14px; min-height: 64px; }
+.shots { position: relative; overflow: hidden; border-radius: 20px; background: #efe7cf; padding: 16px 0; display: flex; justify-content: center; }
+.shots img { display: none; height: 380px; width: auto; border: 1px solid var(--line); border-radius: 18px; animation: pop .5s ease; }
+.shots img.on { display: block; }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; background: #d6c9a3; padding: 0; cursor: pointer; } .dots button.on { background: var(--em); width: 28px; border-radius: 99px; }
+@media (prefers-reduced-motion: reduce) { .pan, .shots img { animation: none; } .lbar i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="wm" href="/spel" aria-label="NurSpark – naar de app"><svg class="brand-wm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"  viewBox="-6 2.0 459.1 110.0"><defs><linearGradient id="nsemer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a66"/><stop offset=".55" stop-color="#2d6a4f"/><stop offset="1" stop-color="#1b4332"/></linearGradient><linearGradient id="nsrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e6b94a"/><stop offset="1" stop-color="#a8741c"/></linearGradient><linearGradient id="nsgoldT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#f6d25a"/><stop offset="1" stop-color="#d79a24"/></linearGradient><linearGradient id="nsgoldD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c94a"/><stop offset=".55" stop-color="#d99a22"/><stop offset="1" stop-color="#a86f14"/></linearGradient><linearGradient id="nsgloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="nsglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".85"/><stop offset="1" stop-color="#f6d25a" stop-opacity="0"/></radialGradient></defs><path d="M150 -9Q108 -9 86.0 13.0Q64 35 64 78V623Q64 667 86.0 690.5Q108 714 144 714Q176 714 194.0 702.0Q212 690 234 662L551 266H523V628Q523 670 544.5 692.0Q566 714 608 714Q650 714 671.5 692.0Q693 670 693 628V74Q693 36 673.0 13.5Q653 -9 619 -9Q585 -9 565.5 3.5Q546 16 524 43L207 440H235V78Q235 35 213.5 13.0Q192 -9 150 -9Z" transform="translate(0.00 82) scale(0.1 -0.1)" fill="#ffffff"/><g transform="translate(74.80 9.04) scale(0.76)"><path d="M10,56 A40,40 0 1,0 90,56 A40,40 0 0,0 85.8,38.1 A36,36 0 0,1 14.2,38.1 A40,40 0 0,0 10,56Z" fill="url(#nsgoldT)"/><path d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" transform="translate(50 30) scale(15)" fill="#fffbe0"/></g><path d="M143 -9Q99 -9 75.5 14.0Q52 37 52 81V412Q52 455 74.5 478.0Q97 501 139 501Q181 501 203.0 478.0Q225 455 225 412V371H215Q225 431 266.5 466.0Q308 501 370 503Q399 504 413.5 488.5Q428 473 429 431Q429 395 414.0 374.0Q399 353 357 349L334 347Q281 342 257.0 317.5Q233 293 233 245V81Q233 37 210.0 14.0Q187 -9 143 -9Z" transform="translate(149.80 82) scale(0.1 -0.1)" fill="#ffffff"/><path d="M317 -9Q271 -9 227.0 -2.0Q183 5 144.0 19.5Q105 34 74 55Q59 66 53.5 80.0Q48 94 50.5 107.5Q53 121 62.0 131.0Q71 141 84.0 143.5Q97 146 113 135Q158 106 208.0 92.5Q258 79 317 79Q402 79 442.5 109.5Q483 140 483 189Q483 229 454.0 252.5Q425 276 357 290L250 312Q155 332 108.5 378.0Q62 424 62 502Q62 549 81.5 588.0Q101 627 136.0 655.5Q171 684 220.0 699.0Q269 714 327 714Q389 714 443.5 698.0Q498 682 541 649Q554 640 558.5 626.5Q563 613 560.5 600.0Q558 587 549.0 578.0Q540 569 526.0 567.5Q512 566 495 577Q456 603 415.5 614.5Q375 626 326 626Q277 626 240.5 611.0Q204 596 184.5 569.0Q165 542 165 505Q165 463 192.0 438.0Q219 413 282 400L388 378Q488 357 537.0 313.0Q586 269 586 196Q586 149 567.0 111.5Q548 74 513.0 47.0Q478 20 428.5 5.5Q379 -9 317 -9Z" transform="translate(191.20 82) scale(0.1 -0.1)" fill="#f6d25a"/><path d="M121 -187Q97 -187 84.0 -174.0Q71 -161 71 -136V444Q71 469 84.0 482.0Q97 495 120 495Q144 495 157.0 482.0Q170 469 170 444V357L159 378Q175 432 222.0 464.5Q269 497 333 497Q398 497 446.5 466.0Q495 435 521.5 379.0Q548 323 548 244Q548 167 521.5 109.5Q495 52 447.0 21.5Q399 -9 333 -9Q270 -9 223.0 23.0Q176 55 160 108H172V-136Q172 -161 158.5 -174.0Q145 -187 121 -187ZM308 69Q350 69 381.0 89.0Q412 109 429.0 148.0Q446 187 446 244Q446 330 408.5 374.0Q371 418 308 418Q267 418 235.5 398.5Q204 379 187.0 340.0Q170 301 170 244Q170 159 208.0 114.0Q246 69 308 69Z" transform="translate(251.40 82) scale(0.1 -0.1)" fill="#f6d25a"/><path d="M227 -9Q176 -9 135.5 11.0Q95 31 72.0 65.0Q49 99 49 142Q49 196 76.5 227.5Q104 259 167.5 272.5Q231 286 339 286H386V224H340Q268 224 226.0 217.0Q184 210 166.5 193.5Q149 177 149 148Q149 110 175.0 86.5Q201 63 247 63Q284 63 312.0 80.5Q340 98 356.5 128.0Q373 158 373 197V312Q373 369 349.0 394.0Q325 419 270 419Q238 419 203.5 411.0Q169 403 132 384Q115 376 103.0 379.0Q91 382 84.0 392.5Q77 403 76.5 415.5Q76 428 82.5 440.0Q89 452 105 458Q149 479 192.0 488.0Q235 497 273 497Q340 497 383.5 476.0Q427 455 448.0 412.0Q469 369 469 301V44Q469 20 457.0 6.5Q445 -7 422 -7Q400 -7 387.0 6.5Q374 20 374 44V109H383Q375 72 353.5 45.5Q332 19 300.0 5.0Q268 -9 227 -9Z" transform="translate(308.50 82) scale(0.1 -0.1)" fill="#f6d25a"/><path d="M122 -7Q97 -7 84.0 6.5Q71 20 71 44V444Q71 469 84.0 482.0Q97 495 120 495Q144 495 156.5 482.0Q169 469 169 444V371H159Q175 431 218.0 462.0Q261 493 328 498Q346 499 356.5 489.0Q367 479 368 458Q370 437 359.0 424.5Q348 412 325 410L306 408Q241 402 207.0 367.0Q173 332 173 271V44Q173 20 160.5 6.5Q148 -7 122 -7Z" transform="translate(360.20 82) scale(0.1 -0.1)" fill="#f6d25a"/><path d="M121 -7Q97 -7 84.0 6.5Q71 20 71 44V661Q71 686 84.0 699.0Q97 712 121 712Q145 712 158.5 699.0Q172 686 172 661V275H174L361 461Q377 477 390.0 486.0Q403 495 424 495Q445 495 456.0 484.0Q467 473 467.0 457.5Q467 442 452 426L254 230V277L470 62Q486 46 485.0 30.0Q484 14 472.0 3.5Q460 -7 442 -7Q419 -7 405.5 2.0Q392 11 374 29L174 223H172V44Q172 -7 121 -7Z" transform="translate(395.50 82) scale(0.1 -0.1)" fill="#f6d25a"/></svg></a><nav aria-label="Pagina's"><a href="/over/" aria-current="page">Over</a><a href="/privacy/">Privacy</a></nav></div></header>
+
+<section class="hero">
+<div class="wrap">
+<div>
+<h1>Halaqa Spark</h1>
+<p>Zet je klas, madrassa of gezin in beweging met een live quiz. Iedereen speelt mee op zijn eigen telefoon, jij ziet het scorebord live.</p>
+<div class="slogan">Gratis · geen account voor leerlingen</div>
+<a class="btn" href="/klas/">Start Halaqa Spark</a> <a class="btn" style="background:#fff;color:var(--em-d);box-shadow:0 5px 0 #b9c9bf" href="#probeer">Probeer het zelf</a>
+</div>
+<div class="live" aria-hidden="true"><div class="lh"><span>Live scorebord</span><span class="code">4827</span></div>
+<div class="lrow"><span>Aisha</span><span class="lbar"><i data-w="88"></i></span><b>880</b></div>
+<div class="lrow"><span>Yusuf</span><span class="lbar"><i data-w="74"></i></span><b>740</b></div>
+<div class="lrow"><span>Maryam</span><span class="lbar"><i data-w="61"></i></span><b>610</b></div>
+<div class="lrow"><span>Ahmed</span><span class="lbar"><i data-w="43"></i></span><b>430</b></div></div>
+</div>
+</section>
+
+<main class="wrap">
+<h2>Wat is Halaqa Spark?</h2>
+<p>Halaqa Spark is een quiz die je samen speelt. Jij maakt een quiz, zet hem op het digibord of op je scherm, en iedereen doet mee met zijn eigen telefoon, tablet of Chromebook. Het scorebord staat voor iedereen zichtbaar.</p>
+<p>Je kunt ook <b>huiswerk</b> geven. Dan speelt iedereen in het eigen tempo en zie je daarna wie wat goed had.</p>
+
+<h2>Zo werkt het</h2>
+<ol class="steps">
+<li><h3>Maak een quiz</h3><p>Eigen vragen, per vraag de tijd en de punten. Meerkeuze, waar of niet waar, typ het antwoord, juiste volgorde, schuifbalk, peiling en woordwolk.</p></li>
+<li><h3>Speel live of geef huiswerk</h3><p>Zet het scherm op het digibord. Leerlingen scannen de QR-code of gaan naar nurspark.app/klas en vullen de code en een bijnaam in. Of kies een einddatum en deel de huiswerkcode met WhatsApp.</p></li>
+<li><h3>Bekijk de uitslag</h3><p>Per leerling en per vraag. Download de uitslag voor Excel of speel nog een keer.</p></li>
+</ol>
+
+<h2 id="probeer">Probeer het zelf</h2>
+<p>Zo voelt het voor een leerling. Beantwoord drie vragen en kijk waar je op het scorebord komt.</p>
+<div class="demo" id="demo" aria-live="polite"></div>
+
+<h2>Kies een spelvorm</h2>
+<div class="sf" role="group" aria-label="Spelvormen">
+<button type="button" data-sf="0" aria-pressed="true"><b>Klassiek</b>Wie het snelst is wint</button>
+<button type="button" data-sf="1" aria-pressed="false"><b>Karavaan</b>Samen naar de oase</button>
+<button type="button" data-sf="2" aria-pressed="false"><b>Sadaqa</b>Munten weggeven</button>
+</div>
+<div class="sfd" id="sfd"></div>
+
+<h2>Voor wie is het?</h2>
+<div class="seg" role="tablist" aria-label="Kies wie je bent">
+<button type="button" role="tab" data-t="0" aria-selected="true">Docent op school</button>
+<button type="button" role="tab" data-t="1" aria-selected="false">Madrassa</button>
+<button type="button" role="tab" data-t="2" aria-selected="false">Gezin</button>
+</div>
+<div class="pan" id="pan" role="tabpanel"></div>
+
+<h2>Zo ziet het eruit</h2>
+<div class="shots" id="shots" role="group" aria-label="Schermen van Halaqa Spark">
+<img class="on" src="/voorpagina/halaqa-quiz-maken.webp" width="560" height="1085" alt="Een quiz maken voor je klas">
+<img src="/voorpagina/halaqa-code.webp" width="560" height="1085" alt="Leerlingen doen mee met een code of QR-code" loading="lazy">
+<img src="/voorpagina/halaqa-spelvorm.webp" width="560" height="1085" alt="Kies een spelvorm en bekijk het scorebord" loading="lazy">
+</div>
+<div class="dots" id="dots"></div>
+
+<h2>Veilig en eenvoudig</h2>
+<div class="note">
+<p>Leerlingen hebben geen account nodig en gebruiken een bijnaam. Er zijn geen advertenties. De naam van de docent is niet zichtbaar voor leerlingen. Halaqa Spark is gratis.</p>
+<p>Let op: een quiz en huiswerk staan in de browser waarmee je ze gemaakt hebt. Gebruik dus steeds dezelfde browser. Je bent zelf verantwoordelijk voor de inhoud van je vragen. Lees meer in het <a href="/privacy/">privacybeleid</a>.</p>
+</div>
+
+<h2>Veelgestelde vragen</h2>
+<details class="q"><summary>Hebben leerlingen een account nodig?</summary><p>Nee. Leerlingen vullen de code en een bijnaam in en doen mee.</p></details>
+<details class="q"><summary>Wat heb ik nodig?</summary><p>Een scherm voor de quiz, bijvoorbeeld een digibord, en een telefoon, tablet of Chromebook per leerling of per team. Het werkt in de browser, je hoeft niets te installeren.</p></details>
+<details class="q"><summary>Wat kost het?</summary><p>Niets. Halaqa Spark is gratis.</p></details>
+<details class="q"><summary>Kan ik huiswerk geven?</summary><p>Ja. Kies een einddatum en deel de code. Leerlingen spelen in hun eigen tempo, zonder tijdsdruk.</p></details>
+
+<p><a class="btn" href="/klas/">Start Halaqa Spark</a></p>
+</main>
+
+<footer><div class="wrap"><span>NurSpark is een app van <a href="https://zeno-innovations.com/" rel="noopener">Zeno Innovations</a></span><span><a href="/spel">Naar de app</a> · <a href="/privacy/">Privacybeleid</a></span></div></footer>
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(i){return document.getElementById(i);}
+/* scorebord laat de balken groeien */
+setTimeout(function(){document.querySelectorAll(".lbar i").forEach(function(e){e.style.width=e.dataset.w+"%";});},300);
+/* tabs */
+var P=[["Docent op school","Zet de quiz op het digibord. Leerlingen spelen mee met hun telefoon of Chromebook, zonder account.",["Maak een quiz bij je les, of herhaal de stof van vorige week","Gebruik huiswerk als oefening thuis, met een einddatum","Bekijk de uitslag per leerling en per vraag, en download voor Excel"]],
+["Madrassa","Maak vragen bij de les van die week en laat iedereen meedoen, ook de stillere kinderen.",["Vragen over Salah, Wudhu, de Seerah of de Koran","Speel Karavaan: de hele groep werkt samen","Deel de huiswerkcode met de ouders via WhatsApp"]],
+["Gezin","Speel thuis met kinderen en ouders op één scherm. Een leuke manier om samen te leren.",["Een quiz op de bank of aan tafel, met een scorebord","Kies Sadaqa: wie het weet, helpt de ander","Geen account en geen advertenties"]]];
+var seg=document.querySelectorAll(".seg button");
+function tab(i){seg.forEach(function(b,k){b.setAttribute("aria-selected",k==i?"true":"false");});var d=P[i];$("pan").innerHTML="<h3>"+d[0]+"</h3><p style=\"margin:4px 0 0\">"+d[1]+"</p><ul>"+d[2].map(function(x){return"<li>"+x+"</li>";}).join("")+"</ul>";}
+seg.forEach(function(b){b.addEventListener("click",function(){tab(+b.dataset.t);});}); tab(0);
+/* spelvormen */
+var F=["Iedereen speelt voor zichzelf. Wie het snelst is en het meest goed heeft, wint. Het scorebord staat op het digibord.","De hele groep brengt samen de karavaan naar de oase. Elk goed antwoord telt mee, dus jullie winnen als team.","Wie een vraag goed heeft, kan munten weggeven aan een klasgenoot die achterloopt. Zo leer je ook om te delen."];
+var fb=document.querySelectorAll(".sf button");
+function sf(i){fb.forEach(function(b,k){b.setAttribute("aria-pressed",k==i?"true":"false");});$("sfd").textContent=F[i];}
+fb.forEach(function(b){b.addEventListener("click",function(){sf(+b.dataset.sf);});}); sf(0);
+/* mini-quiz */
+var Q=[["Hoeveel zuilen heeft de Islam?",["3","5","7","9"],1],["Wat doe je vóór de Salah?",["Wudhu","Zwemmen","Slapen","Koken"],0],["Hoeveel keer per dag doen we de verplichte Salah?",["3","4","5","6"],2]];
+var qi=0,pts=0,lock=false,tm=null;
+function qstart(){qi=0;pts=0;qshow();}
+function qshow(){var d=$("demo");if(qi>=Q.length){var n=pts>=2000?1:pts>=1000?2:3;var names=["Aisha","Yusuf","Maryam"];var rows=[["Aisha",2700],["Yusuf",1850],["Maryam",900]];rows.push(["Jij",pts]);rows.sort(function(a,b){return b[1]-a[1];});d.innerHTML="<div class=\"dres\"><div class=\"big\">"+pts+" punten</div><p style=\"margin:4px 0 12px\">Plek "+(rows.map(function(r){return r[0];}).indexOf("Jij")+1)+" van 4</p>"+rows.map(function(r){return"<div class=\"lrow\" style=\"color:var(--ink);grid-template-columns:70px 1fr 48px\"><span>"+r[0]+"</span><span class=\"lbar\" style=\"background:#eadfbf\"><i style=\"width:"+Math.round(r[1]/30)+"%\"></i></span><b>"+r[1]+"</b></div>";}).join("")+"</div><p style=\"text-align:center;margin:12px 0 0\"><button class=\"btn\" style=\"margin:0;border:0;cursor:pointer;font-family:inherit\" id=\"again\" type=\"button\">Nog een keer</button></p>";$("again").onclick=qstart;return;}
+var q=Q[qi];d.innerHTML="<div class=\"dtop\"><span>Vraag "+(qi+1)+" van "+Q.length+"</span><span>"+pts+" punten</span></div><div class=\"tbar\"><i id=\"tb\"></i></div><p class=\"dq\">"+q[0]+"</p><div class=\"ans\">"+q[1].map(function(a,k){return"<button type=\"button\" data-k=\""+k+"\">"+a+"</button>";}).join("")+"</div>";
+lock=false;var t0=Date.now(),T=12000,tb=$("tb");clearInterval(tm);tm=setInterval(function(){var f=Math.max(0,1-(Date.now()-t0)/T);tb.style.transform="scaleX("+f+")";if(f<=0){clearInterval(tm);pick(-1,0);}},60);
+d.querySelectorAll(".ans button").forEach(function(b){b.onclick=function(){pick(+b.dataset.k,Math.max(0,1-(Date.now()-t0)/T));};});}
+function pick(k,f){if(lock)return;lock=true;clearInterval(tm);var q=Q[qi],bs=document.querySelectorAll(".ans button");bs.forEach(function(b,i){b.disabled=true;if(i==q[2])b.classList.add("ok");else if(i==k)b.classList.add("no");});if(k==q[2])pts+=Math.round(500+500*f)*1;setTimeout(function(){qi++;qshow();},1100);}
+qstart();
+/* schermen als slideshow */
+var im=document.querySelectorAll("#shots img"),dt=$("dots"),cur=0,auto=null;
+im.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Scherm "+(i+1));b.onclick=function(){go(i,true);};dt.appendChild(b);});
+function go(i,stop){cur=i;im.forEach(function(e,k){e.classList.toggle("on",k==i);});dt.querySelectorAll("button").forEach(function(b,k){b.classList.toggle("on",k==i);});if(stop)clearInterval(auto);}
+go(0);if(!rm)auto=setInterval(function(){go((cur+1)%im.length);},3500);
+})();
+</script>
+</body>
+</html>
