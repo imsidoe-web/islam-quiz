@@ -10291,9 +10291,40 @@ return exports;})();
     for (let i = 0; i < tk.length - 1; i++) { acc += tk[i].length + 1; const d = Math.abs(acc - half); if (d < bd) { bd = d; best = i + 1; } }
     return [tk.slice(0, best).join(" "), tk.slice(best).join(" ")];
   }
+  function mbFlow(pg) {
+    const W = pg.clientWidth; if (!W) return;
+    pg.style.fontSize = Math.max(20, Math.min(32, Math.round(W * 0.078))) + "px";
+    const html = function (t) { return t.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
+    let seg = [];
+    const flush = function () {
+      if (!seg.length) return;
+      const toks = [];
+      seg.forEach(function (d) { d.style.display = "none"; d.textContent.split(" ").forEach(function (w) { if (!w) return; if (w[0] === "\uFD3F" && toks.length) toks[toks.length - 1] += " " + w; else toks.push(w); }); });
+      const m = document.createElement("div"); m.className = "bk-l bk-g"; m.style.visibility = "hidden";
+      const ms = document.createElement("span"); m.appendChild(ms); seg[0].parentNode.insertBefore(m, seg[0]);
+      const lines = []; let cur = [];
+      toks.forEach(function (t) { ms.innerHTML = html(cur.concat([t]).join(" ")); if (ms.offsetWidth > W && cur.length) { lines.push(cur); cur = [t]; } else cur.push(t); });
+      if (cur.length) lines.push(cur);
+      lines.forEach(function (L, i) {
+        const t = L.join(" "); ms.innerHTML = html(t);
+        const w = ms.offsetWidth, g = (t.match(/ /g) || []).length, d = document.createElement("div"), sp = document.createElement("span");
+        d.className = "bk-l bk-g"; sp.innerHTML = html(t);
+        if (g && (i < lines.length - 1 || w >= W * 0.8)) sp.style.wordSpacing = Math.max(0, (W - w - 1) / g).toFixed(2) + "px";
+        d.appendChild(sp); m.parentNode.insertBefore(d, m);
+      });
+      m.remove(); seg = [];
+    };
+    Array.prototype.slice.call(pg.children).forEach(function (k) {
+      if (k.classList.contains("bk-l") && !k.classList.contains("bk-b") && !k.classList.contains("bk-g")) seg.push(k); else flush();
+    });
+    flush();
+  }
   function mbFit() {
     const pg = document.querySelector(".bk-page"); if (!pg) return;
     const sp = Array.prototype.slice.call(pg.querySelectorAll(".bk-l:not(.bk-b) > span")); if (!sp.length) return;
+    Array.prototype.forEach.call(pg.querySelectorAll(".bk-g"), function (x) { x.remove(); });
+    Array.prototype.forEach.call(pg.querySelectorAll(".bk-l"), function (x) { x.style.display = ""; });
+    if (pg.dataset.big === "1") { mbFlow(pg); return; }
     pg.style.fontSize = "40px"; sp.forEach(function (x) { x.style.wordSpacing = "0px"; });
     const W = pg.clientWidth; if (!W) return;
     let mx = 0; sp.forEach(function (x) { mx = Math.max(mx, x.offsetWidth); });
@@ -10565,7 +10596,7 @@ return exports;})();
     const s = qSurah, sz = S.qSize || 3;
     const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" && mkOwner() ? "tajweed" : (S.qMode === "boek" && mkOwner() ? "boek" : "ayah"));
     let h = hubTop(Q_TR[s - 1], "quran", "", "Soera " + s + " · " + Q_N[s - 1] + " verzen · " + qPlace(s)) + qaTopHtml() +
-      '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">Vers voor vers</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button><button type="button" data-act="q-mode" data-m="boek" aria-pressed="' + (mode === "boek") + '">Boek</button>' : "") + '</div>' +
+      '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">' + (mkOwner() ? "Per vers" : "Vers voor vers") + '</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button><button type="button" data-act="q-mode" data-m="boek" aria-pressed="' + (mode === "boek") + '">Boek</button>' : "") + '</div>' +
       '<div class="q-bar' + "" + '"><button data-act="q-size" data-d="-1" aria-label="Kleinere letters">A−</button><span id="qGoal">' + qGoalTxt() + '</span><button data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>';
     if (!QDATA) { qLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (qErr ? "De Koran kon niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De Koran wordt geladen…") + "</p>" + (qErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
     const ay = QDATA[s - 1], marks = qState().marks;
@@ -10603,11 +10634,11 @@ return exports;})();
       if (!MBK) { mbLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (mbErr ? "De pagina's konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De pagina's worden geladen…") + "</p>" + (mbErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
       if (!mbPg) mbPg = MBSP[s] || 1;
       const pg = mbPg;
-      let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no">';
+      let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no" data-big="' + (S.qBk !== 1 && pg > 2 ? "1" : "0") + '">';
       MBK[pg - 1].forEach(function (x) {
         if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
-        else (S.qBk !== 1 && pg > 2 ? mbSplit(x) : [x]).forEach(function (y) { pgH += '<div class="bk-l"><span>' + y.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
+        else [x].forEach(function (y) { pgH += '<div class="bk-l"><span>' + y.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
       });
       pgH += '</div><p class="bk-no">Pagina ' + pg + " van 604</p></div>";
       const bn = '<div class="q-nav bk-nav">' + (pg < 604 ? '<button class="btn bk-next" data-act="bk-go" data-p="' + (pg + 1) + '">Volgende pagina</button>' : "") + (pg > 1 ? '<button class="btn ghost bk-prev" data-act="bk-go" data-p="' + (pg - 1) + '">Vorige pagina</button>' : "") + "</div>";
