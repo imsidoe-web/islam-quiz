@@ -10700,6 +10700,25 @@ return exports;})();
   /* Koran-dagboek: plaatjes. Boven: thema van het vers (veld "i"), anders afwisselend uit deze lijst. Onder (bij Mijn journal): schrijf-plaatjes */
   const QJ_BOVEN = ["lezer", "schrijver6", "samen", "schrijver7", "schrijver8"];
   const QJ_ONDER = ["schrijver5", "schrijver", "schrijver4", "schrijver2", "schrijver3"];
+  /* Koran-lezer: swipe naar rechts = terug, naar links = volgende soera */
+  (function () {
+    let sx = 0, sy = 0, st = 0, ok = false;
+    document.addEventListener("touchstart", function (e) {
+      ok = false;
+      if (screen !== "qread" || e.touches.length !== 1) return;
+      if (e.target.closest && e.target.closest("textarea, input, select, button, a, summary, .qv-tog, .q-bar")) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); ok = true;
+    }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (!ok) return; ok = false;
+      if (screen !== "qread") return;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Date.now() - st > 700 || Math.abs(dx) < 90 || Math.abs(dy) > Math.abs(dx) * 0.5) return;
+      const sel = window.getSelection && String(window.getSelection()); if (sel) return;
+      const b = dx > 0 ? document.querySelector(".hub-back") : document.querySelector('.q-nav [data-act="q-open"]');
+      if (b) b.click();
+    }, { passive: true });
+  })();
   /* Koran-dagboek: swipen naar het vorige of volgende vers */
   (function () {
     let sx = 0, sy = 0, st = 0, ok = false;
