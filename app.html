@@ -10313,7 +10313,7 @@ return exports;})();
     if (MBTJ || mbtjBusy) return; mbtjBusy = true;
     fetch("quran/mushaf-tajweed.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { MBTJ = d; mbtjBusy = false; if (screen === "qread") render(); }).catch(function () { mbtjBusy = false; });
   }
-  const SJ_RE = /\u06E9\u200F?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>';
+  const SJ_RE = /\u06E9\u200F?(?:\s*\uFD3F[^\uFD3E]*\uFD3E)?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>';
   function mbSplit(x) {
     const tk = []; x.split(" ").forEach(function (w) { if (w[0] === "\uFD3F" && tk.length) tk[tk.length - 1] += " " + w; else tk.push(w); });
     if (tk.length < 2) return [x];
