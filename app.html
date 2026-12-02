@@ -1781,6 +1781,7 @@ body .qvx .qh2 .qh2-t i { font-style: normal; color: var(--qgold); font-size: .8
 body .qvx .qh2-sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .8rem; color: var(--qmut); font-weight: 600; }
 .qs-back { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); }
 .qs-sheet { position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; max-width: 700px; margin: 0 auto; max-height: 82vh; overflow: auto; background: var(--qbg); color: var(--qtx); border-radius: 22px 22px 0 0; border: 1.5px solid var(--qline); border-bottom: 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+body.qs-lock { overflow: hidden; } .qs-sheet { overscroll-behavior: contain; touch-action: pan-y; } .qs-back { touch-action: none; }
 .qs-hd { display: flex; justify-content: space-between; align-items: center; } .qs-hd h3 { margin: 0; font-family: var(--qser); color: var(--qgold); font-size: 1.4rem; }
 .qs-x { appearance: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--qline); background: var(--qcard); color: var(--qgold); font-size: 1rem; cursor: pointer; }
 .qs-l { margin: 16px 0 8px; color: var(--qmut); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
@@ -11905,6 +11906,7 @@ return exports;})();
   }
 
   function afterQreadRender() {
+    document.body.classList.toggle("qs-lock", !!qsOpen);
     if (document.querySelector(".bk-page")) { mbFit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mbFit); }
     clearInterval(qTick); if (qObs) { qObs.disconnect(); qObs = null; }
     if (qaK && +qaK.split(":")[0] !== qSurah) qaStop();
@@ -18251,7 +18253,7 @@ return exports;})();
       case "fout": play("click"); screen = "fout"; render(); break;
       case "dua": play("click"); screen = "dua"; render(); break;
       case "today": play("click"); screen = "today"; render(); break;
-      case "quran": qsOpen = false; play("click"); screen = "quran"; render(); break;
+      case "quran": qsOpen = false; document.body.classList.remove("qs-lock"); play("click"); screen = "quran"; render(); break;
       case "q-recent-clear": { qState().recent = []; saveState(); render(); break; }
       case "bk-go": { const bp = Math.max(1, Math.min(604, parseInt(el.dataset.p, 10) || 1)); if (MBK) { mbPg = bp; qSurah = MBT[bp] || qSurah; } play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "qs-open": { qsOpen = true; play("click"); render(); break; }
