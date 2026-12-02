@@ -1758,7 +1758,9 @@ body .qvx.qvx-dark { --bn-bar: #17231f; --bn-bar-tx: #e8c766; --bn-dim: .8; }
 .qbn { margin: 6px 0 14px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25)); }
 .qbn-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 22px; background: var(--bn-bar); border: 2px solid #D9A05B; border-bottom: 0; border-radius: 16px 16px 0 0; color: var(--bn-bar-tx); font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.1rem; }
 .qbn-art { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1400 / 594; background: url("quran/surah-banner.webp") center / 100% 100% no-repeat; border-radius: 0 0 10px 10px; filter: brightness(var(--bn-dim)); }
-.qbn-ar { position: absolute; left: 30%; width: 40%; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Aref Ruqaa", "Amiri", "Scheherazade New", serif; font-weight: 700; font-size: var(--fs, 7cqw); line-height: 1.7; color: var(--bn-ink); text-shadow: 0 1px 0 rgba(255, 245, 210, .7); overflow: visible; white-space: nowrap; }
+.qbn-ar { position: absolute; left: 29%; width: 42%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; font-family: "Aref Ruqaa", "Amiri", "Scheherazade New", serif; font-weight: 700; color: var(--bn-ink); text-shadow: 0 1px 0 rgba(255, 245, 210, .7); white-space: nowrap; }
+.qbn-s { font-size: calc(var(--fs, 8cqw) * .5); line-height: 1.5; opacity: .85; } .qbn-n { font-size: var(--fs, 8cqw); line-height: 1.75; }
+.tj-info + .q-page, .tj-info + .q-page:has(.qbn) { margin-top: 0; } .q-page:has(.qbn) { padding-top: 0; }
 body .q-page:has(.qbn) .q-ph { display: none; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
@@ -10493,11 +10495,13 @@ return exports;})();
     return qvWrap(h);
   }
   /* v535 (proef, beheerder): soera-banner = lege banner-afbeelding (quran/surah-banner.webp) met tekst eroverheen. Kleuren via CSS-variabelen, licht en donker. */
+  /* v536: soeranamen met klinkers voor de banner (voorstel van Claude, nog te laten nakijken; grondletters zijn vergeleken met Q_AR) */
+  const QB_TSH = ["الْفَاتِحَةِ", "الْبَقَرَةِ", "آلِ عِمْرَانَ", "النِّسَاءِ", "الْمَائِدَةِ", "الْأَنْعَامِ", "الْأَعْرَافِ", "الْأَنْفَالِ", "التَّوْبَةِ", "يُونُسَ", "هُودٍ", "يُوسُفَ", "الرَّعْدِ", "إِبْرَاهِيمَ", "الْحِجْرِ", "النَّحْلِ", "الْإِسْرَاءِ", "الْكَهْفِ", "مَرْيَمَ", "طه", "الْأَنْبِيَاءِ", "الْحَجِّ", "الْمُؤْمِنُونَ", "النُّورِ", "الْفُرْقَانِ", "الشُّعَرَاءِ", "النَّمْلِ", "الْقَصَصِ", "الْعَنْكَبُوتِ", "الرُّومِ", "لُقْمَانَ", "السَّجْدَةِ", "الْأَحْزَابِ", "سَبَأٍ", "فَاطِرٍ", "يس", "الصَّافَّاتِ", "ص", "الزُّمَرِ", "غَافِرٍ", "فُصِّلَتْ", "الشُّورَى", "الزُّخْرُفِ", "الدُّخَانِ", "الْجَاثِيَةِ", "الْأَحْقَافِ", "مُحَمَّدٍ", "الْفَتْحِ", "الْحُجُرَاتِ", "ق", "الذَّارِيَاتِ", "الطُّورِ", "النَّجْمِ", "الْقَمَرِ", "الرَّحْمَٰنِ", "الْوَاقِعَةِ", "الْحَدِيدِ", "الْمُجَادَلَةِ", "الْحَشْرِ", "الْمُمْتَحَنَةِ", "الصَّفِّ", "الْجُمُعَةِ", "الْمُنَافِقُونَ", "التَّغَابُنِ", "الطَّلَاقِ", "التَّحْرِيمِ", "الْمُلْكِ", "الْقَلَمِ", "الْحَاقَّةِ", "الْمَعَارِجِ", "نُوحٍ", "الْجِنِّ", "الْمُزَّمِّلِ", "الْمُدَّثِّرِ", "الْقِيَامَةِ", "الْإِنْسَانِ", "الْمُرْسَلَاتِ", "النَّبَأِ", "النَّازِعَاتِ", "عَبَسَ", "التَّكْوِيرِ", "الِانْفِطَارِ", "الْمُطَفِّفِينَ", "الِانْشِقَاقِ", "الْبُرُوجِ", "الطَّارِقِ", "الْأَعْلَى", "الْغَاشِيَةِ", "الْفَجْرِ", "الْبَلَدِ", "الشَّمْسِ", "اللَّيْلِ", "الضُّحَى", "الشَّرْحِ", "التِّينِ", "الْعَلَقِ", "الْقَدْرِ", "الْبَيِّنَةِ", "الزَّلْزَلَةِ", "الْعَادِيَاتِ", "الْقَارِعَةِ", "التَّكَاثُرِ", "الْعَصْرِ", "الْهُمَزَةِ", "الْفِيلِ", "قُرَيْشٍ", "الْمَاعُونِ", "الْكَوْثَرِ", "الْكَافِرُونَ", "النَّصْرِ", "الْمَسَدِ", "الْإِخْلَاصِ", "الْفَلَقِ", "النَّاسِ"];
   function qbBanner(s) {
     const jz = Q_JUZ.reduce(function (r, k, j) { return +k.split(":")[0] <= s ? j + 1 : r; }, 1);
-    const ar = "سورة " + Q_AR[s - 1], n = Math.max(5, Math.min(11, 98 / ar.length));
+    const nm = Q_AR[s - 1], n = Math.max(7, Math.min(12.5, 90 / nm.length)), tsh = QB_TSH[s - 1] || nm;
     return '<div class="qbn" dir="ltr"><div class="qbn-bar"><span>' + esc(Q_TR[s - 1]) + '</span><span>Juz ' + jz + '</span></div>' +
-      '<div class="qbn-art" style="--fs:' + n.toFixed(2) + 'cqw"><div class="qbn-ar" lang="ar" dir="rtl" translate="no">' + esc(ar) + "</div></div></div>";
+      '<div class="qbn-art" style="--fs:' + n.toFixed(2) + 'cqw"><div class="qbn-ar" lang="ar" dir="rtl" translate="no"><span class="qbn-s">سُورَةُ</span><span class="qbn-n">' + esc(tsh) + "</span></div></div></div>";
   }
   function qNorm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘'`\-\s]/g, ""); }
   function afterQuranRender() {
