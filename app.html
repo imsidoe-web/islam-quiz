@@ -10295,21 +10295,31 @@ return exports;})();
     const W = pg.clientWidth; if (!W) return;
     pg.style.fontSize = Math.max(16, Math.min(40, Math.round(W * 0.078 * [0.8, 0.9, 1, 1.12, 1.25][Math.max(0, Math.min(4, (S.qSize || 3) - 1))]))) + "px";
     const html = function (t) { return t.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
-    let seg = [];
+    let seg = []; const fs = parseFloat(pg.style.fontSize) || 24;
     const flush = function () {
       if (!seg.length) return;
       const toks = [];
       seg.forEach(function (d) { d.style.display = "none"; d.textContent.split(" ").forEach(function (w) { if (!w) return; if (w[0] === "\uFD3F" && toks.length) toks[toks.length - 1] += " " + w; else toks.push(w); }); });
       const m = document.createElement("div"); m.className = "bk-l bk-g"; m.style.visibility = "hidden";
       const ms = document.createElement("span"); m.appendChild(ms); seg[0].parentNode.insertBefore(m, seg[0]);
-      const lines = []; let cur = [];
-      toks.forEach(function (t) { ms.innerHTML = html(cur.concat([t]).join(" ")); if (ms.offsetWidth > W && cur.length) { lines.push(cur); cur = [t]; } else cur.push(t); });
-      if (cur.length) lines.push(cur);
+      const wt = toks.map(function (t) { ms.innerHTML = html(t); return ms.offsetWidth; });
+      ms.textContent = "\u0628 \u0628"; const w2 = ms.offsetWidth; ms.textContent = "\u0628"; const sp0 = w2 - 2 * ms.offsetWidth;
+      const n = toks.length, best = [0], prv = [0];
+      for (let j = 1; j <= n; j++) {
+        best[j] = 1e18; prv[j] = j - 1; let ws = 0;
+        for (let i = j - 1; i >= 0; i--) {
+          ws += wt[i]; const wd = ws + (j - i - 1) * sp0;
+          if (wd > W * 1.002 && i < j - 1) break;
+          const slack = Math.max(0, W - wd), cost = j === n ? (wd >= W * 0.8 ? slack * slack * 0.2 : 0) : slack * slack;
+          if (best[i] + cost < best[j]) { best[j] = best[i] + cost; prv[j] = i; }
+        }
+      }
+      const lines = []; for (let j = n; j > 0; j = prv[j]) lines.unshift(toks.slice(prv[j], j));
       lines.forEach(function (L, i) {
         const t = L.join(" "); ms.innerHTML = html(t);
         const w = ms.offsetWidth, g = (t.match(/ /g) || []).length, d = document.createElement("div"), sp = document.createElement("span");
         d.className = "bk-l bk-g"; sp.innerHTML = html(t);
-        if (g && (i < lines.length - 1 || w >= W * 0.8)) sp.style.wordSpacing = Math.max(0, (W - w - 1) / g).toFixed(2) + "px";
+        if (g && (i < lines.length - 1 || w >= W * 0.8)) sp.style.wordSpacing = Math.max(-fs * 0.1, (W - w - 1) / g).toFixed(2) + "px";
         d.appendChild(sp); m.parentNode.insertBefore(d, m);
       });
       m.remove(); seg = [];
