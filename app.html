@@ -17247,7 +17247,7 @@ return exports;})();
     if (jsc && !jsc.dataset.bs) { jsc.dataset.bs = 1; jsc.addEventListener("scroll", function () { if (!jsc._raf) jsc._raf = requestAnimationFrame(function () { jsc._raf = 0; jBarSync(); jHereSync(); }); }, { passive: true }); }
   }
 
-  function viewBoard() { const h = viewBoardOld(); return mkOwner() ? '<div class="sb-pg">' + h + "</div>" : h; } /* v497: nieuwe stijl eerst alleen beheerder */
+  function viewBoard() { const h = viewBoardOld(); return '<div class="sb-pg">' + h + "</div>"; } /* nieuwe Scorebord-stijl voor iedereen (v514) */
   function viewBoardOld() {
     const lv = boardLevel;
     if (boardScope === null) boardScope = (sbUser || (P && P.gid)) ? "global" : "local";
