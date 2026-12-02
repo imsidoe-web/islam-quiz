@@ -1541,11 +1541,12 @@ body.jfull .reward-flyer { top: 160px; }
 .al-pg .album-set { background: radial-gradient(120% 70% at 50% 0%, #fffdf6, #faf3e2 60%, #f1e6cb); border: 5px solid #cdb27a; border-radius: 30px; color: #2f3a33; box-shadow: 0 8px 0 #b9a068, 0 14px 22px rgba(60, 40, 10, .25), inset 0 0 0 2px #fff8e6; }
 .al-pg .album-set h3 { background: linear-gradient(180deg, #2f8a63, #1b4332); color: #fbeab0; border: 2px solid #d6b05c; text-shadow: 0 2px 0 rgba(0, 0, 0, .4); box-shadow: 0 4px 0 #0f2d21, inset 0 2px 0 rgba(255, 255, 255, .3); }
 .al-pg .as-c { background: rgba(0, 0, 0, .3); color: #fbeab0; }
-.al-pg .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 24px 22px; padding: 10px 14px 6px; }
+.al-pg .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 22px 16px; padding: 10px 8px 6px; }
 .al-pg .album-grid > .ac:nth-child(odd) { --rot: -1.8deg; } .al-pg .album-grid > .ac:nth-child(even) { --rot: 1.6deg; }
 .al-pg .ac { display: flex; flex-direction: column; min-width: 0; }
 .al-pg .ac-art { flex: 0 0 auto; }
-.al-pg .ac b { margin-top: auto; padding: 7px 6px 8px; font-size: .82rem; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.al-pg .ac { padding: 8px 7px 9px; }
+.al-pg .ac b { margin-top: auto; padding: 7px 2px 8px; font-size: clamp(.64rem, 3.05vw, .8rem); letter-spacing: 0; line-height: 1.15; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: center; }
 .al-pg .ac-art + b { margin-top: 8px; }
 .al-pg .ac { justify-content: space-between; }
 .al-pg .ac { background: linear-gradient(180deg, #fffdf2, #f5e8c6); box-shadow: 0 7px 0 #b9a068, 0 12px 14px rgba(60, 40, 10, .22), inset 0 0 0 2px #fff; border: 3px solid #d6b05c; }
