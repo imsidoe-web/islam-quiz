@@ -1770,6 +1770,26 @@ body .qvx.qvx-dark.qvg .q-bar { background: transparent; backdrop-filter: none; 
 .qvx.qvx-dark.qvg .bk-l { color: #f1e7cc; } .qvx.qvx-dark.qvg .bk-b { color: #e8c766; } .qvx.qvx-dark.qvg .bk-e { color: #e2b845; } .qvx.qvx-dark.qvg .bk-no { color: #cdbf9a; }
 .qvx.qvx-light .bk-l { color: #1c2420; } .qvx.qvx-light .bk-b { color: #8a6a22; } .qvx.qvx-light .bk-e { color: #a8812a; } .qvx.qvx-light .bk-no { color: #5b6b66; }
 body .qv-tog:has(button:nth-child(4)) button { font-size: .8rem; padding-left: 4px; padding-right: 4px; }
+/* v548: rustige Koran-kop + instellingenvenster (proef) */
+body .qvx .qh2w { position: sticky; top: 0; z-index: 20; background: var(--qbg); margin: 0 -4px 6px; padding: 10px 12px 8px; border-bottom: 1px solid var(--qline); }
+body .qvx .qh2 { display: flex; align-items: center; gap: 8px; }
+body .qvx .qh2 .qh2-b { appearance: none; flex: 0 0 auto; position: static; left: auto; top: auto; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--qline); background: var(--qcard); color: var(--qgold); display: grid; place-items: center; cursor: pointer; padding: 0; }
+body .qvx .qh2 .qh2-play { border: 0; background: linear-gradient(135deg, #f3d98a, #c99a2e); color: #1a1405; }
+body .qvx .qh2 .qh2-b svg { width: 22px; height: 22px; }
+body .qvx .qh2 .qh2-t { appearance: none; flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: var(--qtx); font-family: var(--qser); font-weight: 700; font-size: 1.3rem; cursor: pointer; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .qvx .qh2 .qh2-t i { font-style: normal; color: var(--qgold); font-size: .8em; }
+body .qvx .qh2-sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .8rem; color: var(--qmut); font-weight: 600; }
+.qs-back { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); }
+.qs-sheet { position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; max-width: 700px; margin: 0 auto; max-height: 82vh; overflow: auto; background: var(--qbg); color: var(--qtx); border-radius: 22px 22px 0 0; border: 1.5px solid var(--qline); border-bottom: 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.qs-hd { display: flex; justify-content: space-between; align-items: center; } .qs-hd h3 { margin: 0; font-family: var(--qser); color: var(--qgold); font-size: 1.4rem; }
+.qs-x { appearance: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--qline); background: var(--qcard); color: var(--qgold); font-size: 1rem; cursor: pointer; }
+.qs-l { margin: 16px 0 8px; color: var(--qmut); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.qs-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body .qvx .qbn-bar { display: none; } body .qvx .qbn-art { border-radius: 10px; } .qs-size { display: flex; gap: 8px; } .qs-size button { flex: 1; font-size: 1.1rem; }
+.qs-pills button, .qs-size button, .qs-row { appearance: none; font: inherit; cursor: pointer; min-height: 46px; padding: 8px 16px; border-radius: 14px; border: 1px solid var(--qline); background: var(--qcard); color: var(--qtx); font-weight: 700; }
+.qs-pills button[aria-pressed="true"] { background: linear-gradient(135deg, #f3d98a, #c99a2e); color: #1a1405; border-color: transparent; }
+.qs-row { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; } .qs-row i { font-style: normal; color: var(--qgold); font-size: 1.3rem; }
+.qs-sheet button:focus-visible, .qh2 button:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -10523,6 +10543,28 @@ return exports;})();
     const n = qaStep(1);
     if (n) qaGo(n); else { qaSync(); announce("Einde van de soera"); }
   });
+  /* v548: nieuwe, rustige Koran-kop (proef, eigenaar): terug, soeranaam, luister, instellingen + instellingenvenster */
+  let qsOpen = false;
+  const QJZP = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
+  function qJuzOf(s) { let r = 1; Q_JUZ.forEach(function (k, j) { const p = k.split(":"); if (+p[0] < s || (+p[0] === s && +p[1] <= 1)) r = j + 1; }); return r; }
+  const QS_GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function qh2Html(s, mode) {
+    let pn, jz;
+    if (mode === "boek" && MBK) { pn = mbPg || MBSP[s] || 1; jz = QJZP.reduce(function (r, p, j) { return p <= pn ? j + 1 : r; }, 1); } else { pn = Q_PG[s - 1]; jz = qJuzOf(s); }
+    return '<div class="qh2w"><div class="qh2"><button type="button" class="hub-back qh2-b" data-act="quran" aria-label="Terug naar de soera-lijst">' + icon("left", 22) + '</button><button type="button" class="qh2-t" data-act="quran" aria-label="Terug naar de soera-lijst">' + Q_TR[s - 1] + ' <i aria-hidden="true">\u25BE</i></button>' +
+      '<button type="button" class="qh2-b qh2-play" data-act="qa-start" aria-label="Luister naar deze soera">' + QA_IC.play + '</button><button type="button" class="qh2-b" data-act="qs-open" aria-label="Instellingen">' + QS_GEAR + '</button></div>' +
+      '<div class="qh2-sub"><span>Juz ' + jz + " \u00B7 Pagina " + pn + '</span><span id="qGoal">' + qGoalTxt() + "</span></div></div>";
+  }
+  function qsHtml() {
+    if (!qsOpen) return "";
+    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" ? "tajweed" : (S.qMode === "boek" ? "boek" : "ayah")), th = qTheme();
+    const pill = function (m, t) { return '<button type="button" data-act="q-mode" data-m="' + m + '" aria-pressed="' + (mode === m) + '">' + t + "</button>"; };
+    return '<div class="qs-back" data-act="qs-close"></div><div class="qs-sheet" role="dialog" aria-modal="true" aria-label="Instellingen"><div class="qs-hd"><h3>Instellingen</h3><button type="button" class="qs-x" data-act="qs-close" aria-label="Sluiten">\u2715</button></div>' +
+      '<p class="qs-l">Weergave</p><div class="qs-pills">' + pill("ayah", "Per vers") + pill("mushaf", "Mushaf") + pill("tajweed", "Tajweed") + pill("boek", "Boek") + "</div>" +
+      '<p class="qs-l">Lettergrootte</p><div class="qs-size"><button type="button" data-act="q-size" data-d="-1" aria-label="Kleinere letters">A\u2212</button><button type="button" data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>' +
+      '<p class="qs-l">Qari</p><button type="button" class="qs-row" data-act="qa-pick"><span>' + qaR()[0] + '</span><i aria-hidden="true">\u203A</i></button>' +
+      '<p class="qs-l">Thema</p><button type="button" class="qs-row" data-act="q-theme"><span>' + (th === "dark" ? "Wissel naar licht thema" : "Wissel naar donker thema") + '</span><i aria-hidden="true">\u203A</i></button></div>';
+  }
   function qaTopHtml() {
     return '<div class="qa-top"><button type="button" class="qa-qari" data-act="qa-pick" aria-haspopup="dialog" aria-label="Qari: ' + qaR()[0] + '. Kies een andere Qari"><span aria-hidden="true">🎙</span><b>' + qaR()[0] + '</b><i aria-hidden="true">▾</i></button><button type="button" class="qa-start" data-act="qa-start" aria-label="Luister naar deze soera">▶ Luister</button></div>';
   }
@@ -10536,7 +10578,7 @@ return exports;})();
         Q_QARI.map(function (q, i) { return '<li><button type="button" class="qa-opt" data-act="qa-choose" data-i="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + q[0] + (i === 0 ? " <small>(standaard)</small>" : "") + '</b><i aria-hidden="true">' + (i === cur ? "✓" : "") + '</i></button></li>'; }).join("") +
         '</ul><p class="qa-cr">Audio: EveryAyah.com</p><button type="button" class="qa-x" data-act="qa-pick-close">Sluiten</button></div>';
     }
-    return h;
+    return h + qsHtml();
   }
   function qJuzOf(s, a) { let j = 1; Q_JUZ.forEach(function (k, i) { const p = k.split(":"), ps = +p[0], pa = +p[1]; if (s > ps || (s === ps && a >= pa)) j = i + 1; }); return j; }
   function qLoad() {
@@ -10584,7 +10626,7 @@ return exports;})();
   /* v536: soeranamen met klinkers voor de banner (voorstel van Claude, nog te laten nakijken; grondletters zijn vergeleken met Q_AR) */
   const QB_TSH = ["الْفَاتِحَةِ", "الْبَقَرَةِ", "آلِ عِمْرَانَ", "النِّسَاءِ", "الْمَائِدَةِ", "الْأَنْعَامِ", "الْأَعْرَافِ", "الْأَنْفَالِ", "التَّوْبَةِ", "يُونُسَ", "هُودٍ", "يُوسُفَ", "الرَّعْدِ", "إِبْرَاهِيمَ", "الْحِجْرِ", "النَّحْلِ", "الْإِسْرَاءِ", "الْكَهْفِ", "مَرْيَمَ", "طه", "الْأَنْبِيَاءِ", "الْحَجِّ", "الْمُؤْمِنُونَ", "النُّورِ", "الْفُرْقَانِ", "الشُّعَرَاءِ", "النَّمْلِ", "الْقَصَصِ", "الْعَنْكَبُوتِ", "الرُّومِ", "لُقْمَانَ", "السَّجْدَةِ", "الْأَحْزَابِ", "سَبَأٍ", "فَاطِرٍ", "يس", "الصَّافَّاتِ", "ص", "الزُّمَرِ", "غَافِرٍ", "فُصِّلَتْ", "الشُّورَى", "الزُّخْرُفِ", "الدُّخَانِ", "الْجَاثِيَةِ", "الْأَحْقَافِ", "مُحَمَّدٍ", "الْفَتْحِ", "الْحُجُرَاتِ", "ق", "الذَّارِيَاتِ", "الطُّورِ", "النَّجْمِ", "الْقَمَرِ", "الرَّحْمَٰنِ", "الْوَاقِعَةِ", "الْحَدِيدِ", "الْمُجَادَلَةِ", "الْحَشْرِ", "الْمُمْتَحَنَةِ", "الصَّفِّ", "الْجُمُعَةِ", "الْمُنَافِقُونَ", "التَّغَابُنِ", "الطَّلَاقِ", "التَّحْرِيمِ", "الْمُلْكِ", "الْقَلَمِ", "الْحَاقَّةِ", "الْمَعَارِجِ", "نُوحٍ", "الْجِنِّ", "الْمُزَّمِّلِ", "الْمُدَّثِّرِ", "الْقِيَامَةِ", "الْإِنْسَانِ", "الْمُرْسَلَاتِ", "النَّبَأِ", "النَّازِعَاتِ", "عَبَسَ", "التَّكْوِيرِ", "الِانْفِطَارِ", "الْمُطَفِّفِينَ", "الِانْشِقَاقِ", "الْبُرُوجِ", "الطَّارِقِ", "الْأَعْلَى", "الْغَاشِيَةِ", "الْفَجْرِ", "الْبَلَدِ", "الشَّمْسِ", "اللَّيْلِ", "الضُّحَى", "الشَّرْحِ", "التِّينِ", "الْعَلَقِ", "الْقَدْرِ", "الْبَيِّنَةِ", "الزَّلْزَلَةِ", "الْعَادِيَاتِ", "الْقَارِعَةِ", "التَّكَاثُرِ", "الْعَصْرِ", "الْهُمَزَةِ", "الْفِيلِ", "قُرَيْشٍ", "الْمَاعُونِ", "الْكَوْثَرِ", "الْكَافِرُونَ", "النَّصْرِ", "الْمَسَدِ", "الْإِخْلَاصِ", "الْفَلَقِ", "النَّاسِ"];
   function qbBanner(s) {
-    const jz = Q_JUZ.reduce(function (r, k, j) { return +k.split(":")[0] <= s ? j + 1 : r; }, 1);
+    const jz = qJuzOf(s);
     const nm = Q_AR[s - 1], n = Math.max(7, Math.min(12.5, 90 / nm.length)), tsh = QB_TSH[s - 1] || nm;
     return '<div class="qbn" dir="ltr"><div class="qbn-bar"><span>' + esc(Q_TR[s - 1]) + '</span><span>Juz ' + jz + '</span></div>' +
       '<div class="qbn-art" style="--fs:' + n.toFixed(2) + 'cqw"><div class="qbn-ar" lang="ar" dir="rtl" translate="no"><span class="qbn-s">سُورَةُ</span><span class="qbn-n">' + esc(tsh) + "</span></div></div></div>";
@@ -10608,6 +10650,7 @@ return exports;})();
     let h = hubTop(Q_TR[s - 1], "quran", "", "Soera " + s + " · " + Q_N[s - 1] + " verzen · " + qPlace(s)) + qaTopHtml() +
       '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">' + (mkOwner() ? "Per vers" : "Vers voor vers") + '</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button><button type="button" data-act="q-mode" data-m="boek" aria-pressed="' + (mode === "boek") + '">Boek</button>' : "") + '</div>' +
       '<div class="q-bar' + "" + '"><button data-act="q-size" data-d="-1" aria-label="Kleinere letters">A−</button><span id="qGoal">' + qGoalTxt() + '</span><button data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>';
+    if (mkOwner()) h = qh2Html(s, mode);
     if (!QDATA) { qLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (qErr ? "De Koran kon niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De Koran wordt geladen…") + "</p>" + (qErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
     const ay = QDATA[s - 1], marks = qState().marks;
     if (mode === "ayah") {
@@ -10656,7 +10699,7 @@ return exports;})();
       const bn = '<div class="q-nav bk-nav">' + (pg < 604 ? '<button class="btn bk-next" data-act="bk-go" data-p="' + (pg + 1) + '">Volgende pagina</button>' : "") + (pg > 1 ? '<button class="btn ghost bk-prev" data-act="bk-go" data-p="' + (pg - 1) + '">Vorige pagina</button>' : "") + "</div>";
       return qvWrap(h + '<section class="hub">' + pgH + bn + '<p class="q-src">Pagina-indeling en tekst (Madina-mushaf, Uthmani): Quran.com / Quran.Foundation. Proefversie.</p></section>' + qaBarHtml());
     }
-    const qpg = Q_PG[s - 1], qjz = Q_JUZ.reduce(function (r, k, j) { const p = k.split(":"); return +p[0] <= s ? j + 1 : r; }, 1), qad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
+    const qpg = Q_PG[s - 1], qjz = qJuzOf(s), qad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
     let t = '<div class="q-page"><div class="q-ph" lang="ar" dir="rtl"><span>سورة ' + Q_AR[s - 1] + "</span><span>" + qad(qpg) + "</span><span>الجزء " + qad(qjz) + '</span></div>' + (mkOwner() ? qbBanner(s) : '<div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>");
     if (s !== 1 && s !== 9) t += '<p class="q-bsm" lang="ar" dir="rtl">' + QDATA[0][0].replace(/[\uE000-\uF8FF]/g, "").replace(/\s*\u06DF\s*$/, "") + "</p>";
     t += '<div class="q-text q-s' + sz + '" lang="ar" dir="rtl">';
@@ -18208,10 +18251,12 @@ return exports;})();
       case "fout": play("click"); screen = "fout"; render(); break;
       case "dua": play("click"); screen = "dua"; render(); break;
       case "today": play("click"); screen = "today"; render(); break;
-      case "quran": play("click"); screen = "quran"; render(); break;
+      case "quran": qsOpen = false; play("click"); screen = "quran"; render(); break;
       case "q-recent-clear": { qState().recent = []; saveState(); render(); break; }
       case "bk-go": { const bp = Math.max(1, Math.min(604, parseInt(el.dataset.p, 10) || 1)); if (MBK) { mbPg = bp; qSurah = MBT[bp] || qSurah; } play("click"); render(); window.scrollTo({ top: 0 }); break; }
-      case "q-open": { mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
+      case "qs-open": { qsOpen = true; play("click"); render(); break; }
+      case "qs-close": { qsOpen = false; play("click"); render(); break; }
+      case "q-open": { qsOpen = false; mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
       case "q-sel": {
         document.querySelectorAll(".qa.sel, .qa.hl").forEach(function (x) { x.classList.remove("sel", "hl"); });
         el.classList.add("sel");
@@ -18227,7 +18272,7 @@ return exports;})();
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
         break;
       }
-      case "q-mode": { mbPg = 0; S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-mode": { qsOpen = false; mbPg = 0; S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-bm": {
         const qk = el.dataset.k, qm = qState().marks, qi = qm.indexOf(qk);
         if (qi === -1) { qm.unshift(qk); qm.splice(50); } else qm.splice(qi, 1);
@@ -18235,7 +18280,7 @@ return exports;})();
         announce(qi === -1 ? "Bladwijzer gezet bij " + qk : "Bladwijzer verwijderd");
         break;
       }
-      case "qa-pick": { qaPick = true; play("click"); render(); break; }
+      case "qa-pick": { qsOpen = false; qaPick = true; play("click"); render(); break; }
       case "qa-pick-close": { qaPick = false; render(); break; }
       case "qa-choose": {
         const i = parseInt(el.dataset.i, 10); if (i >= 0 && i < Q_QARI.length) { S.qQari = i; saveState(); }
