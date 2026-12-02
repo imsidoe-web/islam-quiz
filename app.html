@@ -1696,6 +1696,18 @@ body:has(.qvx.qvx-dark.qvg) { background: radial-gradient(120% 55% at 50% 0%, #1
 .qvx.qvx-dark.qvg .q-nav .btn.ghost { background: none; color: #e8c766; border: 1.5px solid rgba(176, 138, 60, .5); }
 /* 4. Recent: randen niet meer afgekapt */
 .qvx.qvx-dark.qvg .qv-recent { padding: 4px 4px 10px; margin: -4px -4px 0; }
+/* v525: Qur'an-lezer rustiger: bovenbalk, audiospeler, actief vers */
+.qvx.qvx-dark.qvg .q-selbar { background: rgba(11, 20, 17, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 0; border-bottom: 1px solid rgba(176, 138, 60, .45); box-shadow: none; }
+.qvx.qvx-dark.qvg .q-bar span, .qvx.qvx-dark.qvg #qGoal { color: #b9b49b; font-size: .9rem; }
+.qvx.qvx-dark.qvg .qa.qa-play, .qvx.qvx-dark.qvg .qv-card.qa-play { background: rgba(226, 184, 69, .1); border-radius: 10px; box-shadow: 0 0 0 1px rgba(226, 184, 69, .28), 0 0 22px rgba(226, 184, 69, .2); }
+body:has(.qvx.qvx-dark.qvg) .qa-bar { background: rgba(12, 24, 20, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1.5px solid rgba(190, 150, 62, .6); gap: 4px; padding: 8px 8px 8px 12px; box-shadow: 0 -16px 24px 8px rgba(8, 16, 13, .88), 0 8px 20px rgba(0, 0, 0, .5); }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-info b { font-size: .8rem; }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-info small { font-size: .72rem; opacity: .9; }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-ctl { gap: 0; }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-ctl button { width: 34px; height: 40px; }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-ctl svg { width: 20px; height: 20px; }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-ctl .qa-pp { width: 44px; height: 44px; margin: 0 2px; }
+body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-ctl .qa-rep { width: 36px; font-size: .8rem; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
