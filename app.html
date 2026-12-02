@@ -1528,7 +1528,8 @@ body.jfull .reward-flyer { top: 160px; }
 .peer-dlg .btn { margin-top: 6px; }
 /* v478: kaartvenster (Kwartet-album) in de nieuwe crème-stijl */
 .album-dlg.al-new { border: 6px solid #cdb27a; border-radius: 28px; background: radial-gradient(120% 80% at 50% 0%, #fffdf6, #faf3e2 60%, #f1e6cb); box-shadow: 0 0 0 2px #fff8e6 inset, 0 0 0 3px #e7d3a0 inset, 0 18px 40px rgba(0, 0, 0, .5); }
-.al-new .adlg-img { width: 74%; max-width: 270px; margin: 4px auto 10px; filter: drop-shadow(0 8px 10px rgba(60, 40, 10, .3)); } .al-new .adlg-img img { display: block; width: 100%; height: auto; }
+.al-new .adlg-img { width: 74%; max-width: 270px; margin: 4px auto 12px; padding: 14px; border-radius: 38px; background: #fffaeb; box-shadow: inset 0 0 0 3px #fffaeb, inset 0 0 0 7px #d6b05c, 0 10px 16px rgba(60, 40, 10, .3); }
+.al-new .adlg-img img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 26px; }
 .al-new h3 { color: #1b4332; font-size: 1.5rem; } .al-new small { color: #3d3a2c; font-weight: 800; font-size: .95rem; }
 .al-new p { color: #2f3a33; font-weight: 700; line-height: 1.55; }
 .al-new .btn.gold { color: #2a1d05; font-weight: 900; border: 2px solid #b98a1f; background: linear-gradient(180deg, #fbe9a6, #e7bd55 55%, #d9a63a); box-shadow: 0 3px 0 #94690f, inset 0 2px 0 rgba(255, 255, 255, .6); }
@@ -15785,7 +15786,7 @@ return exports;})();
   function albumCardDialog(id, nw) {
     const K = KW_CARDS[id], set = kwSetOf(id), old = document.getElementById("albumDlg"); if (old) old.remove();
     const w = document.createElement("div"); w.className = "dialog-wrap"; w.id = "albumDlg";
-    w.innerHTML = '<div class="dialog album-dlg' + (nw ? " al-new" : "") + '" role="dialog" aria-modal="true" aria-labelledby="adT" style="--sc:' + set.color + '">' + (nw && CARD_IMG[id] ? '<div class="adlg-img"><img src="' + CARD_IMG[id] + '" alt=""></div>' : '<div class="adlg-art">' + artSvg(id, true) + '</div>') + '<h3 id="adT">' + esc(cardTitle(id)) + "</h3><small>" + esc(kwSetT(set)) + (K.rare ? " · " + T("kw.rare") : "") + "</small><p>" + esc(cardText(id)) + '</p><button class="btn gold block" data-d="x">' + T("close") + "</button></div>";
+    w.innerHTML = '<div class="dialog album-dlg' + (nw ? " al-new" : "") + '" role="dialog" aria-modal="true" aria-labelledby="adT" style="--sc:' + set.color + '">' + (nw && CARD_IMG[id] ? '<div class="adlg-img"><img src="' + CARD_IMG[id] + '" alt="" width="560" height="560"></div>' : '<div class="adlg-art">' + artSvg(id, true) + '</div>') + '<h3 id="adT">' + esc(cardTitle(id)) + "</h3><small>" + esc(kwSetT(set)) + (K.rare ? " · " + T("kw.rare") : "") + "</small><p>" + esc(cardText(id)) + '</p><button class="btn gold block" data-d="x">' + T("close") + "</button></div>";
     w.addEventListener("click", function (e) { if (e.target === w || e.target.closest("[data-d]")) w.remove(); });
     w.addEventListener("keydown", function (e) { if (e.key === "Escape") w.remove(); });
     document.body.appendChild(w); const b = w.querySelector("button"); if (b) b.focus();
