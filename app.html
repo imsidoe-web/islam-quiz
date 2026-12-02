@@ -10645,7 +10645,9 @@ return exports;})();
       if (!mbPg) mbPg = MBSP[s] || 1;
       const pg = mbPg;
       let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no" data-big="1">';
+      let bsDone = false;
       MBK[pg - 1].forEach(function (x) {
+        if (pg === 1 && !bsDone && x[0] !== "#" && x !== "B" && x.indexOf("\uFD3E") > -1) { bsDone = true; pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>"; x = x.slice(x.indexOf("\uFD3E") + 1).trim(); if (!x) return; }
         if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
         else [x].forEach(function (y) { pgH += '<div class="bk-l"><span>' + y.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
