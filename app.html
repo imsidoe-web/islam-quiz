@@ -1562,6 +1562,32 @@ html:not([data-nur-theme="light"]) .sb-pg .gb-row.top2 { background: linear-grad
 html:not([data-nur-theme="light"]) .sb-pg .gb-row.top3 { background: linear-gradient(180deg, #7a4a28, #4d2d16); border-color: #c88a52; }
 html:not([data-nur-theme="light"]) .sb-pg .gb-rank, html:not([data-nur-theme="light"]) .sb-pg .gb-score small { color: #f0cf7a; }
 html:not([data-nur-theme="light"]) .sb-pg .gb-name, html:not([data-nur-theme="light"]) .sb-pg .gb-score b { color: #f6efdc; }
+/* v509: Scorebord "Dit apparaat": rijen als wereldwijd, tabel in Gemini-stijl */
+.sb-pg .rank-list { gap: 9px; grid-template-columns: minmax(0, 1fr); }
+.sb-pg .rank-row { min-width: 0; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 22px; background: #fffdf8; border: 2px solid #eadfc2; box-shadow: 0 3px 0 #e3d6b4, 0 6px 10px rgba(120, 95, 40, .10); }
+.sb-pg .rank-row.top1 { background: linear-gradient(180deg, #fbe7a0, #e9c25a); border-color: #c99a2a; box-shadow: 0 3px 0 #a97f1c, 0 10px 16px rgba(160, 120, 20, .25); }
+.sb-pg .rank-row.top2 { background: linear-gradient(180deg, #e9ecf1, #bfc6d0); border-color: #8e98a6; box-shadow: 0 3px 0 #747e8c, 0 10px 16px rgba(80, 90, 110, .22); }
+.sb-pg .rank-row.top3 { background: linear-gradient(180deg, #f3c9a6, #dc9a6c); border-color: #b4713f; box-shadow: 0 3px 0 #96592d, 0 10px 16px rgba(130, 80, 40, .25); }
+.sb-pg .rank-n { color: #8a5a1a; font-size: 1.05rem; width: 34px; }
+.sb-pg .rank-row .pinfo b { font-size: .98rem; color: #1b3a2c; } .sb-pg .rank-row .pinfo small { color: #5d5a48; }
+.sb-pg .rank-stars { font-size: 1.1rem; color: #1b3a2c; } .sb-pg .rank-xp { color: #8a5a1a; }
+.sb-pg .section-title { color: #1b4332; }
+.sb-pg .table-wrap { background: #fbf7ea; border: 2px solid #d9c48e; border-radius: 22px; box-shadow: 0 4px 0 #c9b274, 0 8px 14px rgba(120, 95, 40, .12); }
+.sb-pg table.board th, .sb-pg table.board td { border-bottom: 1px solid #e3d6b4; border-right: 1px solid #e3d6b4; }
+.sb-pg table.board thead th { background: linear-gradient(180deg, #1f4a38, #143024); color: #e9d9a4; border-color: #0d2217; }
+.sb-pg table.board tbody th { border-left: 0; color: #1b3a2c; }
+.sb-pg table.board td { color: #6b6a5c; } .sb-pg table.board td.top { background: #f3e3b0; color: #6b4a0c; }
+.sb-pg table.board th:last-child, .sb-pg table.board td:last-child { border-right: 0; }
+html:not([data-nur-theme="light"]) .sb-pg .rank-row { background: #18211c; border-color: #4a4128; box-shadow: 0 3px 0 #0a0f0c, 0 6px 10px rgba(0, 0, 0, .4); }
+html:not([data-nur-theme="light"]) .sb-pg .rank-row.top1 { background: linear-gradient(180deg, #7a5f1f, #4e3c12); border-color: #d6b05c; }
+html:not([data-nur-theme="light"]) .sb-pg .rank-row.top2 { background: linear-gradient(180deg, #4a515b, #2d333b); border-color: #9aa3b0; }
+html:not([data-nur-theme="light"]) .sb-pg .rank-row.top3 { background: linear-gradient(180deg, #7a4a28, #4d2d16); border-color: #c88a52; }
+html:not([data-nur-theme="light"]) .sb-pg .rank-n, html:not([data-nur-theme="light"]) .sb-pg .rank-xp { color: #f0cf7a; }
+html:not([data-nur-theme="light"]) .sb-pg .rank-row .pinfo b, html:not([data-nur-theme="light"]) .sb-pg .rank-stars { color: #f6efdc; } html:not([data-nur-theme="light"]) .sb-pg .rank-row .pinfo small { color: #c9c5b0; }
+html:not([data-nur-theme="light"]) .sb-pg .section-title { color: #f3dfa2; }
+html:not([data-nur-theme="light"]) .sb-pg .table-wrap { background: #1a231e; border-color: #6b5a2c; box-shadow: 0 4px 0 #0a0f0c; }
+html:not([data-nur-theme="light"]) .sb-pg table.board th, html:not([data-nur-theme="light"]) .sb-pg table.board td { border-color: #3a3420; }
+html:not([data-nur-theme="light"]) .sb-pg table.board tbody th { color: #f6efdc; } html:not([data-nur-theme="light"]) .sb-pg table.board td { color: #b8b6a4; } html:not([data-nur-theme="light"]) .sb-pg table.board td.top { background: #4e3c12; color: #f0cf7a; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -17211,7 +17237,7 @@ return exports;})();
     h += '<div class="rank-list">';
     ranked.forEach(function (p, i) {
       const pct = avgPct(p, lv);
-      h += '<div class="rank-row' + (i === 0 && scoreAt(p, lv) > 0 ? " first" : "") + '"><span class="rank-n">' + (i + 1) + "</span>" + avatarHtml(p, 44) +
+      h += '<div class="rank-row' + (i === 0 && scoreAt(p, lv) > 0 ? " first" : "") + (i < 3 ? " top" + (i + 1) : "") + '"><span class="rank-n">' + (i + 1) + "</span>" + avatarHtml(p, 44) +
         '<span class="pinfo"><b>' + esc(p.name) + badgeIconHtml(badgeMask(p, lv, kindsFor(lv)[0]), badgeMask(p, lv, "grand"), 22, lv) + "</b><small>" + (pct === null ? T("bd.none") : T("bd.avg", { p: pct, d: daysT(streakOf(p)) })) + "</small></span>" +
         '<span class="rank-stars">' + icon("star", 20, "fill") + starsAt(p, lv) + '<small class="rank-xp">' + xpAt(p, lv) + " XP</small></span></div>";
     });
