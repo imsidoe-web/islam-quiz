@@ -1728,6 +1728,21 @@ body .qvx .q-page .q-text.q-tj { text-align: right; text-align-last: right; line
 .q-tj i.m2, .tj-leg i.m2 { color: #f4a259; } .q-tj i.mp, .tj-leg i.mp { color: #ffd166; } .q-tj i.mo, .tj-leg i.mo { color: #ff6b6b; } .q-tj i.mn, .tj-leg i.mn { color: #ff3b5c; }
 .tj-leg { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 4px 6px; padding: 12px; border-top: 1px solid rgba(176, 138, 60, .3); font-size: .8rem; color: #b9b49b; }
 .tj-leg span { display: inline-flex; align-items: center; gap: 6px; } .tj-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+/* v532: Tajweed netjes: drie knoppen op één regel, meer lucht voor klinkers, kleuren voor de dagstand */
+body .qvx .qv-tog:has(button:nth-child(3)) button { flex: 1 1 0; min-width: 0; white-space: nowrap; font-size: .92rem; padding-left: 4px; padding-right: 4px; }
+body .qvx .q-page .q-text.q-tj { line-height: 2.75; word-spacing: .1em; padding-top: 6px; }
+body .qvx.qvx-light .q-tj i.hw, body .qvx.qvx-light .q-tj i.sl, body .qvx.qvx-light .q-tj i.ls, body .qvx.qvx-light .tj-leg i.hw { color: #7d8a85; }
+body .qvx.qvx-light .q-tj i.gh, body .qvx.qvx-light .tj-leg i.gh { color: #1f9d63; }
+body .qvx.qvx-light .q-tj i.ik, body .qvx.qvx-light .q-tj i.is, body .qvx.qvx-light .tj-leg i.ik { color: #8e3fd1; }
+body .qvx.qvx-light .q-tj i.ig, body .qvx.qvx-light .tj-leg i.ig { color: #0f93a8; }
+body .qvx.qvx-light .q-tj i.iw, body .qvx.qvx-light .q-tj i.sf, body .qvx.qvx-light .q-tj i.mj, body .qvx.qvx-light .q-tj i.mq, body .qvx.qvx-light .tj-leg i.iw { color: #3a79c9; }
+body .qvx.qvx-light .q-tj i.iq, body .qvx.qvx-light .tj-leg i.iq { color: #0f9d8a; }
+body .qvx.qvx-light .q-tj i.qa, body .qvx.qvx-light .tj-leg i.qa { color: #1c6fe0; }
+body .qvx.qvx-light .q-tj i.m2, body .qvx.qvx-light .tj-leg i.m2 { color: #d9731a; }
+body .qvx.qvx-light .q-tj i.mp, body .qvx.qvx-light .tj-leg i.mp { color: #b8860b; }
+body .qvx.qvx-light .q-tj i.mo, body .qvx.qvx-light .tj-leg i.mo { color: #d62828; }
+body .qvx.qvx-light .q-tj i.mn, body .qvx.qvx-light .tj-leg i.mn { color: #b00020; }
+body .qvx.qvx-light .q-tj .tj-end { color: #a8812a; } body .qvx.qvx-light .tj-leg { color: #5b6b66; border-top-color: rgba(120, 90, 30, .3); }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
