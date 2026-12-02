@@ -1863,7 +1863,11 @@ body.radgame { overflow: hidden; } body.radgame #app { max-width: 560px; padding
 .im-parts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .im-parts span { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(250, 232, 185, .9), rgba(118, 212, 173, .15) 70%, transparent); animation: imPart linear infinite; }
 .imam .im-board { flex: 1; min-width: 0; position: relative; margin-bottom: 11px; background: #1c2a2a; border: 4px solid #46555a; border-radius: 10px; padding: 4px; box-shadow: 0 0 22px rgba(255, 236, 170, .25); cursor: pointer; }
-.imam .im-board::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: -11px; height: 6px; border-radius: 0 0 6px 6px; background: #46555a; }
+.imam .im-board { animation: imBoardFloat 7s ease-in-out infinite, imBoardGlow 4.5s ease-in-out infinite; border-color: #4d6a64; background: linear-gradient(160deg, #2b3d3a, #17231f); }
+.imam .im-board::after { left: 14%; right: 14%; bottom: -16px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse, rgba(118, 212, 173, .4), rgba(201, 162, 82, .12) 60%, transparent 75%); filter: blur(5px); animation: imBoardShadow 7s ease-in-out infinite; }
+.imam .im-screen { position: relative; overflow: hidden; background: linear-gradient(120deg, #fffdf6, #f3ecd8 45%, #f1f5e6 70%, #fffdf6); background-size: 220% 220%; animation: imShimmer 9s ease-in-out infinite; }
+.imam .im-screen::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); opacity: 0; animation: imScreenSweep 6s ease-in-out infinite; }
+.imam.im-talk .im-board { box-shadow: 0 0 30px rgba(118, 212, 173, .4), 0 0 14px rgba(230, 195, 115, .35); }
 .imam .im-screen { background: linear-gradient(#fffdf6, #f6efdc); color: #3a2f12; border-radius: 5px; padding: 8px 10px 4px; font-size: 14.5px; line-height: 1.4; }
 .imam .im-screen b { display: block; font-size: 11.5px; color: #7a5a10; margin-bottom: 2px; }
 .imam .im-scroll { height: 6.3em; overflow: hidden; scroll-behavior: smooth; -webkit-mask-image: linear-gradient(transparent, #000 .6em); mask-image: linear-gradient(transparent, #000 .6em); }
@@ -1875,6 +1879,11 @@ body.radgame { overflow: hidden; } body.radgame #app { max-width: 560px; padding
 .imam .im-b button.im-l { background: transparent; color: inherit; }
 @keyframes imSway { 0%, 100% { transform: rotate(-.8deg) scaleY(1); } 50% { transform: rotate(.8deg) scaleY(1.015); } }
 @keyframes imBl { 50% { opacity: 0; } }
+@keyframes imBoardFloat { 0%, 100% { transform: translateY(0) rotate(.4deg); } 50% { transform: translateY(-7px) rotate(-.5deg); } }
+@keyframes imBoardGlow { 0%, 100% { box-shadow: 0 0 18px rgba(118, 212, 173, .22), 0 0 8px rgba(230, 195, 115, .18); } 50% { box-shadow: 0 0 30px rgba(118, 212, 173, .42), 0 0 14px rgba(230, 195, 115, .32); } }
+@keyframes imBoardShadow { 0%, 100% { transform: scaleX(1); opacity: .8; } 50% { transform: scaleX(.85); opacity: .5; } }
+@keyframes imShimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes imScreenSweep { 0%, 60%, 100% { opacity: 0; transform: translateX(-70%); } 72% { opacity: 1; } 90% { opacity: 0; transform: translateX(70%); } }
 @keyframes imDreamIdle { 0%, 100% { transform: translateY(0) rotate(-.7deg) skewX(-.3deg); } 50% { transform: translateY(-6px) rotate(.8deg) skewX(.3deg); } }
 @keyframes imDreamTalk { 0%, 100% { transform: translateY(-1px) rotate(-.4deg); } 50% { transform: translateY(-7px) rotate(1.4deg); } }
 @keyframes imHeadIdle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(1.3deg) translateY(-1px); } }
@@ -1890,7 +1899,7 @@ body.radgame { overflow: hidden; } body.radgame #app { max-width: 560px; padding
 @keyframes imRFaTalk { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(-42deg); } }
 @keyframes imRHTalk { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-16deg); } }
 @keyframes imPart { 0% { transform: translateY(18px) scale(.6); opacity: 0; } 25% { opacity: .75; } 80% { opacity: .5; } 100% { transform: translateY(-85px) scale(1.1); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .imam .im-fig, .imam .im-cur, .imam svg *, .im-parts span { animation: none !important; } .imam .im-b { transition: none; } .imam .im-scroll { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .imam .im-fig, .imam .im-cur, .imam svg *, .im-parts span, .imam .im-board, .imam .im-board::after, .imam .im-screen, .imam .im-screen::before { animation: none !important; } .imam .im-b { transition: none; } .imam .im-scroll { scroll-behavior: auto; } }
 .life-lost { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px auto; padding: 8px 14px; max-width: 360px; border-radius: 14px; background: #ffe3e8; color: #7a1028; font-weight: 800; }
 .life-lost svg path { fill: #ffb3c1; stroke: #c9184a; }
 .hulp-ban { position: fixed; z-index: 56; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); width: max-content; max-width: min(92vw, 440px); display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px; border-radius: 18px; background: linear-gradient(135deg, #fff3c4, #ffd36a); color: #4a3000; font-weight: 700; border: 3px solid #fff; box-shadow: 0 10px 26px rgba(120, 80, 0, .35); font-size: .88rem; line-height: 1.3; }
