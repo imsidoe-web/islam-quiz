@@ -10677,9 +10677,9 @@ return exports;})();
       if (!TJ) { tjLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (tjErr ? "De Tajweed-kleuren konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "Tajweed wordt geladen…") + "</p>" + (tjErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
       const ad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
       let tt = '<div class="q-page">' + (mkOwner() ? qbBanner(s) : '<div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>");
-      if (s !== 1 && s !== 9) tt += '<p class="q-bsm q-uth" lang="ar" dir="rtl">' + BISM_AR + "</p>";
+      if (s !== 9) tt += '<p class="q-bsm q-uth" lang="ar" dir="rtl">' + BISM_AR + "</p>";
       tt += '<div class="q-text q-uth q-tj q-s' + sz + '" lang="ar" dir="rtl">';
-      TJ[s - 1].forEach(function (x, i) { tt += '<span class="tj-v" id="qa-' + (i + 1) + '">' + x + ' <span class="tj-end">\uFD3F' + ad(i + 1) + '\uFD3E</span></span> '; });
+      TJ[s - 1].forEach(function (x, i) { if (s === 1 && i === 0) return; tt += '<span class="tj-v" id="qa-' + (i + 1) + '">' + x + ' <span class="tj-end">\uFD3F' + ad(i + 1) + '\uFD3E</span></span> '; });
       tt += "</div></div>";
       const info = '<details class="tj-info"><summary>Tajweed-regels en kleuren</summary><div class="tj-leg tj-rules">' + TJ_UIT.map(function (l) { return '<p><i class="' + l[0] + '"></i><span><b>' + l[1] + "</b> " + l[2] + "</span></p>"; }).join("") + '<small>Eerste uitleg, nog te laten nakijken door een geleerde.</small></div></details>';
       return qvWrap(h + '<section class="hub">' + info + tt + '<div class="q-nav">' + (s < 114 ? '<button class="btn" data-act="q-open" data-s="' + (s + 1) + '" data-a="1">Volgende: ' + Q_TR[s] + "</button>" : "") + (s > 1 ? '<button class="btn ghost" data-act="q-open" data-s="' + (s - 1) + '" data-a="1">Vorige: ' + Q_TR[s - 2] + "</button>" : "") + '</div><p class="q-src">Tajweed-kleuren en tekst (Uthmani): Quran.com / Quran.Foundation (quran.com). Eerste proef.</p></section>' + qaBarHtml());
@@ -10702,9 +10702,10 @@ return exports;})();
     }
     const qpg = Q_PG[s - 1], qjz = qJuzOf(s), qad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
     let t = '<div class="q-page"><div class="q-ph" lang="ar" dir="rtl"><span>سورة ' + Q_AR[s - 1] + "</span><span>" + qad(qpg) + "</span><span>الجزء " + qad(qjz) + '</span></div>' + (mkOwner() ? qbBanner(s) : '<div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>");
-    if (s !== 1 && s !== 9) t += '<p class="q-bsm" lang="ar" dir="rtl">' + QDATA[0][0].replace(/[\uE000-\uF8FF]/g, "").replace(/\s*\u06DF\s*$/, "") + "</p>";
+    if (s !== 9) t += '<p class="q-bsm" lang="ar" dir="rtl">' + QDATA[0][0].replace(/[\uE000-\uF8FF]/g, "").replace(/\s*\u06DF\s*$/, "") + "</p>";
     t += '<div class="q-text q-s' + sz + '" lang="ar" dir="rtl">';
     ay.forEach(function (txt, i) {
+      if (s === 1 && i === 0) return;
       const a = i + 1, k = s + ":" + a, jz = Q_JUZ.indexOf(k);
       if (jz > 0) t += '<span class="q-jz" dir="ltr">Juz’ ' + (jz + 1) + "</span> ";
       const bm = marks.indexOf(k) !== -1, st = qState().stop === k;
