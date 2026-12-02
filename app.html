@@ -1752,12 +1752,13 @@ body .qvx .tj-info summary::after { content: "▾"; transition: transform .2s; }
 body .qvx .tj-rules { display: grid; gap: 12px; margin: 0; padding: 4px 16px 16px; border-top: 0; font-size: .92rem; line-height: 1.5; color: var(--qtx); }
 body .qvx .tj-rules p { margin: 0; display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; } body .qvx .tj-rules p i { margin-top: 6px; } body .qvx .tj-rules p span { display: block; }
 body .qvx .tj-rules b { display: block; color: var(--qgold); } body .qvx .tj-rules small { color: var(--qmut); }
-/* v534: soera-banner (proef) */
-body .qvx { --bn-panel: #F6F1E6; --bn-cart: #FBF8EF; --bn-gold: #C8993F; --bn-gold2: #8B6420; --bn-green: #1B4332; --bn-teal: #1F8A8A; --bn-ink: #4a3711; --bn-bar: #F6F1E6; --bn-bar-tx: #6b4f16; }
-body .qvx.qvx-dark { --bn-panel: #17231f; --bn-cart: #0f1915; --bn-gold: #D9AE52; --bn-gold2: #a8802c; --bn-green: #12301f; --bn-teal: #2aa3a0; --bn-ink: #f0d98a; --bn-bar: #17231f; --bn-bar-tx: #e8c766; }
+/* v535: soera-banner met afbeelding (proef) */
+body .qvx { --bn-bar: #F6F1E6; --bn-bar-tx: #6b4f16; --bn-ink: #2a1c05; --bn-dim: 1; }
+body .qvx.qvx-dark { --bn-bar: #17231f; --bn-bar-tx: #e8c766; --bn-dim: .8; }
 .qbn { margin: 6px 0 14px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25)); }
 .qbn-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 22px; background: var(--bn-bar); border: 2px solid #D9A05B; border-bottom: 0; border-radius: 16px 16px 0 0; color: var(--bn-bar-tx); font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.1rem; }
-.qbn-svg { display: block; width: 100%; height: auto; }
+.qbn-art { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1400 / 594; background: url("quran/surah-banner.webp") center / 100% 100% no-repeat; border-radius: 0 0 10px 10px; filter: brightness(var(--bn-dim)); }
+.qbn-ar { position: absolute; left: 30%; width: 40%; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Aref Ruqaa", "Amiri", "Scheherazade New", serif; font-weight: 700; font-size: var(--fs, 7cqw); line-height: 1.7; color: var(--bn-ink); text-shadow: 0 1px 0 rgba(255, 245, 210, .7); overflow: visible; white-space: nowrap; }
 body .q-page:has(.qbn) .q-ph { display: none; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
@@ -10491,24 +10492,12 @@ return exports;})();
     h += '<p class="q-src">Korantekst (IndoPak, Hafs) en lettertype: Ayman Siddiqui / Quranic Universal Library by Tarteel (qul.tarteel.ai). De tekst wordt ongewijzigd getoond.</p></section>';
     return qvWrap(h);
   }
-  /* v534 (proef, beheerder): soera-banner met ornamenten (SVG + tekst). Kleuren via CSS-variabelen, licht en donker. */
-  function qbStar(cx, cy, R, r) { let p = []; for (let i = 0; i < 16; i++) { const a = Math.PI * i / 8 - Math.PI / 2, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(" "); }
+  /* v535 (proef, beheerder): soera-banner = lege banner-afbeelding (quran/surah-banner.webp) met tekst eroverheen. Kleuren via CSS-variabelen, licht en donker. */
   function qbBanner(s) {
     const jz = Q_JUZ.reduce(function (r, k, j) { return +k.split(":")[0] <= s ? j + 1 : r; }, 1);
-    const ar = "سورة " + Q_AR[s - 1], fs = Math.max(30, Math.min(56, Math.round(560 / (ar.length + 2))));
-    const orn = '<g id="qbO"><path d="M8 18Q8 8 18 8H100C100 40 118 52 118 80C118 108 100 120 100 152H18Q8 152 8 142Z" fill="var(--bn-green)" stroke="var(--bn-gold)" stroke-width="2"/>' +
-      '<path d="M16 26C40 16 72 22 86 44M16 134C40 144 72 138 86 116M22 80H34" fill="none" stroke="var(--bn-gold)" stroke-width="2" stroke-linecap="round"/>' +
-      '<circle cx="56" cy="80" r="32" fill="none" stroke="var(--bn-gold)" stroke-width="2"/><circle cx="56" cy="80" r="24" fill="var(--bn-teal)" opacity=".55"/>' +
-      '<polygon points="' + qbStar(56, 80, 20, 11) + '" fill="var(--bn-gold)"/><circle cx="56" cy="80" r="5" fill="var(--bn-green)"/>' +
-      '<circle cx="30" cy="46" r="3" fill="var(--bn-gold)"/><circle cx="30" cy="114" r="3" fill="var(--bn-gold)"/><circle cx="88" cy="22" r="2.5" fill="var(--bn-teal)"/><circle cx="88" cy="138" r="2.5" fill="var(--bn-teal)"/></g>';
-    const ros = function (x) { return '<polygon points="' + qbStar(x, 80, 22, 13) + '" fill="var(--bn-teal)" stroke="var(--bn-gold)" stroke-width="2.5"/><polygon points="' + qbStar(x, 80, 12, 7) + '" fill="var(--bn-gold)"/><circle cx="' + x + '" cy="80" r="3.5" fill="var(--bn-green)"/>'; };
+    const ar = "سورة " + Q_AR[s - 1], n = Math.max(5, Math.min(11, 98 / ar.length));
     return '<div class="qbn" dir="ltr"><div class="qbn-bar"><span>' + esc(Q_TR[s - 1]) + '</span><span>Juz ' + jz + '</span></div>' +
-      '<svg class="qbn-svg" viewBox="0 0 720 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><linearGradient id="qbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d98a"/><stop offset=".45" stop-color="#c8993f"/><stop offset=".8" stop-color="#8b6420"/><stop offset="1" stop-color="#e6c36a"/></linearGradient>' +
-      '<pattern id="qbP" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 2L22 12L12 22L2 12Z" fill="none" stroke="var(--bn-gold)" stroke-opacity=".28"/><circle cx="12" cy="12" r="1.6" fill="var(--bn-gold)" fill-opacity=".28"/></pattern></defs>' +
-      '<rect x="2" y="2" width="716" height="156" rx="14" fill="url(#qbG)"/><rect x="8" y="8" width="704" height="144" rx="10" fill="var(--bn-panel)" stroke="var(--bn-gold2)"/><rect x="8" y="8" width="704" height="144" rx="10" fill="url(#qbP)"/>' +
-      orn + '<g transform="translate(720 0) scale(-1 1)"><use href="#qbO"/></g>' + ros(150) + ros(570) +
-      '<path d="M215 22H505C524 22 524 50 540 80C524 110 524 138 505 138H215C196 138 196 110 180 80C196 50 196 22 215 22Z" fill="var(--bn-cart)" stroke="url(#qbG)" stroke-width="4"/><path d="M219 30H501C514 30 516 52 528 80C516 108 514 130 501 130H219C206 130 204 108 192 80C204 52 206 30 219 30Z" fill="none" stroke="var(--bn-gold)" stroke-width="1" opacity=".7"/>' +
-      '<text x="360" y="' + (80 + Math.round(fs * 0.3)) + '" text-anchor="middle" lang="ar" direction="rtl" font-family="Amiri, Scheherazade New, serif" font-weight="700" font-size="' + fs + '" fill="var(--bn-ink)" stroke="var(--bn-gold)" stroke-width=".6">' + esc(ar) + '</text></svg></div>';
+      '<div class="qbn-art" style="--fs:' + n.toFixed(2) + 'cqw"><div class="qbn-ar" lang="ar" dir="rtl" translate="no">' + esc(ar) + "</div></div></div>";
   }
   function qNorm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘'`\-\s]/g, ""); }
   function afterQuranRender() {
