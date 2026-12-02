@@ -1614,6 +1614,18 @@ html:not([data-nur-theme="light"]) .sb-pg .gb-refresh .btn { color: #f3e6bf; bor
 /* v513: tabs netjes gecentreerd: breedte volgt de inhoud */
 .sb-pg .tabs3 { grid-template-columns: repeat(3, auto); }
 .sb-pg .tabs3 .tab { padding: 13px 10px; justify-content: center; text-align: center; }
+/* v515: Startscherm nachtstand in gouden stijl (.gd), eerst alleen voor de beheerder */
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd { --goldedge: #8a6414; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-tile, html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-card { background: linear-gradient(180deg, #1a2420, #121a17); border: 2px solid #b8943f; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(240, 207, 122, .18), 0 4px 10px rgba(0, 0, 0, .35); }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-gold, html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-btn { background: linear-gradient(180deg, #f6dc86 0%, #e2b845 45%, #c39325 100%); color: #2a1d00; border: 0; border-bottom: 4px solid #8a6414; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 3px 8px rgba(0, 0, 0, .35); text-shadow: 0 1px 0 rgba(255, 240, 190, .5); border-radius: 16px; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-arrow { border: 2px solid #7d693a; background: rgba(255, 255, 255, .04); color: #f3dfa2; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-tab { border: 2px solid #7d693a; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-tab[aria-selected="true"] { background: linear-gradient(180deg, #f6dc86, #c39325); border-color: #b8943f; color: #2a1d00; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-nav { background: linear-gradient(180deg, #1c2421, #141a18); border-top: 2px solid #7d693a; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-nav button { color: #f0e6c8; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-nav button[aria-current] { background: linear-gradient(180deg, #f6dc86 0%, #e2b845 45%, #c39325 100%); color: #2a1d00; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 3px 0 #8a6414; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-play { border-radius: 24px; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-hd h2, html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-quran .nd-ref { color: #f6efdc; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -9372,7 +9384,7 @@ return exports;})();
       '<section class="nd-tile nd-small" aria-labelledby="ndMT"><svg class="nd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><h3 id="ndMT">' + T("nd.mk") + '</h3><p class="nd-quote">' + T("nd.mk.q") + '</p><p class="nd-src">' + T("nd.mk.s") + '</p><button type="button" class="nd-link" data-act="nd-mk">' + T("nd.mk.open") + "</button></section></div>";
     h += '<button type="button" class="nd-tile nd-play" data-act="play" aria-label="' + T("dash.play.aria") + '"><span aria-hidden="true">' + dIc("pad", "#E2BE5B", 28) + "</span><span><b>NurPlay</b><small>" + T("dash.play.sub") + '</small></span><span class="nd-chev" aria-hidden="true">›</span></button>';
     h += ndNavHtml();
-    return '<section class="dash nd' + (NW ? " nw" : "") + '">' + h + "</section>";
+    return '<section class="dash nd' + (NW ? " nw" : "") + (NW && mkOwner() ? " gd" : "") + '">' + h + "</section>"; /* v515: gouden stijl nacht, eerst alleen beheerder */
   }
   /* af en toe een tip voor de Kosmos-look: hooguit 3 keer, minstens 5 dagen na de vorige, nooit als hij al aan staat */
   function maybeKosmosPromo(tries) {
