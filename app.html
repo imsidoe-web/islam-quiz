@@ -15836,8 +15836,8 @@ return exports;})();
     document.body.appendChild(w); const b = w.querySelector(".avd-cell.sel") || w.querySelector(".avd-cell"); if (b) b.focus();
   }
   /* v478: kaarten met een echt plaatje (Gemini) in plaats van de getekende SVG */
-  /* v489: nieuwe kaart-stijl (venster + albumpagina) nu alleen voor de beheerder. Zet hier true voor iedereen. */
-  function alNew() { return mkOwner(); }
+  /* v489: nieuwe kaart-stijl (venster + albumpagina) nu voor iedereen (v496). Zet hier mkOwner() voor alleen de beheerder. */
+  function alNew() { return true; }
   const CARD_IMG = { gebedsmat: "kaarten/gebedsmat.webp", ark: "kaarten/ark.webp", walvis: "kaarten/walvis.webp", mier: "kaarten/mier.webp", hoepoe: "kaarten/hoepoe.webp", kaaba: "kaarten/kaaba.webp", zakat: "kaarten/zakat.webp", maan: "kaarten/maan.webp", hira: "kaarten/hira.webp", medina: "kaarten/medina.webp", uhud: "kaarten/uhud.webp", kameel: "kaarten/kameel.webp", rehal: "kaarten/rehal.webp", qalam: "kaarten/qalam.webp", fanous: "kaarten/fanous.webp", sterren: "kaarten/sterren.webp", roos: "kaarten/roos.webp", cadeau: "kaarten/cadeau.webp", hart: "kaarten/hart.webp", vrede: "kaarten/vrede.webp" };
   function albumCardDialog(id, nw) {
     const K = KW_CARDS[id], set = kwSetOf(id), old = document.getElementById("albumDlg"); if (old) old.remove();
