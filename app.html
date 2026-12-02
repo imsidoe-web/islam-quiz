@@ -1743,6 +1743,15 @@ body .qvx.qvx-light .q-tj i.mp, body .qvx.qvx-light .tj-leg i.mp { color: #b8860
 body .qvx.qvx-light .q-tj i.mo, body .qvx.qvx-light .tj-leg i.mo { color: #d62828; }
 body .qvx.qvx-light .q-tj i.mn, body .qvx.qvx-light .tj-leg i.mn { color: #b00020; }
 body .qvx.qvx-light .q-tj .tj-end { color: #a8812a; } body .qvx.qvx-light .tj-leg { color: #5b6b66; border-top-color: rgba(120, 90, 30, .3); }
+/* v533: dagstand ruimte onder gouden lijn; Tajweed-uitleg uitklapbaar bovenaan */
+body .qvx .qa-top { margin-top: 16px; }
+body .qvx .tj-info { margin: 10px 0 8px; border: 1.5px solid rgba(176, 138, 60, .45); border-radius: 18px; background: rgba(176, 138, 60, .07); }
+body .qvx .tj-info summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style: none; color: var(--qgold); display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+body .qvx .tj-info summary::-webkit-details-marker { display: none; }
+body .qvx .tj-info summary::after { content: "▾"; transition: transform .2s; } body .qvx .tj-info[open] summary::after { transform: rotate(180deg); }
+body .qvx .tj-rules { display: grid; gap: 12px; margin: 0; padding: 4px 16px 16px; border-top: 0; font-size: .92rem; line-height: 1.5; color: var(--qtx); }
+body .qvx .tj-rules p { margin: 0; display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; } body .qvx .tj-rules p i { margin-top: 6px; } body .qvx .tj-rules p span { display: block; }
+body .qvx .tj-rules b { display: block; color: var(--qgold); } body .qvx .tj-rules small { color: var(--qmut); }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -10523,8 +10532,8 @@ return exports;})();
       tt += '<div class="q-text q-uth q-tj q-s' + sz + '" lang="ar" dir="rtl">';
       TJ[s - 1].forEach(function (x, i) { tt += '<span class="tj-v" id="qa-' + (i + 1) + '">' + x + ' <span class="tj-end">\uFD3F' + ad(i + 1) + '\uFD3E</span></span> '; });
       tt += "</div></div>";
-      const leg = '<div class="tj-leg" aria-label="Betekenis van de kleuren">' + TJ_LEG.map(function (l) { return '<span><i class="' + l[0] + '"></i>' + l[1] + "</span>"; }).join("") + "</div>";
-      return qvWrap(h + '<section class="hub">' + tt + leg + '<div class="q-nav">' + (s < 114 ? '<button class="btn" data-act="q-open" data-s="' + (s + 1) + '" data-a="1">Volgende: ' + Q_TR[s] + "</button>" : "") + (s > 1 ? '<button class="btn ghost" data-act="q-open" data-s="' + (s - 1) + '" data-a="1">Vorige: ' + Q_TR[s - 2] + "</button>" : "") + '</div><p class="q-src">Tajweed-kleuren en tekst (Uthmani): Quran.com / Quran.Foundation (quran.com). Eerste proef.</p></section>' + qaBarHtml());
+      const info = '<details class="tj-info"><summary>Tajweed-regels en kleuren</summary><div class="tj-leg tj-rules">' + TJ_UIT.map(function (l) { return '<p><i class="' + l[0] + '"></i><span><b>' + l[1] + "</b> " + l[2] + "</span></p>"; }).join("") + '<small>Eerste uitleg, nog te laten nakijken door een geleerde.</small></div></details>';
+      return qvWrap(h + '<section class="hub">' + info + tt + '<div class="q-nav">' + (s < 114 ? '<button class="btn" data-act="q-open" data-s="' + (s + 1) + '" data-a="1">Volgende: ' + Q_TR[s] + "</button>" : "") + (s > 1 ? '<button class="btn ghost" data-act="q-open" data-s="' + (s - 1) + '" data-a="1">Vorige: ' + Q_TR[s - 2] + "</button>" : "") + '</div><p class="q-src">Tajweed-kleuren en tekst (Uthmani): Quran.com / Quran.Foundation (quran.com). Eerste proef.</p></section>' + qaBarHtml());
     }
     const qpg = Q_PG[s - 1], qjz = Q_JUZ.reduce(function (r, k, j) { const p = k.split(":"); return +p[0] <= s ? j + 1 : r; }, 1), qad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
     let t = '<div class="q-page"><div class="q-ph" lang="ar" dir="rtl"><span>سورة ' + Q_AR[s - 1] + "</span><span>" + qad(qpg) + "</span><span>الجزء " + qad(qjz) + '</span></div><div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>";
@@ -10579,6 +10588,19 @@ return exports;})();
       .catch(function () { tjBusy = false; tjErr = true; if (screen === "qread") render(); });
   }
   const TJ_LEG = [["gh", "Ghunnah"], ["ik", "Ikhfa"], ["ig", "Idghaam met ghunnah"], ["iw", "Idghaam zonder ghunnah"], ["iq", "Iqlaab"], ["qa", "Qalqalah"], ["m2", "Madd 2 tellen"], ["mp", "Madd 2, 4 of 6"], ["mo", "Madd 4 of 5"], ["mn", "Madd 6 tellen"], ["hw", "Stille letters"]];
+  const TJ_UIT = [
+    ["gh", "Ghunnah (groen)", "Neusklank. Bij een noon of meem met shadda (نّ مّ) klinkt het geluid 2 tellen lang door je neus."],
+    ["ik", "Ikhfa (paars)", "Verbergen. Een noon sakinah of tanwien vóór 15 bepaalde letters spreek je half verborgen uit, met een neusklank. Ook de meem sakinah vóór de ب (ikhfa shafawi)."],
+    ["ig", "Idghaam met ghunnah (turkoois)", "Samenvoegen met neusklank. Een noon sakinah of tanwien gevolgd door ي ن م و loopt over in de volgende letter, met 2 tellen neusklank."],
+    ["iw", "Idghaam zonder ghunnah (lichtblauw)", "Samenvoegen zonder neusklank. Een noon sakinah of tanwien gevolgd door ل of ر wordt volledig in die letter opgenomen."],
+    ["iq", "Iqlaab (zeegroen)", "Omzetten. Een noon sakinah of tanwien vóór de ب klinkt als een meem, met neusklank en licht gesloten lippen."],
+    ["qa", "Qalqalah (blauw)", "Weerklank. Bij de letters ق ط ب ج د met sukoon spreek je de klank kort en helder uit, met een lichte echo."],
+    ["m2", "Madd, 2 tellen (oranje)", "De gewone verlenging van een lange klinker (alif, waw, ya): 2 tellen."],
+    ["mp", "Madd, 2, 4 of 6 tellen (geel)", "Verlenging aan het einde van een woord als je daar stopt: 2, 4 of 6 tellen."],
+    ["mo", "Madd, 4 of 5 tellen (rood)", "Lange klinker gevolgd door een hamza, in hetzelfde woord of in het volgende woord: 4 tot 5 tellen."],
+    ["mn", "Madd, 6 tellen (donkerrood)", "De sterkste verlenging: een lange klinker gevolgd door een shadda of sukoon. Altijd 6 tellen."],
+    ["hw", "Stille letters (grijs)", "Letters die je niet uitspreekt, zoals de alif van het lidwoord en de lam bij zonne-letters (ال)."]
+  ];
   function ktLoad(s) {
     if (KT[s] || ktBusy[s]) return;
     ktBusy[s] = 1; ktErr[s] = 0;
