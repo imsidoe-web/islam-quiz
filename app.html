@@ -1675,6 +1675,27 @@ body:has(.qvx.qvx-dark.qvg) { background: radial-gradient(120% 55% at 50% 0%, #1
 .qvx.qvx-dark.qvg .q-goal { color: #f0cf7a; }
 .qvx.qvx-dark.qvg .qv-no svg { stroke: #e2b845; fill: rgba(226, 184, 69, .14); } .qvx.qvx-dark.qvg .qv-no i { color: #f0cf7a; font-style: normal; font-weight: 800; }
 .qvx.qvx-dark.qvg .qv-top, .qvx.qvx-dark.qvg .q-ph { border-color: #9a7626; }
+/* v524: Qur'an gouden stijl rustiger (rust, hiërarchie, knop versus info) */
+/* 1. Soera-lijst en gewone kaarten: gedempte bronzen rand, geen felle glans */
+.qvx.qvx-dark.qvg .qv-item, .qvx.qvx-dark.qvg .q-juz, .qvx.qvx-dark.qvg .qv-rc, .qvx.qvx-dark.qvg .qv-card, .qvx.qvx-dark.qvg .q-cont { border: 1.5px solid rgba(176, 138, 60, .38); background: linear-gradient(180deg, #19221e, #121916); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.qvx.qvx-dark.qvg .qv-item .qv-no i { color: #e8c766; }
+.qvx.qvx-dark.qvg .qv-nm small { color: #a9a58f; }
+/* 2. Info-labels: geen knop-rand, alleen rustige tekst */
+.qvx.qvx-dark.qvg .qv-stats { gap: 6px; padding: 2px 4px; }
+.qvx.qvx-dark.qvg .qv-stats span { border: 0; background: none; box-shadow: none; padding: 4px 6px; color: #b9b49b; font-size: .85rem; }
+.qvx.qvx-dark.qvg .qv-stats span:not(:last-child)::after { content: "·"; margin-left: 12px; color: #8f7a3c; }
+.qvx.qvx-dark.qvg .qv-stats b { color: #e9e2c8; font-weight: 600; }
+/* zoekbalk: gouden icoon in plaats van emoji */
+.qvx.qvx-dark.qvg .qv-search { border: 1.5px solid rgba(176, 138, 60, .5); background: #141c19; box-shadow: none; }
+.qvx.qvx-dark.qvg .qv-search > span { font-size: 0; width: 22px; height: 22px; flex: none; background: var(--gd-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* 3. Leesscherm rustig: kopvak en balk zonder rand, goud alleen op knoppen */
+.qvx.qvx-dark.qvg .q-head { border: 0; background: none; box-shadow: none; }
+.qvx.qvx-dark.qvg .q-selbar { border: 0; background: none; box-shadow: none; }
+.qvx.qvx-dark.qvg .q-bar button { border: 1.5px solid rgba(176, 138, 60, .5); background: #141c19; box-shadow: none; }
+.qvx.qvx-dark.qvg .q-nav .btn:not(.ghost) { background: var(--gd-top), var(--gd-n2), var(--gd-n1), var(--gd-n3), var(--gd-shine), var(--gd-gold); background-size: 100% 100%, 100px 100px, 100px 100px, 200px 200px, 100% 100%, 100% 100%; color: #2a1d00; border: 0; border-bottom: 4px solid #6b4c0e; font-weight: 800; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .7), 0 6px 10px rgba(0, 0, 0, .4); }
+.qvx.qvx-dark.qvg .q-nav .btn.ghost { background: none; color: #e8c766; border: 1.5px solid rgba(176, 138, 60, .5); }
+/* 4. Recent: randen niet meer afgekapt */
+.qvx.qvx-dark.qvg .qv-recent { padding: 4px 4px 10px; margin: -4px -4px 0; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
