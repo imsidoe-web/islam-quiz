@@ -1533,6 +1533,27 @@ body.jfull .reward-flyer { top: 160px; }
 .al-new h3 { color: #1b4332; font-size: 1.5rem; } .al-new small { color: #3d3a2c; font-weight: 800; font-size: .95rem; }
 .al-new p { color: #2f3a33; font-weight: 700; line-height: 1.55; }
 .al-new .btn.gold { color: #2a1d05; font-weight: 900; border: 2px solid #b98a1f; background: linear-gradient(180deg, #fbe9a6, #e7bd55 55%, #d9a63a); box-shadow: 0 3px 0 #94690f, inset 0 2px 0 rgba(255, 255, 255, .6); }
+
+/* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
+.al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
+.al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
+.al-pg .album-head .bar { background: #e6d9b6; } .al-pg .album-head .bar i { background: linear-gradient(90deg, #e7bd55, #c79a2e); }
+.al-pg .album-set { background: radial-gradient(120% 70% at 50% 0%, #fffdf6, #faf3e2 60%, #f1e6cb); border: 5px solid #cdb27a; border-radius: 30px; color: #2f3a33; box-shadow: 0 8px 0 #b9a068, 0 14px 22px rgba(60, 40, 10, .25), inset 0 0 0 2px #fff8e6; }
+.al-pg .album-set h3 { background: linear-gradient(180deg, #2f8a63, #1b4332); color: #fbeab0; border: 2px solid #d6b05c; text-shadow: 0 2px 0 rgba(0, 0, 0, .4); box-shadow: 0 4px 0 #0f2d21, inset 0 2px 0 rgba(255, 255, 255, .3); }
+.al-pg .as-c { background: rgba(0, 0, 0, .3); color: #fbeab0; }
+.al-pg .album-grid { gap: 20px 16px; }
+.al-pg .ac { transform: none; --rot: 0deg; background: linear-gradient(180deg, #fffdf2, #f5e8c6); box-shadow: 0 7px 0 #b9a068, 0 12px 14px rgba(60, 40, 10, .22), inset 0 0 0 2px #fff; border: 3px solid #d6b05c; }
+.al-pg .ac.own:hover { transform: translateY(-3px); }
+.al-pg .ac.own:active { transform: translateY(5px); box-shadow: 0 2px 0 #b9a068, inset 0 0 0 2px #fff; }
+.al-pg .ac-bk, .al-pg .ac::after, .al-pg .ac-art::before { display: none; }
+.al-pg .ac-art { aspect-ratio: auto; padding: 6px; border: 0; border-radius: 22px; background: #fffaeb; box-shadow: inset 0 0 0 2px #fffaeb, inset 0 0 0 4px #d6b05c, 0 3px 6px rgba(60, 40, 10, .25); }
+.al-pg .ac-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.al-pg .ac-art svg { border-radius: 16px; }
+.al-pg .ac b { background: linear-gradient(180deg, #2f8a63, #1b4332); color: #fbeab0; border: 2px solid #d6b05c; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+.al-pg .ac.rare { background: linear-gradient(180deg, #fff6c8, #f3d77a); border-color: #e0a800; box-shadow: 0 7px 0 #a8791a, 0 0 18px rgba(255, 200, 40, .75), inset 0 0 0 2px #fff6c0; }
+.al-pg .ac.lock { background: linear-gradient(180deg, #f3ead2, #e6d9b6); border-color: #cdb27a; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #8a7a4a; }
+.al-pg .ac.lock .ac-art { aspect-ratio: 1; display: grid; place-items: center; background: #ece0bd; color: #b59a52; text-shadow: none; box-shadow: inset 0 0 0 2px #ece0bd, inset 0 0 0 4px #cdb27a; }
+.al-pg .ac.lock b { background: rgba(0, 0, 0, .08); color: #7a6a3a; border-color: #cdb27a; text-shadow: none; }
 /* v475: profielvenster in de nieuwe crème-stijl (.pe-new); alle tekst donker voor goede leesbaarheid */
 .pe-new .pe-ropes { display: none; }
 .pe-new { margin-top: 48px; max-width: 340px; }
@@ -15650,7 +15671,8 @@ return exports;})();
         '<div class="result-actions"><button class="btn ghost" data-act="album-back">' + icon("left", 20) + T("bm.back") + "</button></div></section>";
     }
     const own = albumOwned(), tot = albumTotal();
-    h += '<section class="album"><div class="album-head"><b>' + own + " / " + tot + "</b>" + T("al.head", { mode: modeName(P.mode) }) + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + own + '"><i style="width:' + Math.round(own / tot * 100) + '%"></i></div>' +
+    const alN = alNew();
+    h += '<section class="album' + (alN ? " al-pg" : "") + '"><div class="album-head"><b>' + own + " / " + tot + "</b>" + T("al.head", { mode: modeName(P.mode) }) + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + own + '"><i style="width:' + Math.round(own / tot * 100) + '%"></i></div>' +
       "<small>" + T("al.tip") + "</small></div>";
     kwSetsFor(P.mode).forEach(function (s) {
       const done = setComplete(s);
@@ -15658,7 +15680,7 @@ return exports;})();
       h += '<div class="album-set" style="--sc:' + s.color + '"><h3><span class="as-t">' + esc(kwSetT(s)) + '</span><span class="as-c" aria-label="' + T("al.set.aria", { a: have, b: s.cards.length }) + '">' + (done ? T("al.set.done") : have + "/" + s.cards.length) + "</span></h3><div class=\"album-grid\">";
       s.cards.forEach(function (id) {
         const n = albumMap()[id] || 0, K = KW_CARDS[id];
-        if (n > 0) h += '<button class="ac own' + (K.rare ? " rare" : "") + '" data-act="album-card" data-id="' + id + '" aria-label="' + esc(cardTitle(id)) + (n > 1 ? T("al.card.n", { n: n }) : "") + T("al.card.tap") + '"><span class="ac-bk" aria-hidden="true"></span><span class="ac-art">' + artSvg(id, true) + "</span><b>" + esc(cardTitle(id)) + "</b>" + (n > 1 ? '<em class="ac-n">×' + n + "</em>" : "") + "</button>";
+        if (n > 0) h += '<button class="ac own' + (K.rare ? " rare" : "") + '" data-act="album-card" data-id="' + id + '" aria-label="' + esc(cardTitle(id)) + (n > 1 ? T("al.card.n", { n: n }) : "") + T("al.card.tap") + '"><span class="ac-bk" aria-hidden="true"></span><span class="ac-art">' + (alN && CARD_IMG[id] ? '<img src="' + CARD_IMG[id] + '" alt="" width="320" height="320" loading="lazy">' : artSvg(id, true)) + "</span><b>" + esc(cardTitle(id)) + "</b>" + (n > 1 ? '<em class="ac-n">×' + n + "</em>" : "") + "</button>";
         else h += '<div class="ac lock" role="img" aria-label="' + T("al.none") + '"><span class="ac-art">?</span><b>' + T("al.none") + "</b></div>";
       });
       h += "</div></div>";
@@ -15782,6 +15804,8 @@ return exports;})();
     document.body.appendChild(w); const b = w.querySelector(".avd-cell.sel") || w.querySelector(".avd-cell"); if (b) b.focus();
   }
   /* v478: kaarten met een echt plaatje (Gemini) in plaats van de getekende SVG */
+  /* v489: nieuwe kaart-stijl (venster + albumpagina) nu alleen voor de beheerder. Zet hier true voor iedereen. */
+  function alNew() { return mkOwner(); }
   const CARD_IMG = { gebedsmat: "kaarten/gebedsmat.webp", ark: "kaarten/ark.webp", walvis: "kaarten/walvis.webp", mier: "kaarten/mier.webp", hoepoe: "kaarten/hoepoe.webp", kaaba: "kaarten/kaaba.webp", zakat: "kaarten/zakat.webp", maan: "kaarten/maan.webp", hira: "kaarten/hira.webp", medina: "kaarten/medina.webp", uhud: "kaarten/uhud.webp", kameel: "kaarten/kameel.webp", rehal: "kaarten/rehal.webp", qalam: "kaarten/qalam.webp", fanous: "kaarten/fanous.webp", sterren: "kaarten/sterren.webp", roos: "kaarten/roos.webp", cadeau: "kaarten/cadeau.webp", hart: "kaarten/hart.webp", vrede: "kaarten/vrede.webp" };
   function albumCardDialog(id, nw) {
     const K = KW_CARDS[id], set = kwSetOf(id), old = document.getElementById("albumDlg"); if (old) old.remove();
@@ -18018,7 +18042,7 @@ return exports;})();
       case "mg-kw-flip": mgKwFlip(parseInt(el.dataset.k, 10)); break;
       case "album": play("click"); albumFrom = screen === "minigame" ? "journey" : screen; screen = "album"; render(); break;
       case "album-back": play("click"); screen = albumFrom || "home"; render(); break;
-      case "album-card": play("click"); albumCardDialog(el.dataset.id); break;
+      case "album-card": play("click"); albumCardDialog(el.dataset.id, alNew()); break;
       case "scores": play("click"); screen = "scores"; render(); break;
       case "review": play("click"); if (result) result.noAuto = true; screen = "review"; render(); break;
       case "back-result": screen = "result"; render(); break;
