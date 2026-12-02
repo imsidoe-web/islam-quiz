@@ -10563,11 +10563,10 @@ return exports;})();
   }
   function qsHtml() {
     if (!qsOpen) return "";
-    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" ? "tajweed" : (S.qMode === "boek" ? "boek" : "ayah")), th = qTheme();
+    const mode = (S.qMode === "boek" || S.qMode === "tajweed" || S.qMode === "mushaf") ? (S.qMode === "tajweed" || S.qTj ? "tajweed" : "mushaf") : "ayah", th = qTheme();
     const pill = function (m, t) { return '<button type="button" data-act="q-mode" data-m="' + m + '" aria-pressed="' + (mode === m) + '">' + t + "</button>"; };
     return '<div class="qs-back" data-act="qs-close"></div><div class="qs-sheet" role="dialog" aria-modal="true" aria-label="Instellingen"><div class="qs-hd"><h3>Instellingen</h3><button type="button" class="qs-x" data-act="qs-close" aria-label="Sluiten">\u2715</button></div>' +
-      '<p class="qs-l">Weergave</p><div class="qs-pills">' + pill("ayah", "Per vers") + pill("mushaf", "Mushaf") + pill("boek", "Boek") + "</div>" +
-      '<p class="qs-l">Tajweed-kleuren</p><button type="button" class="qs-row" data-act="q-tj" aria-pressed="' + !!S.qTj + '"><span>' + (S.qTj ? "Aan (tik om uit te zetten)" : "Uit (tik om aan te zetten)") + '</span><i aria-hidden="true">' + (S.qTj ? "\u2713" : "") + "</i></button>" +
+      '<p class="qs-l">Weergave</p><div class="qs-pills">' + pill("ayah", "Per vers") + pill("mushaf", "Mushaf") + pill("tajweed", "Tajweed") + "</div>" +
       '<p class="qs-l">Lettergrootte</p><div class="qs-size"><button type="button" data-act="q-size" data-d="-1" aria-label="Kleinere letters">A\u2212</button><button type="button" data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>' +
       '<p class="qs-l">Qari</p><button type="button" class="qs-row" data-act="qa-pick"><span>' + qaR()[0] + '</span><i aria-hidden="true">\u203A</i></button>' +
       '<p class="qs-l">Thema</p><button type="button" class="qs-row" data-act="q-theme"><span>' + (th === "dark" ? "Wissel naar licht thema" : "Wissel naar donker thema") + '</span><i aria-hidden="true">\u203A</i></button></div>';
@@ -10653,7 +10652,7 @@ return exports;})();
   }
   function viewQread() {
     const s = qSurah, sz = S.qSize || 3;
-    if (S.qMode === "tajweed" && mkOwner()) { S.qMode = "boek"; S.qTj = true; saveState(); }
+    if ((S.qMode === "tajweed" || S.qMode === "mushaf") && mkOwner()) { S.qTj = S.qMode === "tajweed"; S.qMode = "boek"; saveState(); }
     const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "boek" && mkOwner() ? "boek" : "ayah");
     let h = hubTop(Q_TR[s - 1], "quran", "", "Soera " + s + " · " + Q_N[s - 1] + " verzen · " + qPlace(s)) + qaTopHtml() +
       '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">' + (mkOwner() ? "Per vers" : "Vers voor vers") + '</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button><button type="button" data-act="q-mode" data-m="boek" aria-pressed="' + (mode === "boek") + '">Boek</button>' : "") + '</div>' +
@@ -18286,7 +18285,7 @@ return exports;})();
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
         break;
       }
-      case "q-mode": { qsOpen = false; mbPg = 0; S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-mode": { qsOpen = false; mbPg = 0; if (mkOwner() && el.dataset.m !== "ayah") { S.qTj = el.dataset.m === "tajweed"; el.dataset.m = "boek"; } S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-bm": {
         const qk = el.dataset.k, qm = qState().marks, qi = qm.indexOf(qk);
         if (qi === -1) { qm.unshift(qk); qm.splice(50); } else qm.splice(qi, 1);
