@@ -1764,6 +1764,12 @@ body .qvx .tj-info { margin-bottom: 0; } body .qvx .q-page:has(.qbn) { margin-to
 body .q-page:has(.qbn) .q-ph { display: none; }
 body .qvx .qbn { filter: none; margin: 2px 0 12px; } body .qvx .qbn-bar { background: transparent; border: 0; border-radius: 0; padding: 4px 8px 8px; color: var(--qgold, #b98a3e); } body .qvx .qbn-art { border-radius: 10px; }
 body .qvx.qvx-dark.qvg .q-bar { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* v542: Boek-weergave (proef) */
+.bk-wrap { margin: 6px 6px 0; } .bk-page { font-weight: 400; } .bk-l { display: block; text-align: center; white-space: nowrap; line-height: 2.1; } .bk-l > span { display: inline-block; white-space: nowrap; } .bk-e { font-style: normal; font-size: .8em; }
+.bk-hd { margin: 4px 0 6px; } .bk-no { text-align: center; font-size: .85rem; margin: 8px 0 12px; opacity: .75; } .bk-nobtn button { visibility: hidden; }
+.qvx.qvx-dark.qvg .bk-l { color: #f1e7cc; } .qvx.qvx-dark.qvg .bk-b { color: #e8c766; } .qvx.qvx-dark.qvg .bk-e { color: #e2b845; } .qvx.qvx-dark.qvg .bk-no { color: #cdbf9a; }
+.qvx.qvx-light .bk-l { color: #1c2420; } .qvx.qvx-light .bk-b { color: #8a6a22; } .qvx.qvx-light .bk-e { color: #a8812a; } .qvx.qvx-light .bk-no { color: #5b6b66; }
+body .qv-tog:has(button:nth-child(4)) button { font-size: .8rem; padding-left: 4px; padding-right: 4px; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -10262,6 +10268,36 @@ return exports;})();
   const Q_JUZ = ["1:1", "2:142", "2:253", "3:93", "4:24", "4:148", "5:82", "6:111", "7:88", "8:41", "9:93", "11:6", "12:53", "15:1", "17:1", "18:75", "21:1", "23:1", "25:21", "27:56", "29:46", "33:31", "36:28", "39:32", "41:47", "46:1", "51:31", "58:1", "67:1", "78:1"];
   const Q_GOAL_MIN = 5;
   let QDATA = null, qLoading = false, qErr = false, qSurah = 1, qJump = null, qTick = null, qObs = null;
+  /* Boek-weergave (proef): echte mushaf-pagina's met vaste regels (Madina-mushaf, 604 pagina's) */
+  let MBK = null, MBSP = [], MBT = [], mbBusy = false, mbErr = false, mbPg = 0;
+  function mbLoad() {
+    if (MBK || mbBusy) return; mbBusy = true; mbErr = false;
+    fetch("quran/mushaf-pages.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      const sp = [0, 1]; let cur = 1; MBT = [0];
+      d.forEach(function (a, i) {
+        const p = i + 1; let top = cur;
+        if (a[0][0] === "#") top = +a[0].slice(1);
+        a.forEach(function (x) { if (x[0] === "#") { cur = +x.slice(1); if (!sp[cur]) sp[cur] = p; } });
+        MBT[p] = top;
+      });
+      for (let k = 1; k <= 114; k++) { const pp = sp[k] || 1; if (d[pp - 1][14] === "#" + k && pp < 604) sp[k] = pp + 1; }
+      MBSP = sp; MBK = d; mbBusy = false; if (screen === "qread") render();
+    }).catch(function () { mbBusy = false; mbErr = true; if (screen === "qread") render(); });
+  }
+  function mbFit() {
+    const pg = document.querySelector(".bk-page"); if (!pg) return;
+    const sp = Array.prototype.slice.call(pg.querySelectorAll(".bk-l:not(.bk-b) > span")); if (!sp.length) return;
+    pg.style.fontSize = "40px"; sp.forEach(function (x) { x.style.wordSpacing = "0px"; });
+    const W = pg.clientWidth; if (!W) return;
+    let mx = 0; sp.forEach(function (x) { mx = Math.max(mx, x.offsetWidth); });
+    if (!mx) return;
+    pg.style.fontSize = Math.max(11, Math.min(34, 40 * W / mx * 0.99)).toFixed(2) + "px";
+    sp.forEach(function (x) {
+      const w = x.offsetWidth, g = (x.textContent.match(/ /g) || []).length;
+      x.style.wordSpacing = (g && w >= W * 0.8) ? Math.max(0, (W - w - 1) / g).toFixed(2) + "px" : "0px";
+    });
+  }
+  window.addEventListener("resize", function () { if (screen === "qread") mbFit(); });
   function qState() { if (!P.quran) P.quran = { last: "", marks: [], sec: {} }; if (!P.quran.sec) P.quran.sec = {}; if (!P.quran.marks) P.quran.marks = []; return P.quran; }
   function qNext(k) { const p = String(k).split(":"), s = +p[0], a = +p[1]; if (a < Q_N[s - 1]) return s + ":" + (a + 1); if (s < 114) return (s + 1) + ":1"; return null; }
   function qResume() { const q = qState(), n = q.stop ? qNext(q.stop) : null, k = n || q.last; if (!k) return null; const p = String(k).split(":"); return [+p[0], +p[1]]; }
@@ -10520,10 +10556,10 @@ return exports;})();
   }
   function viewQread() {
     const s = qSurah, sz = S.qSize || 3;
-    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" && mkOwner() ? "tajweed" : "ayah");
+    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" && mkOwner() ? "tajweed" : (S.qMode === "boek" && mkOwner() ? "boek" : "ayah"));
     let h = hubTop(Q_TR[s - 1], "quran", "", "Soera " + s + " · " + Q_N[s - 1] + " verzen · " + qPlace(s)) + qaTopHtml() +
-      '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">Vers voor vers</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button>' : "") + '</div>' +
-      '<div class="q-bar"><button data-act="q-size" data-d="-1" aria-label="Kleinere letters">A−</button><span id="qGoal">' + qGoalTxt() + '</span><button data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>';
+      '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">Vers voor vers</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button><button type="button" data-act="q-mode" data-m="boek" aria-pressed="' + (mode === "boek") + '">Boek</button>' : "") + '</div>' +
+      '<div class="q-bar' + (mode === "boek" ? " bk-nobtn" : "") + '"><button data-act="q-size" data-d="-1" aria-label="Kleinere letters">A−</button><span id="qGoal">' + qGoalTxt() + '</span><button data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>';
     if (!QDATA) { qLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (qErr ? "De Koran kon niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De Koran wordt geladen…") + "</p>" + (qErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
     const ay = QDATA[s - 1], marks = qState().marks;
     if (mode === "ayah") {
@@ -10555,6 +10591,20 @@ return exports;})();
       tt += "</div></div>";
       const info = '<details class="tj-info"><summary>Tajweed-regels en kleuren</summary><div class="tj-leg tj-rules">' + TJ_UIT.map(function (l) { return '<p><i class="' + l[0] + '"></i><span><b>' + l[1] + "</b> " + l[2] + "</span></p>"; }).join("") + '<small>Eerste uitleg, nog te laten nakijken door een geleerde.</small></div></details>';
       return qvWrap(h + '<section class="hub">' + info + tt + '<div class="q-nav">' + (s < 114 ? '<button class="btn" data-act="q-open" data-s="' + (s + 1) + '" data-a="1">Volgende: ' + Q_TR[s] + "</button>" : "") + (s > 1 ? '<button class="btn ghost" data-act="q-open" data-s="' + (s - 1) + '" data-a="1">Vorige: ' + Q_TR[s - 2] + "</button>" : "") + '</div><p class="q-src">Tajweed-kleuren en tekst (Uthmani): Quran.com / Quran.Foundation (quran.com). Eerste proef.</p></section>' + qaBarHtml());
+    }
+    if (mode === "boek") {
+      if (!MBK) { mbLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (mbErr ? "De pagina's konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De pagina's worden geladen…") + "</p>" + (mbErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
+      if (!mbPg) mbPg = MBSP[s] || 1;
+      const pg = mbPg;
+      let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no">';
+      MBK[pg - 1].forEach(function (x) {
+        if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
+        else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
+        else pgH += '<div class="bk-l"><span>' + x.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>";
+      });
+      pgH += '</div><p class="bk-no">Pagina ' + pg + " van 604</p></div>";
+      const bn = '<div class="q-nav bk-nav">' + (pg < 604 ? '<button class="btn bk-next" data-act="bk-go" data-p="' + (pg + 1) + '">Volgende pagina</button>' : "") + (pg > 1 ? '<button class="btn ghost bk-prev" data-act="bk-go" data-p="' + (pg - 1) + '">Vorige pagina</button>' : "") + "</div>";
+      return qvWrap(h + '<section class="hub">' + pgH + bn + '<p class="q-src">Pagina-indeling en tekst (Madina-mushaf, Uthmani): Quran.com / Quran.Foundation. Proefversie.</p></section>' + qaBarHtml());
     }
     const qpg = Q_PG[s - 1], qjz = Q_JUZ.reduce(function (r, k, j) { const p = k.split(":"); return +p[0] <= s ? j + 1 : r; }, 1), qad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
     let t = '<div class="q-page"><div class="q-ph" lang="ar" dir="rtl"><span>سورة ' + Q_AR[s - 1] + "</span><span>" + qad(qpg) + "</span><span>الجزء " + qad(qjz) + '</span></div>' + (mkOwner() ? qbBanner(s) : '<div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>");
@@ -10715,7 +10765,8 @@ return exports;})();
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       if (Date.now() - st > 700 || Math.abs(dx) < 90 || Math.abs(dy) > Math.abs(dx) * 0.5) return;
       const sel = window.getSelection && String(window.getSelection()); if (sel) return;
-      const b = dx > 0 ? (qSurah > 1 ? document.querySelector('.q-nav .btn.ghost[data-act="q-open"]') : document.querySelector(".hub-back")) : document.querySelector('.q-nav .btn:not(.ghost)[data-act="q-open"]');
+      const bk = S.qMode === "boek" && mkOwner() && MBK && document.querySelector(".bk-page");
+      const b = bk ? (dx > 0 ? (mbPg > 1 ? document.querySelector(".bk-prev") : document.querySelector(".hub-back")) : document.querySelector(".bk-next")) : dx > 0 ? (qSurah > 1 ? document.querySelector('.q-nav .btn.ghost[data-act="q-open"]') : document.querySelector(".hub-back")) : document.querySelector('.q-nav .btn:not(.ghost)[data-act="q-open"]');
       if (b) b.click();
     }, { passive: true });
   })();
@@ -11761,6 +11812,7 @@ return exports;})();
   }
 
   function afterQreadRender() {
+    if (document.querySelector(".bk-page")) { mbFit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mbFit); }
     clearInterval(qTick); if (qObs) { qObs.disconnect(); qObs = null; }
     if (qaK && +qaK.split(":")[0] !== qSurah) qaStop();
     qaMark(); qaSync();
@@ -18108,7 +18160,8 @@ return exports;})();
       case "today": play("click"); screen = "today"; render(); break;
       case "quran": play("click"); screen = "quran"; render(); break;
       case "q-recent-clear": { qState().recent = []; saveState(); render(); break; }
-      case "q-open": { const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
+      case "bk-go": { const bp = Math.max(1, Math.min(604, parseInt(el.dataset.p, 10) || 1)); if (MBK) { mbPg = bp; qSurah = MBT[bp] || qSurah; } play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-open": { mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
       case "q-sel": {
         document.querySelectorAll(".qa.sel, .qa.hl").forEach(function (x) { x.classList.remove("sel", "hl"); });
         el.classList.add("sel");
@@ -18124,7 +18177,7 @@ return exports;})();
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
         break;
       }
-      case "q-mode": { S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : "ayah"); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-mode": { mbPg = 0; S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-bm": {
         const qk = el.dataset.k, qm = qState().marks, qi = qm.indexOf(qk);
         if (qi === -1) { qm.unshift(qk); qm.splice(50); } else qm.splice(qi, 1);
