@@ -10313,7 +10313,7 @@ return exports;})();
     if (MBTJ || mbtjBusy) return; mbtjBusy = true;
     fetch("quran/mushaf-tajweed.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { MBTJ = d; mbtjBusy = false; if (screen === "qread") render(); }).catch(function () { mbtjBusy = false; });
   }
-  const SJ_RE = /\u06E9\u200F?(?:\s*\uFD3F[^\uFD3E]*\uFD3E)?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>';
+  const SJ_RE = /\u06E9\u200F?(?:\s*(\uFD3F[^\uFD3E]*\uFD3E))?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>', SJ_F = function (m, mk) { return (mk ? mk + " " : "") + SJ_H; };
   function mbSplit(x) {
     const tk = []; x.split(" ").forEach(function (w) { if (w[0] === "\uFD3F" && tk.length) tk[tk.length - 1] += " " + w; else tk.push(w); });
     if (tk.length < 2) return [x];
@@ -10324,7 +10324,7 @@ return exports;})();
   function mbFlow(pg) {
     const W = pg.clientWidth; if (!W) return;
     pg.style.fontSize = Math.max(16, Math.min(40, Math.round(W * 0.078 * [0.8, 0.9, 1, 1.12, 1.25][Math.max(0, Math.min(4, (S.qSize || 3) - 1))]))) + "px";
-    const html = function (t) { return t.replace(SJ_RE, SJ_H).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
+    const html = function (t) { return t.replace(SJ_RE, SJ_F).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
     let seg = []; const fs = parseFloat(pg.style.fontSize) || 24;
     const flush = function () {
       if (!seg.length) return;
@@ -10707,7 +10707,7 @@ return exports;})();
         if (pg === 1 && !bsDone && x[0] !== "#" && x !== "B" && x.indexOf("\uFD3E") > -1) { bsDone = true; pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>"; x = x.slice(x.indexOf("\uFD3E") + 1).trim(); if (!x) return; }
         if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
-        else [x].forEach(function (y) { pgH += '<div class="bk-l" data-r="' + y.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") + '"><span>' + y.replace(SJ_RE, SJ_H).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
+        else [x].forEach(function (y) { pgH += '<div class="bk-l" data-r="' + y.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") + '"><span>' + y.replace(SJ_RE, SJ_F).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
       });
       pgH += '</div><p class="bk-no">Pagina ' + pg + " van 604</p></div>";
       const bn = '<div class="q-nav bk-nav">' + (pg < 604 ? '<button class="btn bk-next" data-act="bk-go" data-p="' + (pg + 1) + '">Volgende pagina</button>' : "") + (pg > 1 ? '<button class="btn ghost bk-prev" data-act="bk-go" data-p="' + (pg - 1) + '">Vorige pagina</button>' : "") + "</div>";
