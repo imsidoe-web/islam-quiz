@@ -31,6 +31,7 @@ header p{margin:6px 0 0;color:#e9dfc2;font-size:.95rem}
 .kop{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 details{margin:6px 0}
 summary{cursor:pointer;font-weight:700;color:var(--green-2)}
+.nl{line-height:1.6;margin:6px 0 8px}
 .keten{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:var(--muted);font-size:1.05rem;line-height:1.9;margin-top:6px}
 .kies{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px;border:0;padding:0}
 .kies legend{font-weight:700;margin-bottom:6px;padding:0}
@@ -119,6 +120,7 @@ button.knop.licht{background:#fff;color:var(--green)}
   <span class="acties"><button type="button" class="knop" id="stuur">Verstuur via WhatsApp</button></span>
 </div></div>
 
+<script src="/mk-vertaling.js"></script>
 <script>
 (function () {
   "use strict";
@@ -162,20 +164,25 @@ button.knop.licht{background:#fff;color:var(--green)}
     var box = el("article", "hd"); box.setAttribute("aria-labelledby", "r" + i);
     var ref = el("div", "ref", BOEK[h.b] + ", nr. " + h.n); ref.id = "r" + i; box.appendChild(ref);
     box.appendChild(el("p", "hint", "Nummering en Arabische tekst: Sunnah.com."));
+    var nl = window.MK_NL && window.MK_NL[h.b + ":" + h.n];
     box.appendChild(el("p", "zin", "Nederlandse zin: " + h.zin));
     if (hd && hd.text) {
       var tk = String(hd.text).split(/\s+/).filter(Boolean);
       if (h.k > 0 && h.k < tk.length) {
         var d = el("details"); d.appendChild(el("summary", "", "Keten van overleveraars (Isnad) tonen"));
-        d.appendChild(el("div", "keten", tk.slice(0, h.k).join(" "))); box.appendChild(d);
+        d.appendChild(el("div", "keten", tk.slice(0, h.k).join(" ")));
+        if (nl) d.appendChild(el("p", "nl", "Vertaling (concept): " + nl.k));
+        box.appendChild(d);
         box.appendChild(el("div", "kop", "De hadith (Matn)"));
         var a = el("div", "ar", tk.slice(h.k).join(" ")); a.lang = "ar"; a.dir = "rtl"; box.appendChild(a);
+        if (nl) { box.appendChild(el("div", "kop", "Nederlandse vertaling (concept, nog niet nagekeken)")); box.appendChild(el("p", "nl", nl.m)); }
       } else {
         box.appendChild(el("div", "kop", "Volledige tekst"));
         var a2 = el("div", "ar", hd.text); a2.lang = "ar"; a2.dir = "rtl"; box.appendChild(a2);
+        if (nl) { box.appendChild(el("div", "kop", "Nederlandse vertaling (concept, nog niet nagekeken)")); box.appendChild(el("p", "nl", nl.k + " " + nl.m)); }
       }
     } else box.appendChild(el("p", "melding", "De Arabische tekst kon niet worden opgehaald. Probeer het later opnieuw."));
-    var fs = el("fieldset", "kies"); fs.appendChild(el("legend", "", "Klopt dit? (de hadith past bij het onderwerp én de Nederlandse zin is goed)"));
+    var fs = el("fieldset", "kies"); fs.appendChild(el("legend", "", "Klopt dit? (de hadith past bij het onderwerp, de Nederlandse zin is goed én de Nederlandse vertaling klopt met het Arabisch)"));
     [["Ja", ""], ["Nee", "nee"]].forEach(function (x) {
       var lb = el("label", x[1]), inp = document.createElement("input"); inp.type = "radio"; inp.name = "h" + i; inp.value = x[0];
       if (S.h[i] && S.h[i].k === x[0]) inp.checked = true;

@@ -3265,6 +3265,10 @@ body.mk-typing .mk-res{gap:8px}
 .mk-keten-knop:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
 .mk-keten{font-family:"Amiri","Scheherazade New",serif;font-size:1rem;line-height:1.8;text-align:right;color:#5d5747;background:#f6f1e3;border-radius:10px;padding:8px 12px;margin-top:6px}
 .mk-keten[hidden]{display:none}
+.mk-ketenbox[hidden]{display:none}
+.mk-nl{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#f6f1e3;color:#2a2a24;font-size:.92rem;line-height:1.6}
+.mk-nl-kop{font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#16503e;margin:0 0 4px}
+.mk-nlm{margin-top:8px;border-left:4px solid #c9a24a;background:#fbf8ef}
 .mk-matn-kop{margin:10px 0 0;font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#16503e}
 .mk-matn{border-right:4px solid #c9a24a;background:#f1e9d4;margin-top:4px}
 .mk-melding{margin:0;padding:10px 12px;border-radius:10px;background:#f1e9d4;color:#5d5747;font-size:.88rem;font-weight:700}
@@ -3839,6 +3843,7 @@ html[data-nur-theme="light"] .dash.nd.nw .nd-nav { box-shadow: 0 -6px 16px rgba(
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="NurSpark">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="/mk-vertaling.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -9371,17 +9376,22 @@ return exports;})();
     const b = MK_BOEK[boek], ref = h.reference || {};
     const tk = String(h.text).split(/\s+/).filter(Boolean);
     let tekst;
+    const nl = bron === "sunnah" && window.MK_NL && window.MK_NL[boek + ":" + nr];
+    const nlKop = '<div class="mk-nl-kop">Vertaling <span class="mk-con">concept, nog niet nagekeken</span></div>';
     if (nKeten > 0 && nKeten < tk.length) {
       const id = "mkk" + (++mkKetenTel);
       tekst = '<div class="mk-isnad"><button type="button" class="mk-keten-knop" aria-expanded="false" aria-controls="' + id + '">Keten van overleveraars (Isnad) tonen</button>' +
-        '<div id="' + id + '" class="mk-keten" lang="ar" dir="rtl" hidden>' + esc(tk.slice(0, nKeten).join(" ")) + "</div></div>" +
-        '<div class="mk-matn-kop">De hadith (Matn)</div><div class="mk-ar mk-matn" lang="ar" dir="rtl">' + esc(tk.slice(nKeten).join(" ")) + "</div>";
+        '<div id="' + id + '" class="mk-ketenbox" hidden><div class="mk-keten" lang="ar" dir="rtl">' + esc(tk.slice(0, nKeten).join(" ")) + "</div>" +
+        (nl ? '<div class="mk-nl" lang="nl">' + nlKop + "<p>" + esc(nl.k) + "</p></div>" : "") + "</div></div>" +
+        '<div class="mk-matn-kop">De hadith (Matn)</div><div class="mk-ar mk-matn" lang="ar" dir="rtl">' + esc(tk.slice(nKeten).join(" ")) + "</div>" +
+        (nl ? '<div class="mk-nl mk-nlm" lang="nl">' + nlKop + "<p>" + esc(nl.m) + "</p></div>" : "");
     } else {
-      tekst = '<div class="mk-matn-kop">Volledige tekst (keten en hadith samen)</div><div class="mk-ar mk-matn" lang="ar" dir="rtl">' + esc(h.text) + "</div>";
+      tekst = '<div class="mk-matn-kop">Volledige tekst (keten en hadith samen)</div><div class="mk-ar mk-matn" lang="ar" dir="rtl">' + esc(h.text) + "</div>" +
+        (nl ? '<div class="mk-nl mk-nlm" lang="nl">' + nlKop + "<p>" + esc(nl.k + " " + nl.m) + "</p></div>" : "");
     }
     return '<article class="mk-card"><div class="mk-soort">Hadith · ' + b.n + ' <span class="mk-con">Concept</span></div>' +
       "<h3>" + b.n + ", nr. " + esc(String(nr)) + "</h3>" +
-      (uitleg ? "<p>" + esc(uitleg) + "</p>" : "") +
+      (uitleg ? "<p><b>Samenvatting:</b> " + esc(uitleg) + "</p>" : "") +
       tekst +
       '<div class="mk-bron"><b>Beoordeling:</b> <span class="mk-gr">' + b.gr + "</span><br>" +
       "<b>Bron:</b> " + b.n + ", nr. " + esc(String(nr)) + (bron === "sunnah" ? (h.bookNumber ? " (boek " + esc(String(h.bookNumber)) + ")" : "") + "<br><b>Nummer:</b> volgens Sunnah.com<br>"
