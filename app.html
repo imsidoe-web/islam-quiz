@@ -10293,7 +10293,7 @@ return exports;})();
   }
   function mbFlow(pg) {
     const W = pg.clientWidth; if (!W) return;
-    pg.style.fontSize = Math.max(20, Math.min(32, Math.round(W * 0.078))) + "px";
+    pg.style.fontSize = Math.max(16, Math.min(40, Math.round(W * 0.078 * [0.8, 0.9, 1, 1.12, 1.25][Math.max(0, Math.min(4, (S.qSize || 3) - 1))]))) + "px";
     const html = function (t) { return t.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
     let seg = [];
     const flush = function () {
@@ -10634,7 +10634,7 @@ return exports;})();
       if (!MBK) { mbLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (mbErr ? "De pagina's konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De pagina's worden geladen…") + "</p>" + (mbErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
       if (!mbPg) mbPg = MBSP[s] || 1;
       const pg = mbPg;
-      let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no" data-big="' + (S.qBk !== 1 && pg > 2 ? "1" : "0") + '">';
+      let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no" data-big="1">';
       MBK[pg - 1].forEach(function (x) {
         if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
@@ -18433,7 +18433,7 @@ return exports;})();
       case "qj-act": { const ai = parseInt(el.dataset.i, 10); if (!QJ_ACT[ai]) break; const ag = qjActGet(qjKey), ax = ag.a.indexOf(ai); if (ax === -1) ag.a.push(ai); else ag.a.splice(ax, 1); const aw = document.getElementById("qjOwn"); qjActSet(qjKey, ag.a, aw ? aw.value : ag.t); const aon = ax === -1; el.classList.toggle("on", aon); el.setAttribute("aria-checked", aon ? "true" : "false"); el.textContent = (aon ? "✓ " : "") + QJ_ACT[ai]; play(aon ? "correct" : "click"); break; }
       case "qj-save": { const jt = document.getElementById("qjText"); if (!jt) break; qjSet(qjKey, jt.value); qjActSave(); play("correct"); const jm = document.getElementById("qjMsg"); if (jm) jm.textContent = "Bewaard op dit toestel"; announce("Bewaard"); break; }
       case "qj-fav": { const jm2 = qState().marks, ji = jm2.indexOf(qjKey); if (ji === -1) { jm2.unshift(qjKey); jm2.splice(50); } else jm2.splice(ji, 1); saveState(); el.textContent = ji === -1 ? "★" : "☆"; announce(ji === -1 ? "Favoriet gezet" : "Favoriet verwijderd"); break; }
-      case "q-size": { if (S.qMode === "boek" && mkOwner() && MBK) { S.qBk = (parseInt(el.dataset.d, 10) || 0) > 0 ? 2 : 1; saveState(); render(); break; } S.qSize = Math.max(1, Math.min(5, (S.qSize || 3) + (parseInt(el.dataset.d, 10) || 0))); saveState(); const qa2 = document.querySelector(".qv-ayahs"); if (qa2) { qa2.className = "qv-ayahs q-s" + S.qSize; break; } const qt = document.querySelector(".q-text"); if (qt) qt.className = "q-text q-s" + S.qSize; break; }
+      case "q-size": { S.qSize = Math.max(1, Math.min(5, (S.qSize || 3) + (parseInt(el.dataset.d, 10) || 0))); saveState(); if (document.querySelector(".bk-page")) { mbFit(); break; } const qa2 = document.querySelector(".qv-ayahs"); if (qa2) { qa2.className = "qv-ayahs q-s" + S.qSize; break; } const qt = document.querySelector(".q-text"); if (qt) qt.className = "q-text q-s" + S.qSize; break; }
       case "prog": play("click"); screen = "prog"; render(); break;
       case "goal-tog": { const gk = el.dataset.g, gd = goalsDay(); if (gd.done[gk]) delete gd.done[gk]; else { gd.done[gk] = 1; play("correct"); } goalSync(); saveState(); render(); break; }
       case "imam-go": { play("click"); const d = document.getElementById("imamDemo"); if (d) d.remove(); try { speechSynthesis.cancel(); } catch (e) {} screen = "fout"; render(); break; }
