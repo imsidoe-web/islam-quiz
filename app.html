@@ -1526,6 +1526,12 @@ body.jfull .reward-flyer { top: 160px; }
 .pe-stats li { background: #fff8e6; border-radius: 14px; padding: 8px 6px; display: grid; justify-items: center; box-shadow: inset 0 0 0 2px #e6cf9b; }
 .pe-ic { font-size: 1.3rem; } .pe-stats b { font-size: 1.05rem; color: #1b4332; } .pe-stats small { color: #6b5a3c; font-weight: 700; font-size: .72rem; }
 .peer-dlg .btn { margin-top: 6px; }
+/* v478: kaartvenster (Kwartet-album) in de nieuwe crème-stijl */
+.album-dlg.al-new { border: 6px solid #cdb27a; border-radius: 28px; background: radial-gradient(120% 80% at 50% 0%, #fffdf6, #faf3e2 60%, #f1e6cb); box-shadow: 0 0 0 2px #fff8e6 inset, 0 0 0 3px #e7d3a0 inset, 0 18px 40px rgba(0, 0, 0, .5); }
+.al-new .adlg-img { width: 74%; max-width: 270px; margin: 4px auto 10px; filter: drop-shadow(0 8px 10px rgba(60, 40, 10, .3)); } .al-new .adlg-img img { display: block; width: 100%; height: auto; }
+.al-new h3 { color: #1b4332; font-size: 1.5rem; } .al-new small { color: #3d3a2c; font-weight: 800; font-size: .95rem; }
+.al-new p { color: #2f3a33; font-weight: 700; line-height: 1.55; }
+.al-new .btn.gold { color: #2a1d05; font-weight: 900; border: 2px solid #b98a1f; background: linear-gradient(180deg, #fbe9a6, #e7bd55 55%, #d9a63a); box-shadow: 0 3px 0 #94690f, inset 0 2px 0 rgba(255, 255, 255, .6); }
 /* v475: profielvenster in de nieuwe crème-stijl (.pe-new); alle tekst donker voor goede leesbaarheid */
 .pe-new .pe-ropes { display: none; }
 .pe-new { margin-top: 48px; max-width: 340px; }
@@ -11025,7 +11031,7 @@ return exports;})();
   }
   function viewTests() {
     const ic = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
-    const items = [["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
+    const items = [["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["kaart", "Gebedsmat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
     let h = '<div class="bd"><header class="bd-top"><button class="bd-ib" data-act="bd-ideas-back" aria-label="Terug naar beheer">' + ic('<path d="M15 18l-6-6 6-6"/>') + '</button><div class="bd-tt"><b>Meldingen testen</b><small>Tik om een melding te tonen</small></div><span style="width:44px"></span></header><main class="bd-m">';
     items.forEach(function (x) { h += '<button class="bd-idbtn" data-act="bd-test" data-t="' + x[0] + '"><span>' + x[1] + "<small>" + x[2] + "</small></span></button>"; });
     h += '<p class="bd-note">De melding verschijnt bovenop deze pagina. Sluit hem en je bent weer terug bij de lijst. Dit verandert niets in je voortgang.</p><p class="bd-ft">NurSpark Beheer · alleen zichtbaar voor de beheerder</p></main></div>';
@@ -15774,10 +15780,12 @@ return exports;})();
     w.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
     document.body.appendChild(w); const b = w.querySelector(".avd-cell.sel") || w.querySelector(".avd-cell"); if (b) b.focus();
   }
-  function albumCardDialog(id) {
+  /* v478: kaarten met een echt plaatje (Gemini) in plaats van de getekende SVG */
+  const CARD_IMG = { gebedsmat: "kaarten/gebedsmat.webp" };
+  function albumCardDialog(id, nw) {
     const K = KW_CARDS[id], set = kwSetOf(id), old = document.getElementById("albumDlg"); if (old) old.remove();
     const w = document.createElement("div"); w.className = "dialog-wrap"; w.id = "albumDlg";
-    w.innerHTML = '<div class="dialog album-dlg" role="dialog" aria-modal="true" aria-labelledby="adT" style="--sc:' + set.color + '"><div class="adlg-art">' + artSvg(id, true) + '</div><h3 id="adT">' + esc(cardTitle(id)) + "</h3><small>" + esc(kwSetT(set)) + (K.rare ? " · " + T("kw.rare") : "") + "</small><p>" + esc(cardText(id)) + '</p><button class="btn gold block" data-d="x">' + T("close") + "</button></div>";
+    w.innerHTML = '<div class="dialog album-dlg' + (nw ? " al-new" : "") + '" role="dialog" aria-modal="true" aria-labelledby="adT" style="--sc:' + set.color + '">' + (nw && CARD_IMG[id] ? '<div class="adlg-img"><img src="' + CARD_IMG[id] + '" alt="" width="341" height="339"></div>' : '<div class="adlg-art">' + artSvg(id, true) + '</div>') + '<h3 id="adT">' + esc(cardTitle(id)) + "</h3><small>" + esc(kwSetT(set)) + (K.rare ? " · " + T("kw.rare") : "") + "</small><p>" + esc(cardText(id)) + '</p><button class="btn gold block" data-d="x">' + T("close") + "</button></div>";
     w.addEventListener("click", function (e) { if (e.target === w || e.target.closest("[data-d]")) w.remove(); });
     w.addEventListener("keydown", function (e) { if (e.key === "Escape") w.remove(); });
     document.body.appendChild(w); const b = w.querySelector("button"); if (b) b.focus();
@@ -17842,6 +17850,7 @@ return exports;})();
         if (t === "welkom") welcomeDialog(false); else if (t === "welkomlang") { if (!imamWelcomeBack()) welcomeDialog(true); }
         else if (t === "gebed") { const nx = salNext(); if (nx) salRemDialog(nx.k, nx.at); else salRemDialog("dhuhr", 13 * 60); }
         else if (t === "jummah") jummahDialog(true, true);
+        else if (t === "kaart") albumCardDialog("gebedsmat", true);
         else if (t === "streak") remindBanner(true);
         else if (t === "nurplay") nurPlayNewsDialog();
         else if (t === "feedback") feedbackNewsDialog();
@@ -17853,7 +17862,7 @@ return exports;})();
         else if (t === "toets") { bdClose(); startToets("gebed", null, true); break; }
         else if (t === "imam") { imamDemo("dash"); break; }
         else if (t === "imamfout") { imamDemo("fail"); break; }
-        document.querySelectorAll(".bm-wrap, #peerDlg").forEach(function (w) { w.style.zIndex = 6000; });
+        document.querySelectorAll(".bm-wrap, #peerDlg, #albumDlg").forEach(function (w) { w.style.zIndex = 6000; });
         break;
       }
       case "bd-ideas": case "bd-ideas-back": { if (!mkOwner()) break; play("click"); bdMode = act === "bd-ideas" ? "ideas" : "main"; bdEdit = null; bdDel = null; bdDraw(); const bs = document.querySelector("#bdWrap .bd"); if (bs) bs.scrollTop = 0; break; }
