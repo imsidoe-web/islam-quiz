@@ -10305,6 +10305,11 @@ return exports;})();
       MBSP = sp; MBK = d; mbBusy = false; if (screen === "qread") render();
     }).catch(function () { mbBusy = false; mbErr = true; if (screen === "qread") render(); });
   }
+  let MBTJ = null, mbtjBusy = false;
+  function mbtjLoad() {
+    if (MBTJ || mbtjBusy) return; mbtjBusy = true;
+    fetch("quran/mushaf-tajweed.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { MBTJ = d; mbtjBusy = false; if (screen === "qread") render(); }).catch(function () { mbtjBusy = false; });
+  }
   function mbSplit(x) {
     const tk = []; x.split(" ").forEach(function (w) { if (w[0] === "\uFD3F" && tk.length) tk[tk.length - 1] += " " + w; else tk.push(w); });
     if (tk.length < 2) return [x];
@@ -10320,7 +10325,7 @@ return exports;})();
     const flush = function () {
       if (!seg.length) return;
       const toks = [];
-      seg.forEach(function (d) { d.style.display = "none"; d.textContent.split(" ").forEach(function (w) { if (!w) return; if (w[0] === "\uFD3F" && toks.length) toks[toks.length - 1] += " " + w; else toks.push(w); }); });
+      seg.forEach(function (d) { d.style.display = "none"; (d.dataset.r || d.textContent).split(/ (?![^<]*>)/).forEach(function (w) { if (!w) return; if (w[0] === "\uFD3F" && toks.length) toks[toks.length - 1] += " " + w; else toks.push(w); }); });
       const m = document.createElement("div"); m.className = "bk-l bk-g"; m.style.visibility = "hidden";
       const ms = document.createElement("span"); m.appendChild(ms); seg[0].parentNode.insertBefore(m, seg[0]);
       const wt = toks.map(function (t) { ms.innerHTML = html(t); return ms.offsetWidth; });
@@ -10338,7 +10343,7 @@ return exports;})();
       const lines = []; for (let j = n; j > 0; j = prv[j]) lines.unshift(toks.slice(prv[j], j));
       lines.forEach(function (L, i) {
         const t = L.join(" "); ms.innerHTML = html(t);
-        const w = ms.offsetWidth, g = (t.match(/ /g) || []).length, d = document.createElement("div"), sp = document.createElement("span");
+        const w = ms.offsetWidth, g = (t.replace(/<[^>]+>/g, "").match(/ /g) || []).length, d = document.createElement("div"), sp = document.createElement("span");
         d.className = "bk-l bk-g"; sp.innerHTML = html(t);
         if (g && (i < lines.length - 1 || w >= W * 0.8)) sp.style.wordSpacing = Math.max(-fs * 0.1, (W - w - 1) / g).toFixed(2) + "px";
         d.appendChild(sp); m.parentNode.insertBefore(d, m);
@@ -10561,7 +10566,8 @@ return exports;})();
     const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" ? "tajweed" : (S.qMode === "boek" ? "boek" : "ayah")), th = qTheme();
     const pill = function (m, t) { return '<button type="button" data-act="q-mode" data-m="' + m + '" aria-pressed="' + (mode === m) + '">' + t + "</button>"; };
     return '<div class="qs-back" data-act="qs-close"></div><div class="qs-sheet" role="dialog" aria-modal="true" aria-label="Instellingen"><div class="qs-hd"><h3>Instellingen</h3><button type="button" class="qs-x" data-act="qs-close" aria-label="Sluiten">\u2715</button></div>' +
-      '<p class="qs-l">Weergave</p><div class="qs-pills">' + pill("ayah", "Per vers") + pill("mushaf", "Mushaf") + pill("tajweed", "Tajweed") + pill("boek", "Boek") + "</div>" +
+      '<p class="qs-l">Weergave</p><div class="qs-pills">' + pill("ayah", "Per vers") + pill("mushaf", "Mushaf") + pill("boek", "Boek") + "</div>" +
+      '<p class="qs-l">Tajweed-kleuren</p><button type="button" class="qs-row" data-act="q-tj" aria-pressed="' + !!S.qTj + '"><span>' + (S.qTj ? "Aan (tik om uit te zetten)" : "Uit (tik om aan te zetten)") + '</span><i aria-hidden="true">' + (S.qTj ? "\u2713" : "") + "</i></button>" +
       '<p class="qs-l">Lettergrootte</p><div class="qs-size"><button type="button" data-act="q-size" data-d="-1" aria-label="Kleinere letters">A\u2212</button><button type="button" data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>' +
       '<p class="qs-l">Qari</p><button type="button" class="qs-row" data-act="qa-pick"><span>' + qaR()[0] + '</span><i aria-hidden="true">\u203A</i></button>' +
       '<p class="qs-l">Thema</p><button type="button" class="qs-row" data-act="q-theme"><span>' + (th === "dark" ? "Wissel naar licht thema" : "Wissel naar donker thema") + '</span><i aria-hidden="true">\u203A</i></button></div>';
@@ -10647,7 +10653,8 @@ return exports;})();
   }
   function viewQread() {
     const s = qSurah, sz = S.qSize || 3;
-    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" && mkOwner() ? "tajweed" : (S.qMode === "boek" && mkOwner() ? "boek" : "ayah"));
+    if (S.qMode === "tajweed" && mkOwner()) { S.qMode = "boek"; S.qTj = true; saveState(); }
+    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "boek" && mkOwner() ? "boek" : "ayah");
     let h = hubTop(Q_TR[s - 1], "quran", "", "Soera " + s + " · " + Q_N[s - 1] + " verzen · " + qPlace(s)) + qaTopHtml() +
       '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">' + (mkOwner() ? "Per vers" : "Vers voor vers") + '</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button><button type="button" data-act="q-mode" data-m="boek" aria-pressed="' + (mode === "boek") + '">Boek</button>' : "") + '</div>' +
       '<div class="q-bar' + "" + '"><button data-act="q-size" data-d="-1" aria-label="Kleinere letters">A−</button><span id="qGoal">' + qGoalTxt() + '</span><button data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>';
@@ -10688,13 +10695,16 @@ return exports;})();
       if (!MBK) { mbLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (mbErr ? "De pagina's konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De pagina's worden geladen…") + "</p>" + (mbErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
       if (!mbPg) mbPg = MBSP[s] || 1;
       const pg = mbPg;
-      let pgH = '<div class="bk-wrap"><div class="bk-page q-uth" lang="ar" dir="rtl" translate="no" data-big="1">';
+      const tjOn = !!S.qTj; if (tjOn) mbtjLoad();
+      const srcP = (tjOn && MBTJ) ? MBTJ : MBK;
+      const tjInfo = tjOn ? '<details class="tj-info"><summary>Tajweed-regels en kleuren</summary><div class="tj-leg tj-rules">' + TJ_UIT.map(function (l) { return '<p><i class="' + l[0] + '"></i><span><b>' + l[1] + "</b> " + l[2] + "</span></p>"; }).join("") + "<small>Eerste uitleg, nog te laten nakijken door een geleerde.</small></div></details>" : "";
+      let pgH = tjInfo + '<div class="bk-wrap"><div class="bk-page q-uth' + (tjOn && MBTJ ? " q-tj" : "") + '" lang="ar" dir="rtl" translate="no" data-big="1">';
       let bsDone = false;
-      MBK[pg - 1].forEach(function (x) {
+      srcP[pg - 1].forEach(function (x) {
         if (pg === 1 && !bsDone && x[0] !== "#" && x !== "B" && x.indexOf("\uFD3E") > -1) { bsDone = true; pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>"; x = x.slice(x.indexOf("\uFD3E") + 1).trim(); if (!x) return; }
         if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
-        else [x].forEach(function (y) { pgH += '<div class="bk-l"><span>' + y.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
+        else [x].forEach(function (y) { pgH += '<div class="bk-l" data-r="' + y.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") + '"><span>' + y.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
       });
       pgH += '</div><p class="bk-no">Pagina ' + pg + " van 604</p></div>";
       const bn = '<div class="q-nav bk-nav">' + (pg < 604 ? '<button class="btn bk-next" data-act="bk-go" data-p="' + (pg + 1) + '">Volgende pagina</button>' : "") + (pg > 1 ? '<button class="btn ghost bk-prev" data-act="bk-go" data-p="' + (pg - 1) + '">Vorige pagina</button>' : "") + "</div>";
@@ -18257,6 +18267,7 @@ return exports;})();
       case "quran": qsOpen = false; document.body.classList.remove("qs-lock"); play("click"); screen = "quran"; render(); break;
       case "q-recent-clear": { qState().recent = []; saveState(); render(); break; }
       case "bk-go": { const bp = Math.max(1, Math.min(604, parseInt(el.dataset.p, 10) || 1)); if (MBK) { mbPg = bp; qSurah = MBT[bp] || qSurah; } play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-tj": { S.qTj = !S.qTj; if (S.qMode !== "boek") { S.qMode = "boek"; mbPg = 0; } saveState(); play("click"); render(); break; }
       case "qs-open": { qsOpen = true; play("click"); render(); break; }
       case "qs-close": { qsOpen = false; play("click"); render(); break; }
       case "q-open": { qsOpen = false; mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
