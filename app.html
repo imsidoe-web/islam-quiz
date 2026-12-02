@@ -1715,9 +1715,19 @@ body:has(.qvx.qvx-dark.qvg) .qa-bar .qa-ctl .qa-rep { width: 36px; font-size: .8
 .qvx.qvx-dark.qvg .qv-card.qa, .qvx.qvx-dark.qvg .qv-card.qv-bsm { border: 1.5px solid rgba(176, 138, 60, .32); box-shadow: none; }
 .qvx.qvx-dark.qvg .qv-nl { color: #d9d3bc; }
 /* v528: Mushaf-tekst: letters niet meer uit elkaar trekken, meer ruimte voor klinkers en onderaan */
-.qvx .q-page .q-text { text-align: right; text-align-last: center; line-height: 2.15; font-kerning: normal; letter-spacing: 0; overflow-wrap: normal; }
-/* v529: niet meer uitvullen: geen grote gaten tussen woorden */ .qvx .q-page .q-text { text-align: right; text-align-last: right; word-spacing: .05em; }
-.qvx .q-page { padding-bottom: 28px; } .qvx:has(.q-page) { padding-bottom: 96px; }
+body .qvx .q-page .q-text { text-align: right; text-align-last: right; line-height: 2.15; font-kerning: normal; letter-spacing: 0; overflow-wrap: normal; text-justify: auto; word-spacing: .05em; }
+/* v529: niet meer uitvullen (body-voorvoegsel nodig: de basisregels staan verderop in het bestand) */
+body .qvx .q-page { padding-bottom: 28px; } body .qvx:has(.q-page) { padding-bottom: 96px; }
+/* v530: Tajweed-kleuren (proef) */
+body .qvx .q-page .q-text.q-tj { text-align: right; text-align-last: right; line-height: 2.3; font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif; }
+.qvx .q-page .q-text.q-tj.q-s1 { font-size: 21px; } .qvx .q-page .q-text.q-tj.q-s2 { font-size: 23px; } .qvx .q-page .q-text.q-tj.q-s3 { font-size: 26px; } .qvx .q-page .q-text.q-tj.q-s4 { font-size: 29px; } .qvx .q-page .q-text.q-tj.q-s5 { font-size: 33px; }
+.q-tj i, .tj-leg i { font-style: normal; }
+.q-tj .tj-end { color: #e2b845; font-size: .8em; white-space: nowrap; }
+.q-tj i.hw, .q-tj i.sl, .q-tj i.ls, .tj-leg i.hw { color: #8f9b96; } .q-tj i.gh, .tj-leg i.gh { color: #4cc38a; } .q-tj i.ik, .q-tj i.is, .tj-leg i.ik { color: #c77dff; }
+.q-tj i.ig, .tj-leg i.ig { color: #4dd0e1; } .q-tj i.iw, .q-tj i.sf, .q-tj i.mj, .q-tj i.mq, .tj-leg i.iw { color: #90caf9; } .q-tj i.iq, .tj-leg i.iq { color: #5eead4; } .q-tj i.qa, .tj-leg i.qa { color: #4aa3ff; }
+.q-tj i.m2, .tj-leg i.m2 { color: #f4a259; } .q-tj i.mp, .tj-leg i.mp { color: #ffd166; } .q-tj i.mo, .tj-leg i.mo { color: #ff6b6b; } .q-tj i.mn, .tj-leg i.mn { color: #ff3b5c; }
+.tj-leg { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 4px 6px; padding: 12px; border-top: 1px solid rgba(176, 138, 60, .3); font-size: .8rem; color: #b9b49b; }
+.tj-leg span { display: inline-flex; align-items: center; gap: 6px; } .tj-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -10465,9 +10475,9 @@ return exports;})();
   }
   function viewQread() {
     const s = qSurah, sz = S.qSize || 3;
-    const mode = S.qMode === "mushaf" ? "mushaf" : "ayah";
+    const mode = S.qMode === "mushaf" ? "mushaf" : (S.qMode === "tajweed" && mkOwner() ? "tajweed" : "ayah");
     let h = hubTop(Q_TR[s - 1], "quran", "", "Soera " + s + " · " + Q_N[s - 1] + " verzen · " + qPlace(s)) + qaTopHtml() +
-      '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">Vers voor vers</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button></div>' +
+      '<div class="qv-tog" role="group" aria-label="Weergave"><button type="button" data-act="q-mode" data-m="ayah" aria-pressed="' + (mode === "ayah") + '">Vers voor vers</button><button type="button" data-act="q-mode" data-m="mushaf" aria-pressed="' + (mode === "mushaf") + '">Mushaf</button>' + (mkOwner() ? '<button type="button" data-act="q-mode" data-m="tajweed" aria-pressed="' + (mode === "tajweed") + '">Tajweed</button>' : "") + '</div>' +
       '<div class="q-bar"><button data-act="q-size" data-d="-1" aria-label="Kleinere letters">A−</button><span id="qGoal">' + qGoalTxt() + '</span><button data-act="q-size" data-d="1" aria-label="Grotere letters">A+</button></div>';
     if (!QDATA) { qLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (qErr ? "De Koran kon niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De Koran wordt geladen…") + "</p>" + (qErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
     const ay = QDATA[s - 1], marks = qState().marks;
@@ -10489,6 +10499,17 @@ return exports;})();
       v += "</div>";
       return qvWrap(h + '<section class="hub">' + v + '<div class="q-nav">' + (s < 114 ? '<button class="btn" data-act="q-open" data-s="' + (s + 1) + '" data-a="1">Volgende: ' + Q_TR[s] + "</button>" : "") + (s > 1 ? '<button class="btn ghost" data-act="q-open" data-s="' + (s - 1) + '" data-a="1">Vorige: ' + Q_TR[s - 2] + "</button>" : "") + "</div>" +
         '<p class="q-src">Arabisch (IndoPak, Hafs): Ayman Siddiqui / Quranic Universal Library by Tarteel. Nederlandse vertaling: S. S. Siregar, via Tanzil Project (tanzil.net).</p></section>' + qaBarHtml());
+    }
+    if (mode === "tajweed") {
+      if (!TJ) { tjLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (tjErr ? "De Tajweed-kleuren konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "Tajweed wordt geladen…") + "</p>" + (tjErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
+      const ad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
+      let tt = '<div class="q-page"><div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>";
+      if (s !== 1 && s !== 9) tt += '<p class="q-bsm q-uth" lang="ar" dir="rtl">' + BISM_AR + "</p>";
+      tt += '<div class="q-text q-uth q-tj q-s' + sz + '" lang="ar" dir="rtl">';
+      TJ[s - 1].forEach(function (x, i) { tt += '<span class="tj-v" id="qa-' + (i + 1) + '">' + x + ' <span class="tj-end">\uFD3F' + ad(i + 1) + '\uFD3E</span></span> '; });
+      tt += "</div></div>";
+      const leg = '<div class="tj-leg" aria-label="Betekenis van de kleuren">' + TJ_LEG.map(function (l) { return '<span><i class="' + l[0] + '"></i>' + l[1] + "</span>"; }).join("") + "</div>";
+      return qvWrap(h + '<section class="hub">' + tt + leg + '<div class="q-nav">' + (s < 114 ? '<button class="btn" data-act="q-open" data-s="' + (s + 1) + '" data-a="1">Volgende: ' + Q_TR[s] + "</button>" : "") + (s > 1 ? '<button class="btn ghost" data-act="q-open" data-s="' + (s - 1) + '" data-a="1">Vorige: ' + Q_TR[s - 2] + "</button>" : "") + '</div><p class="q-src">Tajweed-kleuren en tekst (Uthmani): Quran.com / Quran.Foundation (quran.com). Eerste proef.</p></section>' + qaBarHtml());
     }
     const qpg = Q_PG[s - 1], qjz = Q_JUZ.reduce(function (r, k, j) { const p = k.split(":"); return +p[0] <= s ? j + 1 : r; }, 1), qad = function (n) { return String(n).replace(/\d/g, function (c) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[c]; }); };
     let t = '<div class="q-page"><div class="q-ph" lang="ar" dir="rtl"><span>سورة ' + Q_AR[s - 1] + "</span><span>" + qad(qpg) + "</span><span>الجزء " + qad(qjz) + '</span></div><div class="q-head"><span lang="ar" dir="rtl">' + Q_AR[s - 1] + "</span></div>";
@@ -10534,6 +10555,15 @@ return exports;})();
     w.addEventListener("keydown", function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-dvgo")) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play("click"); go(); } return; } if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); close(); } });
     const c = w.querySelector(".dv-card"); if (c) c.focus();
   }
+  /* v530 (proef, beheerder): Tajweed-kleuren in de Mushaf. Tekst + kleurcodes van Quran.com (Quran.Foundation), per soera uit quran/tajweed.json */
+  let TJ = null, tjBusy = false, tjErr = false;
+  function tjLoad() {
+    if (TJ || tjBusy) return; tjBusy = true; tjErr = false;
+    fetch("quran/tajweed.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { TJ = d; tjBusy = false; if (screen === "qread") render(); })
+      .catch(function () { tjBusy = false; tjErr = true; if (screen === "qread") render(); });
+  }
+  const TJ_LEG = [["gh", "Ghunnah"], ["ik", "Ikhfa"], ["ig", "Idghaam met ghunnah"], ["iw", "Idghaam zonder ghunnah"], ["iq", "Iqlaab"], ["qa", "Qalqalah"], ["m2", "Madd 2 tellen"], ["mp", "Madd 2, 4 of 6"], ["mo", "Madd 4 of 5"], ["mn", "Madd 6 tellen"], ["hw", "Stille letters"]];
   function ktLoad(s) {
     if (KT[s] || ktBusy[s]) return;
     ktBusy[s] = 1; ktErr[s] = 0;
@@ -18017,7 +18047,7 @@ return exports;})();
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
         break;
       }
-      case "q-mode": { S.qMode = el.dataset.m === "mushaf" ? "mushaf" : "ayah"; saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-mode": { S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : "ayah"); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-bm": {
         const qk = el.dataset.k, qm = qState().marks, qi = qm.indexOf(qk);
         if (qi === -1) { qm.unshift(qk); qm.splice(50); } else qm.splice(qi, 1);
