@@ -1791,6 +1791,9 @@ body .qvx .qbn-bar { display: none; } body .qvx .qbn-art { border-radius: 10px; 
 .qs-pills button[aria-pressed="true"] { background: linear-gradient(135deg, #f3d98a, #c99a2e); color: #1a1405; border-color: transparent; }
 .qs-row { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; } .qs-row i { font-style: normal; color: var(--qgold); font-size: 1.3rem; }
 .qs-sheet button:focus-visible, .qh2 button:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
+
+/* v554: sajdah-ornament */
+body .qvx .sj { display: inline-block; width: 3.6em; height: 1.5em; vertical-align: -0.4em; margin: -0.3em .1em; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 50%22 fill=%22none%22 stroke=%22%23c9a24a%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cg id=%22a%22%3E%3Cpath d=%22M12 3C6 14 3 28 6 47C10 34 13 20 12 3Z%22/%3E%3Cpath d=%22M12 17L19 21L17 25L21 29L17 31L19 36L12 32L5 36L7 31L3 29L7 25L5 21Z%22 fill=%22%23c9a24a%22 stroke=%22none%22/%3E%3C/g%3E%3Cg transform=%22translate%28120 0%29 scale%28-1 1%29%22%3E%3Cuse href=%22%23a%22/%3E%3C/g%3E%3Cpath d=%22M60 2C59 9 52 13 47 18C45 24 46 28 49 31L49 44L71 44L71 31C74 28 75 24 73 18C68 13 61 9 60 2Z%22/%3E%3Cpath d=%22M52 24H68M51 29H69M51 34H69M51 39H69%22 stroke-width=%221.6%22/%3E%3C/svg%3E") center/contain no-repeat; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -10310,6 +10313,7 @@ return exports;})();
     if (MBTJ || mbtjBusy) return; mbtjBusy = true;
     fetch("quran/mushaf-tajweed.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { MBTJ = d; mbtjBusy = false; if (screen === "qread") render(); }).catch(function () { mbtjBusy = false; });
   }
+  const SJ_RE = /\u06E9\u200F?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>';
   function mbSplit(x) {
     const tk = []; x.split(" ").forEach(function (w) { if (w[0] === "\uFD3F" && tk.length) tk[tk.length - 1] += " " + w; else tk.push(w); });
     if (tk.length < 2) return [x];
@@ -10320,7 +10324,7 @@ return exports;})();
   function mbFlow(pg) {
     const W = pg.clientWidth; if (!W) return;
     pg.style.fontSize = Math.max(16, Math.min(40, Math.round(W * 0.078 * [0.8, 0.9, 1, 1.12, 1.25][Math.max(0, Math.min(4, (S.qSize || 3) - 1))]))) + "px";
-    const html = function (t) { return t.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
+    const html = function (t) { return t.replace(SJ_RE, SJ_H).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>'); };
     let seg = []; const fs = parseFloat(pg.style.fontSize) || 24;
     const flush = function () {
       if (!seg.length) return;
@@ -10703,7 +10707,7 @@ return exports;})();
         if (pg === 1 && !bsDone && x[0] !== "#" && x !== "B" && x.indexOf("\uFD3E") > -1) { bsDone = true; pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>"; x = x.slice(x.indexOf("\uFD3E") + 1).trim(); if (!x) return; }
         if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
-        else [x].forEach(function (y) { pgH += '<div class="bk-l" data-r="' + y.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") + '"><span>' + y.replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
+        else [x].forEach(function (y) { pgH += '<div class="bk-l" data-r="' + y.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") + '"><span>' + y.replace(SJ_RE, SJ_H).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
       });
       pgH += '</div><p class="bk-no">Pagina ' + pg + " van 604</p></div>";
       const bn = '<div class="q-nav bk-nav">' + (pg < 604 ? '<button class="btn bk-next" data-act="bk-go" data-p="' + (pg + 1) + '">Volgende pagina</button>' : "") + (pg > 1 ? '<button class="btn ghost bk-prev" data-act="bk-go" data-p="' + (pg - 1) + '">Vorige pagina</button>' : "") + "</div>";
