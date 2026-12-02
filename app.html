@@ -10425,7 +10425,7 @@ return exports;})();
   function qvWrap(h) {
     const th = qTheme();
     h = h.replace("</header>", '<button type="button" class="qvx-theme" data-act="q-theme" aria-label="' + (th === "dark" ? "Wissel naar licht thema (Warm Perkament)" : "Wissel naar donker thema") + '">' + (th === "dark" ? QV_ICO.thl : QV_ICO.th) + "</button></header>");
-    return '<div class="qvx qvx-' + th + (mkOwner() ? " qvg" : "") + '">' + h + "</div>"; /* v523: gouden stijl Qur'an, eerst alleen beheerder */
+    return '<div class="qvx qvx-' + th + " qvg" + '">' + h + "</div>"; /* v523: gouden stijl Qur'an, eerst alleen beheerder */
   }
   function qPlace(n) { return Q_MED.indexOf(n) !== -1 ? "Medinaans" : "Mekkaans"; }
   function qNote(s) { const q = qState(); if (!q.recent) q.recent = []; const i = q.recent.indexOf(s); if (i !== -1) q.recent.splice(i, 1); q.recent.unshift(s); q.recent.splice(8); }
