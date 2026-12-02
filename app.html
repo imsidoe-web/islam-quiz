@@ -1629,6 +1629,17 @@ html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-hd h2, html:not([data-nur-
 /* v517: kleine "A" op de thema-knop als het thema automatisch is */
 .dash.nd .nd-theme { position: relative; }
 html[data-nur-auto] .dash.nd .nd-theme::after { content: "A"; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold, #E5B232); color: #111613; font-size: 9px; font-weight: 800; line-height: 14px; text-align: center; }
+/* v518: goud verfijnd: metaalgoud met kleurverloop, gouden randen, glans en gouden level-nodes */
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd { --gd-gold: linear-gradient(180deg, #fff0b0 0%, #f2d06b 18%, #dcae3a 48%, #c79a2a 72%, #a87a18 100%); --gd-shine: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, .38) 46%, transparent 62%); --gd-edge: linear-gradient(135deg, #fbe7a0 0%, #b8943f 38%, #e8c566 62%, #9a7626 100%); }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-tile, html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-card { border: 2px solid transparent; background: linear-gradient(180deg, #1a2420, #111816) padding-box, var(--gd-edge) border-box; box-shadow: 0 6px 14px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 240, 190, .12); }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-gold, html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-btn { background: var(--gd-shine), var(--gd-gold); color: #2a1d00; border-bottom: 4px solid #7a5a12; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 4px rgba(120, 80, 0, .25), 0 4px 10px rgba(0, 0, 0, .4); text-shadow: 0 1px 0 rgba(255, 245, 200, .55); font-weight: 800; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nw-tab[aria-selected="true"], html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-nav button[aria-current] { background: var(--gd-shine), var(--gd-gold); color: #2a1d00; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 3px 0 #7a5a12; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-nav { border-top: 2px solid #9a7626; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nwn-c { fill: url(#nwGold); stroke: #fff3c4; filter: drop-shadow(0 0 4px rgba(242, 208, 107, .8)); }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nwn-d { fill: #156B52; stroke: url(#nwGold); }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nwn-n { fill: #2a2a22; stroke: #b8943f; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nwn-n + text { fill: #e6d49a; }
+html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-tile svg, html:not([data-nur-theme="light"]) .dash.nd.nw.gd .nd-small .nd-ico { filter: drop-shadow(0 0 2px rgba(242, 208, 107, .35)); }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -9309,15 +9320,15 @@ return exports;})();
   function nwMap(cur, n) {
     const start = Math.max(1, Math.min(cur - 1, n - 3)), pts = [[48, 122], [128, 96], [208, 84], [288, 56]];
     const im = function (f, x, y, w, h) { return '<image href="reiskaart-glans/' + f + '.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid meet"/>'; };
-    let s = '<svg class="nw-map" viewBox="0 0 340 160" width="100%" aria-hidden="true" focusable="false"><defs><linearGradient id="nwSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED6EE"/><stop offset=".55" stop-color="#E9F1DC"/><stop offset="1" stop-color="#F3DFA8"/></linearGradient></defs>' +
+    let s = '<svg class="nw-map" viewBox="0 0 340 160" width="100%" aria-hidden="true" focusable="false"><defs><linearGradient id="nwGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#e2b845"/><stop offset="1" stop-color="#a87a18"/></linearGradient><linearGradient id="nwSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED6EE"/><stop offset=".55" stop-color="#E9F1DC"/><stop offset="1" stop-color="#F3DFA8"/></linearGradient></defs>' +
       '<rect width="340" height="160" fill="url(#nwSky)"/><circle cx="36" cy="30" r="17" fill="#FFD95A"/><circle cx="36" cy="30" r="23" fill="#FFD95A" opacity=".28"/>' +
       im("duin", -30, 66, 230, 220) + im("duin", 150, 76, 230, 220) + im("kaaba", 282, 2, 52, 52) + im("palmboom", 6, 50, 48, 54) + im("oase", 236, 104, 80, 56) + im("kameel", 152, 110, 52, 48) +
       '<path d="M8 138C56 138 84 108 128 96S178 84 208 84S250 66 288 56L338 44" fill="none" stroke="#FFF3C8" stroke-width="13" stroke-linecap="round" opacity=".95"/><path d="M8 138C56 138 84 108 128 96S178 84 208 84S250 66 288 56L338 44" fill="none" stroke="#E2B24A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>';
     for (let i = 0; i < 4; i++) {
       const num = start + i, x = pts[i][0], y = pts[i][1];
-      if (num < cur) s += '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#156B52" stroke="#fff" stroke-width="3"/><path d="M' + (x - 6) + " " + y + "l4 4 8-9" + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-      else if (num === cur) s += '<circle cx="' + x + '" cy="' + y + '" r="19" fill="#FFD95A" opacity=".45"/><circle cx="' + x + '" cy="' + y + '" r="15" fill="#E5B232" stroke="#fff" stroke-width="3"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#1A211E">' + num + "</text>";
-      else s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#E9E1CC" stroke="#fff" stroke-width="3"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#6B6A5E">' + num + "</text>";
+      if (num < cur) s += '<circle cx="' + x + '" cy="' + y + '" class="nwn-d" r="14" fill="#156B52" stroke="#fff" stroke-width="3"/><path d="M' + (x - 6) + " " + y + "l4 4 8-9" + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+      else if (num === cur) s += '<circle cx="' + x + '" cy="' + y + '" r="19" fill="#FFD95A" opacity=".45"/><circle cx="' + x + '" cy="' + y + '" class="nwn-c" r="15" fill="#E5B232" stroke="#fff" stroke-width="3"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#1A211E">' + num + "</text>";
+      else s += '<circle cx="' + x + '" cy="' + y + '" class="nwn-n" r="13" fill="#E9E1CC" stroke="#fff" stroke-width="3"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#6B6A5E">' + num + "</text>";
     }
     return s + "</svg>";
   }
