@@ -10309,6 +10309,32 @@ return exports;})();
       MBSP = sp; MBK = d; mbBusy = false; if (screen === "qread") render();
     }).catch(function () { mbBusy = false; mbErr = true; if (screen === "qread") render(); });
   }
+  let mbJump = null;
+  /* v567: zoek de pagina waar vers a van soera s begint (versnummers staan tussen ﴿ ﴾ aan het einde van elk vers) */
+  function mbPageOf(sr, a) {
+    if (!MBK || a < 2) return 0;
+    const dg = function (t) { return parseInt(String(t).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }), 10); };
+    let cur = 1, p1 = 0;
+    for (let p = 1; p <= MBK.length; p++) {
+      const lines = MBK[p - 1];
+      for (let i = 0; i < lines.length; i++) {
+        const x = lines[i];
+        if (x[0] === "#") { cur = +x.slice(1); continue; }
+        if (x === "B" || cur !== sr) continue;
+        const re = /\uFD3F([^\uFD3E]*)\uFD3E/g; let m;
+        while ((m = re.exec(x))) {
+          const n = dg(m[1]);
+          if (n === a - 1) {
+            p1 = p;
+            let more = x.slice(re.lastIndex).replace(/\s/g, "") !== "";
+            for (let j = i + 1; j < lines.length && !more; j++) if (lines[j][0] !== "#" && lines[j] !== "B") more = true;
+            if (more) return p;
+          } else if (n === a) { return p; }
+        }
+      }
+    }
+    return p1 || 0;
+  }
   let MBTJ = null, mbtjBusy = false;
   function mbtjLoad() {
     if (MBTJ || mbtjBusy) return; mbtjBusy = true;
@@ -10707,7 +10733,7 @@ return exports;})();
     }
     if (mode === "boek") {
       if (!MBK) { mbLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (mbErr ? "De pagina's konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De pagina's worden geladen…") + "</p>" + (mbErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
-      if (!mbPg) mbPg = MBSP[s] || 1;
+      if (!mbPg) { mbPg = (mbJump && mbJump.s === s && mbPageOf(s, mbJump.a)) || MBSP[s] || 1; mbJump = null; }
       const pg = mbPg;
       const tjOn = !!S.qTj; if (tjOn) mbtjLoad();
       const srcP = (tjOn && MBTJ) ? MBTJ : MBK;
@@ -18284,7 +18310,7 @@ return exports;})();
       case "q-tj": { S.qTj = !S.qTj; if (S.qMode !== "boek") { S.qMode = "boek"; mbPg = 0; } saveState(); play("click"); render(); break; }
       case "qs-open": { qsOpen = true; play("click"); render(); break; }
       case "qs-close": { qsOpen = false; play("click"); render(); break; }
-      case "q-open": { qsOpen = false; mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
+      case "q-open": { qsOpen = false; mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; mbJump = qa > 1 ? { s: qSurah, a: qa } : null; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
       case "q-sel": {
         document.querySelectorAll(".qa.sel, .qa.hl").forEach(function (x) { x.classList.remove("sel", "hl"); });
         el.classList.add("sel");
@@ -18300,7 +18326,7 @@ return exports;})();
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
         break;
       }
-      case "q-mode": { qsOpen = false; mbPg = 0; if (mkOwner() && el.dataset.m !== "ayah") { S.qTj = el.dataset.m === "tajweed"; el.dataset.m = "boek"; } S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-mode": { qsOpen = false; mbPg = 0; mbJump = null; if (mkOwner() && el.dataset.m !== "ayah") { S.qTj = el.dataset.m === "tajweed"; el.dataset.m = "boek"; } S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-bm": {
         const qk = el.dataset.k, qm = qState().marks, qi = qm.indexOf(qk);
         if (qi === -1) { qm.unshift(qk); qm.splice(50); } else qm.splice(qi, 1);
