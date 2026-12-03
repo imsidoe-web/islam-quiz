@@ -3519,6 +3519,11 @@ body.kosmos .rad-inv-ban { background: rgba(8,12,40,.95); border-color: #3fe6d0;
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 .mk-zk{display:flex;align-items:center;gap:8px;background:#fbf8ef;color:#16503e;border:2px solid #c9a24a;border-radius:14px;padding:4px 12px}
 .mk-zk input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1rem;font-weight:700;color:#2a2a24;padding:10px 0;outline:none}
+.mk-sug{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 2px}
+.mk-sug[hidden]{display:none}
+.mk-sug-k{appearance:none;font:inherit;font-size:.9rem;font-weight:800;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #c9a24a;background:#fbf8ef;color:#16503e;cursor:pointer}
+.mk-sug-k span{font-size:.75rem;color:#5d5747;font-weight:700;margin-left:2px}
+.mk-sug-k:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
 .mk-zk:focus-within{box-shadow:0 0 0 3px rgba(201,162,74,.45)}
 .mk-tabs{display:flex;gap:5px;overflow-x:auto;padding:0 28px 2px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
 .mk-tabs::-webkit-scrollbar{display:none}
@@ -10041,7 +10046,7 @@ return exports;})();
     let h = hubTop("Al-Maktabah al-Mutaqaddimah", "dash", "المكتبة المتقدمة", "Concept · alleen voor jou");
     h += '<section class="mk"><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
-      '<input id="mkIn" type="search" placeholder="Zoek een term, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label>' +
+      '<input id="mkIn" type="search" placeholder="Zoek een term, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
       '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Start") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
       '<p class="mk-n" id="mkN" aria-live="polite"></p><div class="mk-res">';
     MK_CARDS.forEach(function (c, i) {
@@ -10051,6 +10056,24 @@ return exports;})();
     h += mkHomePaneel() + mkBibPaneel() +
       '<div class="mk-leeg-blok" data-leeg="geen">Niets gevonden. Probeer een ander woord, bijv. Wudhu, braken of Niyyah.</div></div>' + mkHadPaneel() + '</section>';
     return h;
+  }
+  let mkTermen = null;
+  function mkSugBouw() {
+    if (mkTermen) return mkTermen;
+    const m = {};
+    MK_CARDS.forEach(function (c) { String(c.k).split(/\s+/).forEach(function (w) { if (w.length >= 3) m[w] = (m[w] || 0) + 1; }); });
+    mkTermen = Object.keys(m).map(function (w) { return [w, m[w]]; });
+    return mkTermen;
+  }
+  function mkSugToon() {
+    const el = document.getElementById("mkSug"); if (!el) return;
+    const q = mkNorm(mkQ.trim());
+    if (q.length < 2) { el.hidden = true; el.innerHTML = ""; return; }
+    const lijst = mkSugBouw().filter(function (t) { return mkNorm(t[0]).indexOf(q) === 0 && mkNorm(t[0]) !== q; })
+      .sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); }).slice(0, 5);
+    if (!lijst.length) { el.hidden = true; el.innerHTML = ""; return; }
+    el.innerHTML = lijst.map(function (t) { return '<button type="button" class="mk-sug-k" data-sug="' + esc(t[0]) + '">' + esc(t[0].charAt(0).toUpperCase() + t[0].slice(1)) + ' <span>' + t[1] + "</span></button>"; }).join("");
+    el.hidden = false;
   }
   function mkFilter() {
     const q = mkNorm(mkQ.trim()); let n = 0;
@@ -10075,7 +10098,16 @@ return exports;})();
   function afterMaktabahRender() {
     const inp = document.getElementById("mkIn");
     if (inp) {
-      inp.addEventListener("input", function () { mkQ = inp.value; if (mkTab === "home" && mkQ.trim()) mkGo("alle", true); else mkFilter(); });
+      inp.addEventListener("input", function () { mkQ = inp.value; if (mkTab === "home" && mkQ.trim()) mkGo("alle", true); else mkFilter(); mkSugToon(); });
+      const sg = document.getElementById("mkSug");
+      if (sg) {
+        sg.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("[data-sug]")) e.preventDefault(); });
+        sg.addEventListener("click", function (e) {
+          const k = e.target.closest && e.target.closest("[data-sug]"); if (!k) return;
+          play("click"); mkQ = k.dataset.sug; inp.value = mkQ; if (mkTab === "home") mkGo("alle", true); else mkFilter(); mkSugToon();
+        });
+      }
+      mkSugToon();
       /* v108: tijdens typen kop weg en alleen titels tonen, zodat je de resultaten boven het toetsenbord ziet */
       inp.addEventListener("focus", function () { document.body.classList.add("mk-typing"); window.scrollTo({ top: 0 }); });
       inp.addEventListener("blur", function () { document.body.classList.remove("mk-typing"); });
