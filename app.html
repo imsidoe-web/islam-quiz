@@ -3736,6 +3736,59 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .dialog-wrap.mk-af .btn.ghost{background:#182a23;color:#f0d999}
 .dialog-wrap.mk-af .btn.gold{background:#c9a24a;color:#10291f}
 }
+/* v631: knoppen op een rij */
+.mk.mk-ov .mk-tabs{flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px 2px;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.mk.mk-ov .mk-tab{flex:0 0 auto;box-sizing:border-box;height:44px;min-height:44px;padding:0 15px;font-size:.86rem;line-height:1;box-shadow:none;transition:none;transform:none}
+.mk.mk-ov .mk-tab:first-child{margin-left:auto}
+.mk.mk-ov .mk-tab:last-child{margin-right:auto}
+.mk.mk-ov .mk-tab[aria-pressed=true]{box-shadow:none;border:2px solid #8a6a1f}
+.mk.mk-ov{min-width:0}
+.mk.mk-ov .mk-tabs.meer-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.mk.mk-ov .mk-tabs.meer-l{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
+.mk.mk-ov .mk-tabs.meer-l.meer-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.mkw-head .mkw-lat{margin:0 -50px;white-space:nowrap;font-size:clamp(.6rem,3.1vw,.72rem);letter-spacing:.08em}
+/* v631: muis, trackpad en toetsenbord */
+.mk-ov button:focus-visible,.mk-ov input:focus-visible,.mk-ov select:focus-visible,.mk-ov summary:focus-visible,.mkw-head button:focus-visible,.mkl button:focus-visible,.mkn input:focus-visible,.mkn select:focus-visible,.mkn textarea:focus-visible,.dialog-wrap.mk-af button:focus-visible{outline:3px solid #b8903a;outline-offset:2px}
+.mk-ov .mk-tabs button:focus-visible{outline-offset:1px}
+@media (hover:hover) and (pointer:fine){
+.mk.mk-ov button,.mkw-head button,.mkl button,.mkn button,.mkn select,.dialog-wrap.mk-af button,.mk-ov summary,.mk-loop{cursor:pointer}
+.mk.mk-ov button:disabled,.mkl button:disabled{cursor:default}
+.mk.mk-ov .mk-tab:hover,.mk.mk-ov .mkh-tegel:hover,.mk.mk-ov .mkf-k:hover,.mk.mk-ov .mkf-rij:hover,.mk.mk-ov .mkm-item:hover,.mk.mk-ov .mkm-nieuw:hover,.mk.mk-ov #mkOnd button:hover,.mk.mk-ov button.mkb-boek:hover,.mkw-head .mkw-back:hover,.mkl .mkl-top button:hover,.mkl .mkl-acties button:not(:disabled):hover,.mkl .mkb-nav button:not(:disabled):hover,.mkn .mkn-x:hover,.mkn select:hover,.mkn input:hover,.mkn textarea:hover{border-color:#8a6a1f;outline:2px solid rgba(184,144,58,.55);outline-offset:0}
+.mk.mk-ov .mkv-kn:hover,.mk.mk-ov .mkv-kn2:hover,.mk.mk-ov .mkbr-kn:hover,.mk.mk-ov .mkf-kn:hover,.mk.mk-ov #mkGa:hover,.mk.mk-ov .mk-keten-knop:hover,.mkn .mkn-ok:hover,.dialog-wrap.mk-af .btn:hover{filter:brightness(1.12)}
+.mk.mk-ov .mkv-ander:hover,.mk.mk-ov .mkm-meer:hover,.mk.mk-ov summary:hover,.mkn .mkn-del:hover{text-decoration:underline;text-decoration-thickness:2px}
+.mkl .mkb-slide,.mkn,.mkn textarea{scrollbar-width:thin;scrollbar-color:#c9a24a transparent}
+.mkl .mkb-slide::-webkit-scrollbar,.mkn::-webkit-scrollbar{display:block;width:10px}
+.mk.mk-ov .mk-tabs{scrollbar-width:thin;scrollbar-color:#c9a24a transparent}
+}
+/* v631: bredere schermen (laptop, Chromebook) */
+@media (min-width:700px){
+.mkn-ov{align-items:center;padding:24px}
+.mkn{max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);border:2px solid #c9a24a;border-radius:24px;padding:20px 24px 22px}
+.mkl .mkl-top,.mkl .mkb-bar,.mkl .mkb-blad,.mkl .mkl-acties,.mkl .mkb-nav{box-sizing:border-box;width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+.mkl .mkb-slide{padding:28px 36px;font-size:1.02rem}
+.mkl .mk-ar{font-size:1.75rem;line-height:2.1}
+.mkl .mkb-nav{padding-bottom:14px}
+.mk.mk-ov>.mk-zk,.mk.mk-ov>.mk-sug,.mk.mk-ov>.mk-tabs,.mk.mk-ov>.mk-n,.mk.mk-ov .mk-card,.mk.mk-ov .mk-leeg-blok,.mk.mk-ov #mkHad{box-sizing:border-box;width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+.mk.mk-ov .mk-card{font-size:1rem;line-height:1.65}
+.mkw-head,.mk.mkw{max-width:640px;margin-left:auto;margin-right:auto}
+.mk.mkw .mkw-pic{max-height:38vh}
+.mk.mk-ov .mkb-rek{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+@media (min-width:960px){
+#app:has(.mk-ov){max-width:1040px}
+.mk.mk-ov .mk-hero:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
+.mk.mk-ov .mk-hero>.mk-hkaart{grid-column:1;grid-row:1}
+.mk.mk-ov .mk-hero>.kdo-hn{grid-column:1;grid-row:2}
+.mk.mk-ov .mk-hero>#mkVerder{grid-column:2;grid-row:1/span 2;min-width:0}
+.mk.mk-ov .mk-hero .mkv{margin-top:0}
+.mk.mk-ov .mkh:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.mk.mk-ov .mkh>*{grid-column:1/-1;min-width:0}
+.mk.mk-ov .mkh>.mkr{grid-column:1}
+.mk.mk-ov .mkh>.mkf{grid-column:2}
+.mk.mk-ov .mkh>.mkm,.mk.mk-ov .mkh>.mkbr{box-sizing:border-box;width:100%;max-width:760px;justify-self:center}
+.mk.mk-ov .mkh>.mkh-tegels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.mk.mk-ov .mkb-rek{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
@@ -10506,6 +10559,45 @@ return exports;})();
   /* v629: kwam je via de Maktabah in Tadabbur, dan eindigt het pijltje weer op het overzicht van de Maktabah */
   let kdMk = false;
   function kdNaarMk() { if (screen !== "dash" || !kdMk || !mkOK()) return; kdMk = false; kdw = false; mkw = false; mkTab = "home"; mkQ = ""; mkFocus = ""; screen = "maktabah"; }
+  /* v631: laptop en Chromebook: actieve knop in beeld, Escape, pijltjestoetsen, Tab blijft in het venster */
+  function mkTabZicht() {
+    const rij = document.querySelector(".mk-ov .mk-tabs"), b = rij && rij.querySelector('[aria-pressed="true"]'); if (!b) return;
+    const r = rij.getBoundingClientRect(), k = b.getBoundingClientRect();
+    if (k.left < r.left + 28) rij.scrollLeft -= r.left + 28 - k.left; else if (k.right > r.right - 28) rij.scrollLeft += k.right - r.right + 28;
+    mkTabRand(rij);
+  }
+  function mkTabRand(rij) {
+    rij.classList.toggle("meer-l", rij.scrollLeft > 4);
+    rij.classList.toggle("meer-r", rij.scrollLeft + rij.clientWidth < rij.scrollWidth - 4);
+  }
+  document.addEventListener("keydown", function (e) {
+    const lees = document.getElementById("mkLezer"), notitie = document.getElementById("mknOv");
+    if (!lees && !notitie && !document.querySelector(".mk-ov")) return;
+    const t = e.target, inVenster = t && t.closest && t.closest(".dialog-wrap");
+    if (e.key === "Tab") {
+      const vak = notitie || (!document.querySelector(".dialog-wrap") && lees); if (!vak) return;
+      const f = Array.prototype.filter.call(vak.querySelectorAll('button, input, select, textarea, [tabindex="0"]'), function (x) { return !x.disabled && x.offsetParent !== null; });
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement), doel = e.shiftKey ? (i <= 0 ? f[f.length - 1] : null) : (i === -1 || i === f.length - 1 ? f[0] : null);
+      if (doel) { e.preventDefault(); doel.focus(); }
+      return;
+    }
+    if (inVenster || e.defaultPrevented) return;
+    if (e.key === "Escape") {
+      if (notitie) mkNotitieSluit();
+      else if (document.querySelector(".dialog-wrap")) backCloseTop();
+      else if (lees) mkLezerSluit();
+      else if (t && t.id === "mkIn" && t.value) { t.value = ""; mkQ = ""; mkSugToon(); mkFilter(); }
+      return;
+    }
+    if (lees && !notitie && !document.querySelector(".dialog-wrap") && (e.key === "ArrowLeft" || e.key === "ArrowRight") && t.id !== "mkBlad" && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) { e.preventDefault(); mkBladStap(e.key === "ArrowRight" ? 1 : -1); }
+  });
+  window.addEventListener("resize", function () {
+    mkTabZicht();
+    const bl = document.getElementById("mkBlad"); if (!bl || bl.children.length < 2) return;
+    const i = mkLesI, stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
+    bl.style.scrollBehavior = "auto"; bl.scrollLeft = i * stap; bl.style.scrollBehavior = "";
+  });
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
@@ -10587,6 +10679,7 @@ return exports;})();
     el.hidden = false;
   }
   function mkFilter() {
+    mkTabZicht();
     const ov = document.querySelector(".mkw-ovz"); if (ov) ov.textContent = ({ home: "Jouw overzicht", alle: "Alles", enc: "Encyclopedie", bib: "Bibliotheek", had: "Hadith" })[mkTab] || "Jouw overzicht";
     const hr = document.getElementById("mkHero"); if (hr) hr.hidden = mkTab !== "home";
     const q = mkNorm(mkQ.trim()); let n = 0;
@@ -10610,6 +10703,7 @@ return exports;})();
   }
   function afterMaktabahRender() {
     mkStudieStart();
+    const rij = document.querySelector(".mk-ov .mk-tabs"); if (rij) { rij.addEventListener("scroll", function () { mkTabRand(rij); }, { passive: true }); requestAnimationFrame(mkTabZicht); }
     const inp = document.getElementById("mkIn");
     if (inp) {
       inp.addEventListener("input", function () { mkQ = inp.value; if (mkTab === "home" && mkQ.trim()) mkGo("alle", true); else mkFilter(); mkSugToon(); });
@@ -10623,9 +10717,9 @@ return exports;})();
       }
       mkSugToon();
       /* v108: tijdens typen kop weg en alleen titels tonen, zodat je de resultaten boven het toetsenbord ziet */
-      inp.addEventListener("focus", function () { document.body.classList.add("mk-typing"); window.scrollTo({ top: 0 }); });
+      inp.addEventListener("focus", function () { if (!window.matchMedia("(pointer: coarse)").matches) return; document.body.classList.add("mk-typing"); window.scrollTo({ top: 0 }); });
       inp.addEventListener("blur", function () { document.body.classList.remove("mk-typing"); });
-      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+      inp.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; e.preventDefault(); inp.blur(); const n = document.getElementById("mkN"); if (mkQ.trim() && n) requestAnimationFrame(function () { n.scrollIntoView({ block: "start" }); }); });
     }
     document.querySelectorAll(".mk-card").forEach(function (c) {
       c.addEventListener("pointerdown", function (e) {
@@ -10635,7 +10729,7 @@ return exports;})();
       });
     });
     document.querySelectorAll(".mk-tab").forEach(function (b) {
-      b.addEventListener("click", function () { mkTab = b.dataset.mk; play("click"); try { b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (e) { } document.querySelectorAll(".mk-tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); mkFilter(); });
+      b.addEventListener("click", function () { mkTab = b.dataset.mk; play("click"); document.querySelectorAll(".mk-tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); mkFilter(); });
     });
     /* v460: keten (Isnad) in- en uitklappen */
     const hadP = document.getElementById("mkHad");
