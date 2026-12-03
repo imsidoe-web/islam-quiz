@@ -3516,6 +3516,14 @@ body.kosmos .rad-inv-ban { background: rgba(8,12,40,.95); border-color: #3fe6d0;
 .mk-balk u{text-decoration:none;color:#e6cf8f}
 @media (prefers-reduced-motion:reduce){.mk-badge i{animation:none}}
 /* v617: Maktabah-welkomscherm */
+body:has(.mkw),body.dashfull:has(.mkw){background:#f9f7f1}
+.mkw-head{position:relative;margin:0 -12px;padding:8px 62px 14px;text-align:center;border-bottom:1px solid rgba(154,118,38,.25)}
+.mkw-head .mkw-back{position:absolute;left:12px;top:22px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#f3eee0;border:1px solid #ddd0ac;color:var(--text,#1b4332)}
+.mkw-head h1{margin:0;color:var(--text,#1b4332)}
+.mkw-titel{display:block;font-family:"Amiri","Scheherazade New",serif;font-weight:700;font-size:clamp(1.8rem,9vw,2.7rem);line-height:1.9;white-space:nowrap}
+.mkw-lat{display:block;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7a5a12;line-height:1.5}
+.mkw-head p{margin:4px 0 0;font-size:.85rem;font-weight:700;color:var(--muted,#4d5f55)}
+@media (prefers-color-scheme:dark){body:has(.mkw),body.dashfull:has(.mkw){background:radial-gradient(120% 60% at 50% 0%,#3a2e1f 0%,#261f16 55%,#1d1812 100%) fixed,#1d1812}.mkw-head .mkw-back{background:#33291c;border-color:#6b5730;color:#f3dfa2}.mkw-head h1{color:#ffd54f}.mkw-lat{color:#e6cf8f}.mkw-head p{color:#cdbd97}}
 .mk.mkw{align-items:center;text-align:center;gap:0;padding:22px 6px 32px;animation:kdwIn .7s ease both}
 .mkw-pic{display:block;width:100%;height:auto;aspect-ratio:1376/768;object-fit:cover;border-radius:22px;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
 .mkw-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 10px}
@@ -10107,7 +10115,9 @@ return exports;})();
   function viewMkw() {
     let nm = ""; try { nm = String((P && P.name) || "").trim(); } catch (e) {}
     const orn = '<div class="mkw-orn" aria-hidden="true"><i></i><b></b><i></i></div>';
-    return hubTop("Al-Maktabah al-Mutaqaddimah", "dash", "", "Mijn bibliotheek van kennis") +
+    return '<header class="mkw-head"><button class="hub-back mkw-back" data-act="dash" aria-label="Terug">' + icon("left", 22) + '</button>' +
+      '<h1><span class="mkw-titel" lang="ar" dir="rtl">اَلْمَكْتَبَةُ الْمُتَقَدِّمَةُ</span><span class="mkw-lat">Al-Maktabah al-Mutaqaddimah</span></h1>' +
+      '<p>Voor leraren, geleerden en talib al-‘ilm</p></header>' +
       '<section class="mk mkw"><img class="mkw-pic" src="maktabah/welkom.webp" alt="" width="1376" height="768">' + orn +
       '<div class="mkw-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ</div><h2 class="mkw-h">As-salamu alaykum' + (nm ? ", " + esc(nm) : "") + '</h2>' +
       '<p class="mkw-t">Een rustig moment om kennis te zoeken, stap voor stap.</p>' + orn +
