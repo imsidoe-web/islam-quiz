@@ -10377,7 +10377,7 @@ return exports;})();
       if (e.target.closest && e.target.closest("[data-mkkop]")) { mkKopieer(); return; }
       const mb = e.target.closest && e.target.closest("[data-mkmeldblz]"); if (mb) { play("click"); mkMeldOpen(parseInt(mb.dataset.mkmeldblz, 10)); }
     });
-    el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); mkLezerSluit(); } });
+    el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); if (!mkStiftSluit()) mkLezerSluit(); } });
     document.body.appendChild(el); document.body.classList.add("mk-lezer-open");
     mkStiftAan = false; mkStiftStart = null; mkStiftWeg = ""; mkStiftTekenAlles(); mkBladStil = true; mkWeerToepas(); mkBladInit(); mkBladHerstel(); mkBladStil = false; const x = el.querySelector(".mkl-x"); if (x) x.focus();
   }
@@ -10638,10 +10638,16 @@ return exports;})();
     });
     if (eerste) requestAnimationFrame(function () { let o = eerste.parentElement; while (o && o !== bl && !(o.scrollHeight > o.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(o).overflowY))) o = o.parentElement; if (o && o !== bl) o.scrollTop += eerste.getBoundingClientRect().top - o.getBoundingClientRect().top - o.clientHeight / 3; });
   }
+  /* v638: staat de gezochte taal uit (Alleen Ar / Alleen NL), toon dan even beide; de eigen keuze blijft bewaard */
+  function mkTaalZichtbaar(l) {
+    const el = document.getElementById("mkLezer"); if (!el || !el.classList.contains(l === "ar" ? "w-nl" : "w-ar")) return;
+    el.classList.remove("w-ar", "w-nl");
+    const kn = document.getElementById("mkWeerKn"); if (kn) { kn.textContent = "Ar + NL"; kn.setAttribute("aria-label", "Weergave: " + MK_WEER_T.beide + ". Tik om te wisselen."); }
+  }
   function mkZkOpen(id, i) {
     const v = mkZkVraag(mkQ), inp = document.getElementById("mkIn"); if (inp) inp.blur();
     mkZoekGast = true; mkLezerOpen(id, i); mkZoekGast = false;
-    if (v) mkZkMarkeer(i, v);
+    if (v) { mkTaalZichtbaar(v.ar ? "ar" : "nl"); mkZkMarkeer(i, v); }
   }
   function mkZkKlik(e) {
     let k = e.target.closest && e.target.closest("[data-mkzk]");
@@ -10788,6 +10794,11 @@ return exports;})();
   function mkStiftStartWeg() { document.querySelectorAll("#mkLezer .mks-start").forEach(function (x) { x.classList.remove("mks-start"); }); mkStiftStart = null; }
   function mkStiftUit() { mkStiftStartWeg(); mkStiftAan = false; mkStiftWeg = ""; mkStiftBalk(); }
   /* geselecteerde tekst (muis of lang indrukken) meteen markeren */
+  function mkStiftSluit() {
+    if (!document.getElementById("mkLezer") || !(mkStiftAan || mkStiftWeg)) return false;
+    const oud = mkStiftStart; mkStiftUit(); if (oud) mkStiftTeken(oud.i);
+    const kn = document.getElementById("mksKn"); if (kn) kn.focus(); return true;
+  }
   function mkStiftSelectie() {
     const s = window.getSelection && window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return false;
     const r = s.getRangeAt(0), i = mkPagina();
@@ -10841,6 +10852,8 @@ return exports;})();
       return true;
     }
     if (!t(".mk-ar, .mk-nl")) return false;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) { if (!mkStiftAan) return false; mkStiftStartWeg(); mkStiftTeken(mkPagina()); mkStiftSelectie(); mkStiftBalk(); return true; }
     const m = t("mark.mks");
     if (m && !mkStiftStart) { mkStiftWeg = m.dataset.mks; mkStiftBalk(); return true; }
     if (!mkStiftAan) return false;
@@ -10860,7 +10873,7 @@ return exports;})();
   }
   function mkStiftOpen(id) {
     const m = mkStiftLijst().filter(function (x) { return x.id === id; })[0]; if (!m) return;
-    mkStiftDoel = true; mkLezerOpen(m.b, m.i); mkStiftDoel = false;
+    mkStiftDoel = true; mkLezerOpen(m.b, m.i); mkStiftDoel = false; mkTaalZichtbaar(m.l);
     const x = document.querySelector('#mkLezer mark[data-mks="' + id + '"]'), sl = x && x.closest(".mkb-slide");
     if (sl) requestAnimationFrame(function () { sl.scrollTop += x.getBoundingClientRect().top - sl.getBoundingClientRect().top - sl.clientHeight / 3; });
   }
@@ -11022,7 +11035,7 @@ return exports;})();
     if (e.key === "Escape") {
       if (notitie) mkNotitieSluit();
       else if (document.querySelector(".dialog-wrap")) backCloseTop();
-      else if (lees) mkLezerSluit();
+      else if (lees) { if (!mkStiftSluit()) mkLezerSluit(); }
       else if (t && t.id === "mkIn" && t.value) { t.value = ""; mkQ = ""; mkSugToon(); mkFilter(); }
       return;
     }
@@ -11309,17 +11322,24 @@ return exports;})();
   }
   function afterMaktabahRender() {
     mkStudieStart();
-    const rij = document.querySelector(".mk-ov .mk-tabs"); if (rij) { rij.addEventListener("pointerdown", function (e) { if (document.body.classList.contains("mk-typing")) e.preventDefault(); }); rij.addEventListener("scroll", function () { mkTabRand(rij); }, { passive: true }); requestAnimationFrame(mkTabZicht); }
+    const rij = document.querySelector(".mk-ov .mk-tabs"); if (rij) { rij.addEventListener("scroll", function () { mkTabRand(rij); }, { passive: true }); requestAnimationFrame(mkTabZicht); }
     const inp = document.getElementById("mkIn");
+    /* v638: tikken terwijl het toetsenbord open is: eerst de tik uitvoeren, daarna pas het toetsenbord sluiten (anders verschuift de pagina en gaat de tik verloren) */
+    const ov = document.querySelector(".mk-ov");
+    if (ov && inp) {
+      const knop = function (e) { return e.target.closest && e.target.closest("button, summary") && !e.target.closest("#mkSug, .mk-zk"); };
+      ov.addEventListener("pointerdown", function (e) { if (document.body.classList.contains("mk-typing") && knop(e)) e.preventDefault(); });
+      ov.addEventListener("click", function (e) { if (knop(e) && document.activeElement === inp) setTimeout(function () { if (document.activeElement === inp) inp.blur(); }, 0); });
+    }
     if (inp) {
       const zk = document.getElementById("mkZkBoek");
       const zh = document.getElementById("mkZkHad");
-      if (zh) { zh.addEventListener("pointerdown", function (e) { if (document.body.classList.contains("mk-typing")) e.preventDefault(); }); zh.addEventListener("click", function (e) {
+      if (zh) { zh.addEventListener("click", function (e) {
         const k = e.target.closest && e.target.closest("[data-mkond]"); if (!k) return;
         inp.blur(); mkGo("had");
         const b = document.querySelector('#mkOnd button[data-ond="' + k.dataset.mkond + '"]'); if (b && b.getAttribute("aria-pressed") !== "true") b.click();
       }); }
-      if (zk) { zk.addEventListener("pointerdown", function (e) { if (document.body.classList.contains("mk-typing")) e.preventDefault(); }); zk.addEventListener("click", mkZkKlik); }
+      if (zk) zk.addEventListener("click", mkZkKlik);
       inp.addEventListener("input", function () { mkZkMeer = {}; mkQ = inp.value; if (mkTab === "home" && mkQ.trim()) mkGo("alle", true); else mkFilter(); mkSugToon(); });
       const sg = document.getElementById("mkSug");
       if (sg) {
@@ -13060,6 +13080,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v638", t: "Maktabah: kleine reparaties (gezochte of gemarkeerde taal altijd zichtbaar, eerste tik tijdens typen, Escape sluit eerst de stift)." },
     { v: "v637", t: "Maktabah: nagelopen en opgeschoond; zoeken bij Alles vindt ook hadith-onderwerpen; spelling Salah in twee hoofdstukkoppen." },
     { v: "v636", t: "Maktabah: duidelijke stand per boek, hadith-onderwerp en artikel (concept of in voorbereiding) en hoofdstukoverzicht per boek." },
     { v: "v635", t: "Maktabah: blok Mijn gegevens en back-up (downloaden, terugzetten, alles wissen met bevestiging) en rustige melding dat alles alleen op het toestel staat." },
@@ -20537,6 +20558,7 @@ return exports;})();
     if (sp) { sp.dispatchEvent(new Event("pointerdown")); return true; }
     if (mkNotitieSluit()) return true;
     const dl = document.querySelectorAll(".dialog-wrap");
+    if (!dl.length && mkStiftSluit()) return true;
     if (!dl.length && document.getElementById("mkLezer")) { mkLezerSluit(); return true; }
     if (dl.length) { const w = dl[dl.length - 1]; w.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); if (w.isConnected && !w.querySelector('[data-d="no"], [data-d="ok"], [data-d="x"]:not([data-act])')) w.remove(); return true; }
     const bm = document.getElementById("badgesModal");
