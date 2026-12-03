@@ -1793,7 +1793,7 @@ body .qvx .qbn-bar { display: none; } body .qvx .qbn-art { border-radius: 10px; 
 .qs-sheet button:focus-visible, .qh2 button:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
 
 /* v554: sajdah-ornament */
-body .qvx .sj { display: inline-block; width: 2.9em; height: 1.83em; vertical-align: -0.55em; margin: -0.4em .1em; background: url("quran/sajdah.webp") center/contain no-repeat; }
+body .qvx .sj { display: inline-block; width: 2.9em; height: 1.83em; vertical-align: -0.55em; margin: -0.4em .05em -0.4em .3em; background: url("quran/sajdah.webp") center/contain no-repeat; }
 /* v489: albumpagina in nieuwe crème-stijl (.al-pg), eerst alleen voor de beheerder */
 .al-pg .album-head { background: radial-gradient(120% 90% at 50% 0%, #fffdf6, #faf3e2 65%, #f1e6cb); border: 3px solid #cdb27a; border-radius: 26px; box-shadow: 0 6px 0 #b9a068, inset 0 0 0 2px #fff8e6; color: #3b2a08; font-weight: 800; }
 .al-pg .album-head small { color: #4a4636; font-weight: 700; } .al-pg .album-head b { color: #1b4332; }
@@ -10313,7 +10313,7 @@ return exports;})();
     if (MBTJ || mbtjBusy) return; mbtjBusy = true;
     fetch("quran/mushaf-tajweed.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { MBTJ = d; mbtjBusy = false; if (screen === "qread") render(); }).catch(function () { mbtjBusy = false; });
   }
-  const SJ_RE = /\u06E9\u200F?(?:\s*(\uFD3F[^\uFD3E]*\uFD3E))?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>', SJ_F = function (m, mk) { return (mk ? mk + " " : "") + SJ_H; };
+  const SJ_RE = /\u06E9\u200F?(?:\s*(\uFD3F[^\uFD3E]*\uFD3E))?/g, SJ_H = '<i class="sj" role="img" aria-label="Sajdah"></i>', SJ_F = function (m, mk) { return (mk || "") + SJ_H; };
   function mbSplit(x) {
     const tk = []; x.split(" ").forEach(function (w) { if (w[0] === "\uFD3F" && tk.length) tk[tk.length - 1] += " " + w; else tk.push(w); });
     if (tk.length < 2) return [x];
@@ -10347,7 +10347,7 @@ return exports;})();
       const lines = []; for (let j = n; j > 0; j = prv[j]) lines.unshift(toks.slice(prv[j], j));
       lines.forEach(function (L, i) {
         const t = L.join(" "); ms.innerHTML = html(t);
-        const w = ms.offsetWidth, g = (t.replace(/<[^>]+>/g, "").match(/ /g) || []).length, d = document.createElement("div"), sp = document.createElement("span");
+        const w = ms.offsetWidth, g = (html(t).replace(/<[^>]+>/g, "").match(/ /g) || []).length, d = document.createElement("div"), sp = document.createElement("span");
         d.className = "bk-l bk-g"; sp.innerHTML = html(t);
         if (g && (i < lines.length - 1 || w >= W * 0.8)) sp.style.wordSpacing = Math.max(-fs * 0.1, (W - w - 1) / g).toFixed(2) + "px";
         d.appendChild(sp); m.parentNode.insertBefore(d, m);
