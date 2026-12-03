@@ -4148,6 +4148,21 @@ body.mk-lezer-open{overflow:hidden}
 .mkl.w-nl .mk-ar{display:none}
 .mkl-toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#0f3b2e;color:#faf7ee;border:1.5px solid #c9a24a;border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:800;z-index:5;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center}
 .mkl-toast.aan{opacity:1}
+.mkv{margin:0 0 4px}
+#mkVerder:empty{display:none}
+.mkv-kop{margin:0 0 8px;font-size:1.15rem;font-weight:900;color:#0f3b2e}
+.mkv-kaart{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;align-items:center;background:#fbf8ef;border:2px solid #c9a24a;border-radius:20px;padding:10px 12px;box-shadow:0 2px 8px rgba(15,59,46,.08)}
+.mkv-img{display:block;width:76px;grid-row:1/3}
+.mkv-img .mkk-l{display:none}
+.mkv-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mkv-au{font-size:.85rem;color:#5d5747}
+.mkv-tx b{font-size:1.05rem;font-weight:900;color:#0f3b2e;line-height:1.2}
+.mkv-rij{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mkv-bar{flex:1;height:8px;border-radius:4px;background:#e6dfc8;overflow:hidden;display:block}
+.mkv-bar span{display:block;height:100%;background:#c9a24a;border-radius:4px}
+.mkv-pct{font-size:.8rem;font-weight:800;color:#5d5747}
+.mkv-kn{appearance:none;font:inherit;font-weight:800;font-size:.95rem;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #c9a24a;background:#fbf8ef;color:#0f3b2e;cursor:pointer;grid-column:2;justify-self:end}
+.mkv-kn:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
 .mkl-x:focus-visible,.mkl .mkb-nav button:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
 .mkl-titel{font-size:1.05rem;font-weight:900;flex:1;min-width:0;text-align:center;padding-right:44px}
 .mkl .mkb-bar{border-radius:0;height:5px}
@@ -9891,6 +9906,7 @@ return exports;})();
   /* v573: het boek vult het hele scherm (los van de rest van Maktabah) */
   function mkLezerSluit() {
     mkLesStop(); const el = document.getElementById("mkLezer"); if (el) el.remove();
+    const vk = document.getElementById("mkVerder"); if (vk && typeof mkVerderHtml === "function") vk.innerHTML = mkVerderHtml();
     document.body.classList.remove("mk-lezer-open"); mkBoek = null; mkBladUpd = null;
   }
   function mkLezerOpen(id) {
@@ -9987,12 +10003,24 @@ return exports;})();
     const stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
     bl.scrollBy({ left: d * stap, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+  function mkVerderHtml() {
+    let r = "";
+    MK_BIB.some(function (b) {
+      if (!b.klaar || !MK_BIB_TEKST[b.id]) return false;
+      const i = parseInt(mkOpslag("mkBlad_" + b.id), 10), n = MK_BIB_TEKST[b.id].stukken.length + 2;
+      if (!(i > 0) || i >= n) return false;
+      const pct = Math.round(i / (n - 1) * 100);
+      r = '<section class="mkv" aria-label="Verder lezen"><h3 class="mkv-kop">Verder lezen</h3><div class="mkv-kaart"><span class="mkv-img" aria-hidden="true">' + mkCover(b) + '</span><div class="mkv-tx"><span class="mkv-au">' + esc(b.auteur.replace(/ Abu Hafs Umar/, "")) + "</span><b>" + esc(b.t) + '</b><div class="mkv-rij"><span class="mkv-bar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span><span class="mkv-pct">' + pct + '%</span></div></div><button type="button" class="mkv-kn" data-boek="' + b.id + '" aria-label="Lees verder in ' + esc(b.t) + '">Lees nu</button></div></section>';
+      return true;
+    });
+    return r;
+  }
   function mkBibToon() { const el = document.getElementById("mkBib"); if (el) el.innerHTML = mkBibInner(); }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
     const tg = function (go, d, t, s) { return '<button type="button" class="mkh-tegel" data-mkgo="' + go + '">' + ic(d) + '<span class="mkh-tx"><b>' + t + "</b><span>" + s + "</span></span>" + pijl + "</button>"; };
-    let h = '<div class="mkh" id="mkHome"><div class="mkh-tegels">' +
+    let h = '<div class="mkh" id="mkHome"><div id="mkVerder">' + mkVerderHtml() + '</div><div class="mkh-tegels">' +
       tg("bib", '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.5l3.8-1 3 15-3.8 1z"/>', "Bibliotheek", "Klassieke boeken, Arabisch met Nederlands") +
       tg("enc", '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>', "Encyclopedie", "Zoek een term en lees de uitleg") +
       tg("had", '<path d="M7 4h10a2 2 0 012 2v14H9a2 2 0 01-2-2z"/><path d="M7 18a2 2 0 01-2-2V6a2 2 0 012-2"/><path d="M11 9h5M11 13h5"/>', "Hadith", "Per onderwerp, met keten en gradatie") +
