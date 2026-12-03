@@ -4741,6 +4741,21 @@ html[data-nur-theme="light"] .dash.nd.nw .nd-nav { box-shadow: 0 -6px 16px rgba(
 .mkl .mk-uitleg{color:#cbbf9b!important}
 }
 </style>
+<style>
+/* overzicht: foto op volle breedte, zonder kader en zonder groene datumbalk */
+@media (max-width:700px){.mk.mk-ov .mk-hkaart img{display:block;width:100vw;max-width:100vw;height:auto;margin-left:calc(50% - 50vw)}
+.mk.mk-ov .mk-hkaart .mk-foto-noot{left:4px}}
+.mk.mk-ov .mk-hero .mksl-dia>.mkv-kaart{box-shadow:none}
+.mk.mk-ov .mk-hkaart{border:0;border-radius:0;box-shadow:none;overflow:visible;background:transparent}
+.mk.mk-ov .mk-hkaart img{border:0;border-radius:0}
+.mk.mk-ov .mk-hkaart .kdo-date{background:transparent;border:0;border-radius:0;padding:14px 8px 0;color:#3a2e1f}
+.mk.mk-ov .mk-hkaart .kdo-date b{color:#3a2e1f}
+.mk.mk-ov .mk-hkaart .kdo-date span,.mk.mk-ov .mk-hkaart .kdo-moon{color:#7a5a12}
+@media (prefers-color-scheme:dark){
+.mk.mk-ov .mk-hkaart .kdo-date,.mk.mk-ov .mk-hkaart .kdo-date b{color:#f4efe2}
+.mk.mk-ov .mk-hkaart .kdo-date span,.mk.mk-ov .mk-hkaart .kdo-moon{color:#e8cf8a}
+}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -11422,7 +11437,7 @@ return exports;})();
     if (mkw) return viewMkw();
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
     let h = mkHead("");
-    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><span class="mk-foto-noot">Sfeerbeeld · sierschrift niet gecontroleerd</span><img src="maktabah/overzicht.webp?v=2" alt="" width="1100" height="757">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek in de Maktabah</span>' +
+    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><span class="mk-foto-noot">Sfeerbeeld · gemaakt met AI</span><img src="maktabah/overzicht.webp?v=3" alt="" width="1100" height="738">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek in de Maktabah</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
       '<input id="mkIn" type="search" placeholder="Zoek, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
       '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Overzicht") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
@@ -11683,6 +11698,9 @@ return exports;})();
   /* v298: nieuwtjes in het boog-venster. Bij elke update: zet hier bovenaan een nieuwtje bij, in eenvoudige woorden voor spelers.
      Elk nieuwtje komt één keer per speler (P.newsSeen), één per keer, op het startscherm en na de NurPlay- en feedback-melding. */
   const NEWS = [
+    { id: "n641-mk-foto", scr: "maktabah", title: "Nieuwe foto in de Maktabah",
+      label: "Nieuw in de Maktabah: een nieuwe sfeerfoto van een klassieke bibliotheek op het overzicht, op de telefoon over de hele breedte.",
+      text: "Op het overzicht staat een <b>nieuwe sfeerfoto</b> van een klassieke bibliotheek. Op je telefoon loopt hij over de <b>hele breedte</b>.<br>Het beeld is gemaakt met AI." },
     { id: "n640-mk-mahfuzat", scr: "maktabah", title: "Nieuw: Al-Mahfuzat",
       label: "Nieuw in de Maktabah: Al-Mahfuzat, al je bewaarde bladzijden, markeringen en notities op een plek, met zoekbalk. Je kunt vegen door je kaarten en tussen de tabbladen, en de nachtstand is donkerder.",
       text: "In <b>Al-Mahfuzat</b> vind je al je bewaarde bladzijden, markeringen en notities, met een eigen zoekbalk.<br>Op het overzicht <b>veeg</b> je door je kaarten. Op de inhoud veeg je naar het volgende tabblad.<br>Ook is de <b>nachtstand</b> rustiger gemaakt." },
@@ -13116,6 +13134,10 @@ return exports;})();
   }
   /* ── Te controleren (v252): lijst voor de beheerder; vinkje wordt op dit toestel bewaard ── */
   const CONTROLE = [
+    { id: "mk-641", t: "Maktabah: nieuwe overzichtsfoto",
+      v: "Het sierschrift op de oude foto was vervormd en de herkomst van de foto onduidelijk.",
+      n: "Nieuwe foto gemaakt met Gemini, zonder mensen en zonder grote kalligrafie. Over de hele breedte op de telefoon, zonder kader en groene datumbalk.",
+      c: "Zoom op je telefoon in op de bladzijden en de boekstandaard rechts: daar staat iets dat op schrift lijkt." },
     { id: "mk-640", t: "Maktabah: Al-Mahfuzat en vegen",
       v: "Bewaarde stukken stapelden op het overzicht en delen waren licht in de nachtstand.",
       n: "Schuifrijen voor bewaard, notities en verder lezen. Nieuwe pagina Al-Mahfuzat met zoekbalk. Vegen tussen tabbladen. Tabbladen donker in de nachtstand.",
@@ -13124,10 +13146,6 @@ return exports;})();
       v: "Zoeken op gebed vond niet vanzelf Salah.",
       n: "Zoeken telt nu verwante woorden mee, zoals gebed/Salah, wassing/Wudhu en Ghusl, vasten/Sawm, aalmoes/Zakah, bedevaart/Hajj, intentie/Niyyah, paradijs/Jannah, geduld/Sabr.",
       c: "Kijk of deze woordparen kloppen en of er een mist." },
-    { id: "mk-637", t: "Maktabah: afbeelding op het overzicht",
-      v: "Nagelopen op stijl.",
-      n: "Op de grote bibliotheekfoto staan twee schilderijen met sierschrift die door AI lijken gemaakt. Ogen zijn niet te zien.",
-      c: "Laat iemand die Arabisch leest naar het sierschrift kijken. Klopt het niet, maak dan een nieuwe afbeelding." },
     { id: "mk-636", t: "Maktabah: titels in voorbereiding",
       v: "Niet duidelijk wat nog komt.",
       n: "Bij Hadith staan 18 onderwerpen als In voorbereiding (alleen titels). Bij Bibliotheek zie je per boek de hoofdstukken en de stand.",
@@ -13270,6 +13288,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v641", t: "Maktabah: nieuwe sfeerfoto op het overzicht, over de hele breedte op de telefoon, zonder kader en groene datumbalk." },
     { v: "v640", t: "Maktabah: Al-Mahfuzat met zoekbalk, schuifrijen, vegen tussen tabbladen, tabbladen donker in de nachtstand." },
     { v: "v639", t: "Maktabah: leesbladzijde volgt de nachtstand, overal In voorbereiding, zoeken op verwante woorden, label bij de bibliotheekfoto." },
     { v: "v638", t: "Maktabah: kleine reparaties (gezochte of gemarkeerde taal altijd zichtbaar, eerste tik tijdens typen, Escape sluit eerst de stift)." },
@@ -20319,7 +20338,7 @@ return exports;})();
         const t = el.dataset.t;
         if (t === "mk-terug") mkdTerugVraag({ d: "3 december 2026", g: mkdSchoon({ mkNotities: [{ id: "n1", x: "Voorbeeld" }], mkPassages: [{ b: "quduri", i: 1 }] }) }, true);
         if (t === "mk-wis") mkdWisVraag(true);
-        if (t === "mk-nieuws") { const mn = NEWS.find(function (x) { return x.id === "n640-mk-mahfuzat"; }); if (mn) meldingDialog({ id: "newsWrap", badge: "NIEUW", title: mn.title, label: mn.label, text: mn.text, later: T("md.later") }); }
+        if (t === "mk-nieuws") { const mn = NEWS.find(function (x) { return x.id === "n641-mk-foto"; }); if (mn) meldingDialog({ id: "newsWrap", badge: "NIEUW", title: mn.title, label: mn.label, text: mn.text, later: T("md.later") }); }
         else if (t === "welkom") welcomeDialog(false); else if (t === "welkomlang") { if (!imamWelcomeBack()) welcomeDialog(true); }
         else if (t === "gebed") { const nx = salNext(); if (nx) salRemDialog(nx.k, nx.at); else salRemDialog("dhuhr", 13 * 60); }
         else if (t === "jummah") jummahDialog(true, true);
