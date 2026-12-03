@@ -4077,7 +4077,8 @@ html[data-nur-theme="light"] .dash.nd .nd-theme .moon { display: block; }
 .dash.nd .nd-mkbtn { appearance: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
 .dash.nd .nd-mkbtn:active { transform: scale(.99); }
 .dash.nd .nd-mkt { font-family: var(--f-d); font-size: 21px; font-weight: 600; line-height: 1.1; margin: 6px 0 8px; color: var(--text); display: block; }
-.dash.nd .nd-mkbtn .nd-mkphoto { display: block; margin-bottom: -13px; }
+.dash.nd .nd-mkbtn .nd-mkphoto { display: block; margin-bottom: -13px; overflow: hidden; border-radius: 0 0 17px 17px; }
+.dash.nd .nd-mkbtn .nd-mkphoto::after { border-radius: 0 0 17px 17px; }
 .dash.nd .nd-link { appearance: none; margin-top: auto; background: none; border: 0; cursor: pointer; color: var(--gold-text); font-weight: 700; font-size: 12.5px; text-align: left; padding: 4px 0 0; }
 .dash.nd .nd-link::after { content: " \2192"; }
 .dash.nd .nd-play { appearance: none; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; padding: 12px 14px; }
