@@ -3515,6 +3515,19 @@ body.kosmos .rad-inv-ban { background: rgba(8,12,40,.95); border-color: #3fe6d0;
 .mk-balk svg{flex:none;margin-top:1px}
 .mk-balk u{text-decoration:none;color:#e6cf8f}
 @media (prefers-reduced-motion:reduce){.mk-badge i{animation:none}}
+/* v617: Maktabah-welkomscherm */
+.mk.mkw{align-items:center;text-align:center;gap:0;padding:22px 6px 32px;animation:kdwIn .7s ease both}
+.mkw-pic{display:block;width:100%;height:auto;aspect-ratio:1376/768;object-fit:cover;border-radius:22px;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+.mkw-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 10px}
+.mkw-orn i{width:56px;height:1.5px;background:#c9a24a}
+.mkw-orn b{width:9px;height:9px;background:#c9a24a;transform:rotate(45deg)}
+.mkw-ar{font-family:"Amiri","Scheherazade New",serif;font-size:2.5rem;line-height:1.9;color:var(--text,#1b4332)}
+.mkw-h{margin:2px 0 8px;font-size:1.4rem;font-weight:900;line-height:1.3;color:var(--text,#1b4332)}
+.mkw-t{margin:0;max-width:19rem;font-size:1rem;font-weight:700;line-height:1.5;color:var(--muted,#4d5f55)}
+.mkw-btn{appearance:none;font:inherit;font-size:1rem;font-weight:900;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:16px;background:#c9a24a;color:#1b2a1f;cursor:pointer}
+.mkw-btn:focus-visible{outline:3px solid #ffd54f;outline-offset:3px}
+@media (prefers-color-scheme:dark){.mk.mkw .mkw-ar{color:#ffd54f}.mk.mkw .mkw-h{color:#f4ead4}.mk.mkw .mkw-t{color:#cdbd97}}
+@media (prefers-reduced-motion:reduce){.mk.mkw{animation:none}}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
@@ -9776,7 +9789,7 @@ return exports;})();
   function hIc(k, c) { return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="' + (c || "#ffd54f") + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + HI[k] + "</svg>"; }
   /* ───────────── v107: Al-Maktabah al-Mutaqaddimah (alleen beheerder, CONCEPT) ─────────────
      Zoeken in kaartjes op geleerdenniveau (Hanafi). Inhoud is nog niet nagekeken. Later naar Supabase. */
-  let mkTab = "home", mkQ = "", mkBoek = null;
+  let mkTab = "home", mkQ = "", mkBoek = null, mkw = false;
   const MK_CARDS = [
     { s: "enc", t: "Masah van het hoofd: hoeveel is verplicht?", k: "wudhu masah hoofd ras nasiyah kwart rub mujmal bayan mughirah",
       h: '<h4>Overleveringen binnen de school</h4><ul><li>Een kwart van het hoofd (<i>rub‘ ar-ra’s</i>)</li><li>De grootte van de voorhoofdslok (<i>qadr an-nasiyah</i>); in al-Hidayah gelijkgesteld aan een kwart</li><li>Drie vingers van de hand, genoemd bij sommige Hanafi-geleerden</li></ul><h4>Redenering (al-Hidayah)</h4><p>Het vers <span lang="ar" dir="rtl">وَامْسَحُوا بِرُءُوسِكُمْ</span> (5:6) zegt niet hoeveel: het is hier <i>mujmal</i>. De hadith van al-Mughirah, dat de Profeet ﷺ over zijn voorhoofdslok streek, is de uitleg (<i>bayan</i>).</p><div class="mk-ar" lang="ar" dir="rtl">وَالْمَفْرُوضُ فِي مَسْحِ الرَّأْسِ مِقْدَارُ النَّاصِيَةِ وَهُوَ رُبُعُ الرَّأْسِ</div><p><b>Mu‘tamad:</b> een kwart van het hoofd.</p>',
@@ -10090,7 +10103,18 @@ return exports;})();
     document.querySelectorAll(".mk-tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.mk === tab)); });
     mkFilter(); if (mkBladUpd) mkBladUpd(); if (!stil) window.scrollTo({ top: 0 });
   }
+  /* v617: welkomscherm van de Maktabah: opbouw zoals Tadabbur, letters en kleuren van de Maktabah */
+  function viewMkw() {
+    let nm = ""; try { nm = String((P && P.name) || "").trim(); } catch (e) {}
+    const orn = '<div class="mkw-orn" aria-hidden="true"><i></i><b></b><i></i></div>';
+    return hubTop("Al-Maktabah al-Mutaqaddimah", "dash", "", "Mijn bibliotheek van kennis") +
+      '<section class="mk mkw"><img class="mkw-pic" src="maktabah/welkom.webp" alt="" width="1376" height="768">' + orn +
+      '<div class="mkw-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ</div><h2 class="mkw-h">As-salamu alaykum' + (nm ? ", " + esc(nm) : "") + '</h2>' +
+      '<p class="mkw-t">Een rustig moment om kennis te zoeken, stap voor stap.</p>' + orn +
+      '<button type="button" class="mkw-btn" data-act="mkw-go">Naar de bibliotheek</button></section>';
+  }
   function viewMaktabah() {
+    if (mkw) return viewMkw();
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
     let h = hubTop("Al-Maktabah al-Mutaqaddimah", "dash", "المكتبة المتقدمة", "Concept · nog niet nagekeken");
     h += '<section class="mk"><div class="mk-waar" role="note"><b>Let op: dit is een concept.</b> De Nederlandse vertaling is een eerste versie en is nog niet nagekeken door een geleerde. Gebruik dit boek om te leren en te lezen, niet als fatwa. Heb je een vraag over je Salah, Wudhu of ander gebod? Vraag het aan je imam of een geleerde.</div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
@@ -18972,7 +18996,8 @@ return exports;})();
       case "nw-tab": play("click"); nwGo(+el.dataset.i); break;
       case "nw-prev": play("click"); nwGo(nwI - 1); break;
       case "nw-next": play("click"); nwGo(nwI + 1); break;
-      case "nd-mk": play("click"); if (mkOK()) { screen = "maktabah"; render(); } else infoDialog(T("nd.mk"), "<p>" + T("nd.mk.soon") + "</p>"); break;
+      case "mkw-go": play("click"); mkw = false; render(); window.scrollTo({ top: 0 }); break;
+      case "nd-mk": play("click"); if (mkOK()) { mkw = true; screen = "maktabah"; render(); window.scrollTo({ top: 0 }); } else infoDialog(T("nd.mk"), "<p>" + T("nd.mk.soon") + "</p>"); break;
       case "journey": play("click"); landFly = null; if (!voiceOnce.reis) { voiceOnce.reis = 1; voice("reis", undefined, 500); } stopTimer(); journeyReturn = false; journeyLand = null; screen = "journey"; render(); break;
       case "journey-back": { if (mg && !mg.saved && mg.catId !== undefined && (screen === "chestopen" || screen === "minigame")) chestSkip[mg.level + ":" + mg.catId + ":" + mg.i] = true; const fromRB = screen === "rad" || screen === "bazaar"; if (screen === "rad" && (radNet || rad && rad.online)) { radNetLeave(); rad = null; } play("click"); stopTimer(); if (mg && mg.saved) flyerPending = true; screen = fromRB ? (lastRoot || "journey") : "journey"; render(); break; }
       case "journey-land": play("click"); journeyLand = parseInt(el.dataset.i, 10); render(); break;
