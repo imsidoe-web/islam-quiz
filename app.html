@@ -10619,7 +10619,7 @@ return exports;})();
   function viewQuran() {
     const q = qState(), rec = q.recent || [];
     let h = hubTop("Al-Qur’an", "dash", "القرآن الكريم", "114 soera’s · IndoPak-schrift · Hafs") + '<section class="hub qv">';
-    h += '<label class="qv-search"><span aria-hidden="true">🔍</span><input type="search" id="qvSearch" placeholder="Zoek soera op naam of nummer…" aria-label="Zoek soera op naam of nummer" autocomplete="off"></label>';
+    h += '<label class="qv-search"><span aria-hidden="true">🔍</span><input type="search" id="qvSearch" placeholder="Zoek soera of vers, bijv. 2:152" aria-label="Zoek soera op naam of nummer, of een vers zoals 2:152" autocomplete="off"></label>';
     h += '<div class="qv-stats" aria-hidden="true"><span>📖 <b>Mushaf</b></span><span><b>114</b> soera’s</span><span><b>6.236</b> verzen</span><span><b>30</b> juz’</span></div>';
     if (q.stop) { const sp = q.stop.split(":"), nx = qNext(q.stop), np = nx ? nx.split(":") : null; h += '<div class="q-stop"><small>📍 HIER GESTOPT</small><b>' + Q_TR[sp[0] - 1] + " · vers " + q.stop + "</b>" + (np ? '<span>Begin bij: ' + Q_TR[np[0] - 1] + " · vers " + nx + '</span><button type="button" class="q-stopgo" data-act="q-open" data-s="' + np[0] + '" data-a="' + np[1] + '">Verder lezen vanaf vers ' + nx + '</button>' : '<span>Je hebt de hele Koran gelezen.</span>') + '<button type="button" class="q-stopclr" data-act="q-stop-clear">Markering wissen</button></div>'; }
     else if (q.last) { const p = q.last.split(":"); h += '<button class="q-cont" data-act="q-open" data-s="' + p[0] + '" data-a="' + p[1] + '"><small>VERDER LEZEN</small><b>' + Q_TR[p[0] - 1] + " · " + q.last + '</b><span lang="ar" dir="rtl">' + Q_AR[p[0] - 1] + "</span></button>"; }
@@ -10627,6 +10627,7 @@ return exports;})();
     if (rec.length) h += '<div class="qv-sec"><span>RECENT</span><button type="button" data-act="q-recent-clear">Wissen</button></div><div class="qv-recent">' + rec.map(function (n) { return '<button type="button" class="qv-rc" data-act="q-open" data-s="' + n + '" data-a="1"><small>' + n + "</small><b>" + Q_TR[n - 1] + '</b><span lang="ar" dir="rtl" translate="no">' + Q_AR[n - 1] + "</span></button>"; }).join("") + "</div>";
     if (q.marks.length) h += '<div class="q-marks"><small>BLADWIJZERS</small>' + q.marks.map(function (k) { const p = k.split(":"); return '<button data-act="q-open" data-s="' + p[0] + '" data-a="' + p[1] + '">🔖 ' + Q_TR[p[0] - 1] + " " + k + "</button>"; }).join("") + "</div>";
     h += '<details class="q-juz"><summary>Ga naar een juz’</summary><div>' + Q_JUZ.map(function (k, i) { const p = k.split(":"); return '<button data-act="q-open" data-s="' + p[0] + '" data-a="' + p[1] + '" aria-label="Juz ' + (i + 1) + '">' + (i + 1) + "</button>"; }).join("") + "</div></details>";
+    h += '<div id="qvJump" hidden></div>';
     h += '<ol class="qv-list" id="qvList">' + Q_AR.map(function (n, i) {
       return '<li data-n="' + (i + 1) + '" data-name="' + esc(qNorm(Q_TR[i])) + '"><button type="button" class="qv-item" data-act="q-open" data-s="' + (i + 1) + '" data-a="1"><span class="qv-no">' + QV_STAR + '<i>' + (i + 1) + '</i></span><span class="qv-nm"><b>' + Q_TR[i] + '</b><small><em>' + qPlace(i + 1) + "</em> " + Q_N[i] + ' verzen' + (q.stop && +q.stop.split(":")[0] === i + 1 ? ' · <strong class="qv-stp">📍 gestopt bij ' + q.stop.split(":")[1] + "</strong>" : "") + '</small></span><span class="qv-ar" lang="ar" dir="rtl" translate="no">' + n + "</span></button></li>";
     }).join("") + '</ol><p class="hub-intro" id="qvNone" hidden>Geen soera gevonden.</p>';
@@ -10646,14 +10647,23 @@ return exports;})();
   function afterQuranRender() {
     const inp = document.getElementById("qvSearch"); if (!inp) return;
     const filt = function () {
-      const v = qNorm(inp.value); let n = 0;
+      const raw = inp.value.trim(), jm = raw.match(/^(\d{1,3})\s*[:.,;\-\/\s]\s*(\d{1,3})$/), jb = document.getElementById("qvJump");
+      let js = 0, ja = 0;
+      if (jm) { js = +jm[1]; ja = +jm[2]; if (js < 1 || js > 114 || ja < 1 || ja > Q_N[js - 1]) js = 0; }
+      if (jb) {
+        if (js) { jb.hidden = false; jb.innerHTML = '<button class="q-cont" type="button" data-act="q-open" data-s="' + js + '" data-a="' + ja + '"><small>GA NAAR VERS</small><b>' + Q_TR[js - 1] + " · vers " + js + ":" + ja + '</b><span lang="ar" dir="rtl" translate="no">' + Q_AR[js - 1] + "</span></button>"; }
+        else if (jm) { jb.hidden = false; jb.innerHTML = '<p class="hub-intro">Dit vers bestaat niet. ' + (+jm[1] >= 1 && +jm[1] <= 114 ? "Soera " + jm[1] + " heeft " + Q_N[jm[1] - 1] + " verzen." : "Soera-nummers gaan van 1 tot 114.") + "</p>"; }
+        else { jb.hidden = true; jb.innerHTML = ""; }
+      }
+      const v = jm ? "" : qNorm(inp.value); let n = 0;
       document.querySelectorAll("#qvList li").forEach(function (li) {
-        const ok = !v || li.dataset.n === v || li.dataset.name.indexOf(v) !== -1 || (/^\d+$/.test(v) && li.dataset.n.indexOf(v) === 0);
+        const ok = jm ? (js && li.dataset.n === String(js)) : (!v || li.dataset.n === v || li.dataset.name.indexOf(v) !== -1 || (/^\d+$/.test(v) && li.dataset.n.indexOf(v) === 0));
         li.hidden = !ok; if (ok) n++;
       });
-      const no = document.getElementById("qvNone"); if (no) no.hidden = n > 0;
+      const no = document.getElementById("qvNone"); if (no) no.hidden = n > 0 || !!jm;
     };
     inp.addEventListener("input", filt); inp.addEventListener("search", filt); inp.addEventListener("keyup", filt);
+    inp.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; const b = document.querySelector("#qvJump button"); if (b) { e.preventDefault(); b.click(); } });
   }
   function viewQread() {
     const s = qSurah, sz = S.qSize || 3;
