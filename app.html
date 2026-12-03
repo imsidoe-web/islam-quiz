@@ -3722,6 +3722,20 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .mkr-uitleg{color:#f4efe2}
 .mk.mk-ov .mkr-rij li.aan{background:#c9a24a;color:#10291f}
 }
+/* v626: afsluitvraag */
+.dialog-wrap.mk-af .dialog{background:#faf6ee;color:#2a2a24;border:1.5px solid #c9a24a;border-radius:24px;text-align:center}
+.dialog-wrap.mk-af .dialog h3{color:#0f3b2e}
+.dialog-wrap.mk-af .dialog p{color:#5c6b63}
+.dialog-wrap.mk-af .btn{flex:1;min-height:50px;border-radius:16px;border:1px solid #c9a24a;box-shadow:none}
+.dialog-wrap.mk-af .btn.ghost{background:#fffdf8;color:#0f3b2e}
+.dialog-wrap.mk-af .btn.gold{background:#0f3b2e;color:#fbf3dc}
+@media (prefers-color-scheme:dark){
+.dialog-wrap.mk-af .dialog{background:#13211b;color:#f4efe2}
+.dialog-wrap.mk-af .dialog h3{color:#f0d999}
+.dialog-wrap.mk-af .dialog p{color:#b9c9c0}
+.dialog-wrap.mk-af .btn.ghost{background:#182a23;color:#f0d999}
+.dialog-wrap.mk-af .btn.gold{background:#c9a24a;color:#10291f}
+}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
@@ -10468,6 +10482,27 @@ return exports;})();
     if (mkStudieSec >= MK_TEL_NA && mkReeksTel()) { mkReeksToon(); mkToast("Vandaag telt mee voor je studiereeks"); }
   }
   function mkStudieStart() { clearInterval(mkStudieT); mkStudieSec = 0; mkStudieWat = ""; mkStudieT = setInterval(mkStudieStap, 1000); mkReeksToon(); }
+  /* v626: het pijltje gaat eerst een stap terug binnen de Maktabah; pas op het overzicht vraagt het om af te sluiten */
+  function mkPijl() {
+    const weg = function () { stopTimer(); screen = "dash"; render(); window.scrollTo({ top: 0 }); };
+    play("click");
+    if (mkw) { mkw = false; clearTimeout(mkwT); weg(); return; }
+    if (mkTab === "had") {
+      const vol = ["mkOndRes", "mkNrRes"].map(function (id) { return document.getElementById(id); }).filter(function (el) { return el && el.innerHTML; });
+      if (vol.length) {
+        vol.forEach(function (el) { el.replaceWith(el.cloneNode(false)); });   /* ook een hadith die nog onderweg is komt niet terug */
+        document.querySelectorAll("#mkOnd button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        window.scrollTo({ top: 0 }); return;
+      }
+    }
+    if (mkTab !== "home" || mkQ.trim()) {
+      mkQ = ""; const inp = document.getElementById("mkIn"); if (inp) { inp.value = ""; inp.blur(); }
+      mkSugToon(); mkGo("home", true); window.scrollTo({ top: 0 }); return;
+    }
+    if (mkFocus) { mkFocusKies(mkFocus); return; }
+    confirmDialog("Maktabah afsluiten?", "Je gaat terug naar het NurSpark Dashboard.", "Ja", weg, "Nee");
+    const w = document.querySelectorAll(".dialog-wrap"); if (w.length) w[w.length - 1].classList.add("mk-af");
+  }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
@@ -10501,7 +10536,7 @@ return exports;})();
   }
   /* v620: vaste kop van de Maktabah (zoals Tadabbur, zonder groene balk) */
   function mkHead(sub) {
-    return '<header class="mkw-head"><button class="hub-back mkw-back" data-act="dash" aria-label="Terug">' + icon("left", 22) + '</button>' +
+    return '<header class="mkw-head"><button class="hub-back mkw-back" data-act="mk-pijl" aria-label="Terug">' + icon("left", 22) + '</button>' +
       '<h1><span class="mkw-titel" lang="ar" dir="rtl">اَلْمَكْتَبَةُ الْمُتَقَدِّمَةُ</span><span class="mkw-lat">Al-Maktabah al-Mutaqaddimah</span></h1>' + (sub ? '<p>' + sub + '</p>' : '<p class="mkw-kick">Mijn studie &amp; bibliotheek</p><p class="mkw-ovz">Jouw overzicht</p>') + '</header>';
   }
   function viewMkw() {
@@ -10520,7 +10555,7 @@ return exports;})();
     h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/welkom.webp" alt="" width="1376" height="768">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
       '<input id="mkIn" type="search" placeholder="Zoek een term, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
-      '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Start") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
+      '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Overzicht") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
       '<p class="mk-n" id="mkN" aria-live="polite"></p><div class="mk-res">';
     MK_CARDS.forEach(function (c, i) {
       h += '<article class="mk-card" data-s="' + c.s + '" data-k="' + esc(mkNorm(c.t + " " + c.k)) + '"><div class="mk-soort">Encyclopedie · Hanafi <span class="mk-con">Concept</span></div><h3>' + c.t + "</h3>" + c.h +
@@ -10549,6 +10584,7 @@ return exports;})();
     el.hidden = false;
   }
   function mkFilter() {
+    const ov = document.querySelector(".mkw-ovz"); if (ov) ov.textContent = ({ home: "Jouw overzicht", alle: "Alles", enc: "Encyclopedie", bib: "Bibliotheek", had: "Hadith" })[mkTab] || "Jouw overzicht";
     const hr = document.getElementById("mkHero"); if (hr) hr.hidden = mkTab !== "home";
     const q = mkNorm(mkQ.trim()); let n = 0;
     document.querySelectorAll(".mk-card").forEach(function (el) {
@@ -19411,7 +19447,8 @@ return exports;})();
       case "nw-next": play("click"); nwGo(nwI + 1); break;
       case "mk-meld": play("click"); mkMeldDialog(); break;
       case "mkw-go": play("click"); mkwWeg(); break;
-      case "nd-mk": play("click"); if (mkOK()) { mkw = true; screen = "maktabah"; render(); window.scrollTo({ top: 0 }); } else infoDialog(T("nd.mk"), "<p>" + T("nd.mk.soon") + "</p>"); break;
+      case "mk-pijl": mkPijl(); break;
+      case "nd-mk": play("click"); if (mkOK()) { mkTab = "home"; mkQ = ""; mkFocus = ""; mkw = true; screen = "maktabah"; render(); window.scrollTo({ top: 0 }); } else infoDialog(T("nd.mk"), "<p>" + T("nd.mk.soon") + "</p>"); break;
       case "journey": play("click"); landFly = null; if (!voiceOnce.reis) { voiceOnce.reis = 1; voice("reis", undefined, 500); } stopTimer(); journeyReturn = false; journeyLand = null; screen = "journey"; render(); break;
       case "journey-back": { if (mg && !mg.saved && mg.catId !== undefined && (screen === "chestopen" || screen === "minigame")) chestSkip[mg.level + ":" + mg.catId + ":" + mg.i] = true; const fromRB = screen === "rad" || screen === "bazaar"; if (screen === "rad" && (radNet || rad && rad.online)) { radNetLeave(); rad = null; } play("click"); stopTimer(); if (mg && mg.saved) flyerPending = true; screen = fromRB ? (lastRoot || "journey") : "journey"; render(); break; }
       case "journey-land": play("click"); journeyLand = parseInt(el.dataset.i, 10); render(); break;
