@@ -4077,10 +4077,11 @@ html[data-nur-theme="light"] .dash.nd .nd-theme .moon { display: block; }
 .dash.nd .nd-nav button[aria-current] { color: var(--gold-text); }
 .dash.nd .nd-nav button[aria-current]::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); margin-top: 1px; }
 /* ── nw: nieuw startscherm (4 slides). Alleen onder .dash.nd.nw; met ?oud=1 blijft het oude startscherm. ── */
-body.dashfull:has(.dash.nw) { background: #101513; color: #F4EFE6; }
+/* v569: donkere achtergrond een tikje smaragd (richting zwart) */
+body.dashfull:has(.dash.nw) { background: #0b1c15; color: #F4EFE6; }
 html[data-nur-theme="light"] body.dashfull:has(.dash.nw) { background: #FAF6EE; color: #1A211E; }
 html[data-nur-theme="light"]:has(.dash.nw) { background: #FAF6EE; }
-.dash.nd.nw { --card: #1B2320; --line: #34423B; --edge: #5C7068; --gold: #E5B232; --gold-text: #E5B232; --ink: #111613; --text: #F4EFE6; --muted: #B4BCB6; --soft: rgba(229, 178, 50, .14); --track: #2F3B35; --emer: #28A47B; --bgp: #101513; --card2: #243029; --grnbg: #173A2E; --chip: #8EDDBE; --goldedge: #9A7516; --navbg: #2C2A16; --nd-nav: #1B2320; font-size: 15px; gap: 8px; }
+.dash.nd.nw { --card: #1B2320; --line: #34423B; --edge: #5C7068; --gold: #E5B232; --gold-text: #E5B232; --ink: #111613; --text: #F4EFE6; --muted: #B4BCB6; --soft: rgba(229, 178, 50, .14); --track: #2F3B35; --emer: #28A47B; --bgp: #0b1c15; --card2: #243029; --grnbg: #173A2E; --chip: #8EDDBE; --goldedge: #9A7516; --navbg: #2C2A16; --nd-nav: #1B2320; font-size: 15px; gap: 8px; }
 html[data-nur-theme="light"] .dash.nd.nw { --card: #F0E8D8; --line: #D3C5A0; --edge: #8E7B4E; --gold: #D9A426; --gold-text: #7A5710; --ink: #1A211E; --text: #1A211E; --muted: #4A524D; --soft: rgba(217, 164, 38, .16); --track: #DDD0B0; --emer: #156B52; --bgp: #FAF6EE; --card2: #E8DCC0; --grnbg: #D3E6DB; --chip: #156B52; --goldedge: #8F6A12; --navbg: #D3E6DB; --nd-nav: #F0E8D8; }
 .dash.nw .nw { display: flex; flex-direction: column; gap: 8px; }
 .dash.nw .nw-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
