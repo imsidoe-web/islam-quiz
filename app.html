@@ -3701,6 +3701,27 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .mkn{background:#13211b;color:#f4efe2}
 .mkn-del,.mkm-weg.zeker{color:#ffb4a6}
 }
+/* v625: studiereeks */
+.mkr{padding:18px 16px 16px;border:1px solid rgba(196,160,84,.5);border-radius:22px;background:#fffdf8;text-align:center}
+.mk.mk-ov .mkr h3{margin:0;font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#8a6a1f}
+.mkr-groot{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 0;color:#0f3b2e}
+.mkr-groot b{font-size:2.6rem;font-weight:900;line-height:1.1}
+.mkr-groot span{font-weight:800}
+.mkr-best{margin:0 0 14px;font-size:.84rem;color:#5c6b63}
+.mk.mk-ov .mkr-rij{display:flex;justify-content:space-between;gap:6px;max-width:360px;margin:0 auto;padding:0;list-style:none}
+.mk.mk-ov .mkr-rij li{display:flex;align-items:center;justify-content:center;width:42px;max-width:15%;aspect-ratio:1;margin:0;padding:0;border:1.5px dashed rgba(196,160,84,.65);border-radius:50%;font-size:.85rem;font-weight:800;color:#6d746d}
+.mk.mk-ov .mkr-rij li.eens{border:2px solid #c9a24a;color:#8a6a1f}
+.mk.mk-ov .mkr-rij li.aan{border:2px solid #c9a24a;background:linear-gradient(135deg,#0f3b2e,#17533f);color:#fbf3dc}
+.mkr-uitleg{margin:14px 4px 0;font-size:.92rem;line-height:1.55;color:#2a2a24}
+.mkr-lok{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(196,160,84,.35);font-size:.8rem;line-height:1.5;color:#5c6b63}
+@media (prefers-color-scheme:dark){
+.mkr{background:#182a23;border-color:rgba(201,162,74,.45)}
+.mk.mk-ov .mkr h3,.mk.mk-ov .mkr-rij li.eens{color:#e8cf8a}
+.mkr-groot{color:#f0d999}
+.mkr-best,.mkr-lok,.mk.mk-ov .mkr-rij li{color:#b9c9c0}
+.mkr-uitleg{color:#f4efe2}
+.mk.mk-ov .mkr-rij li.aan{background:#c9a24a;color:#10291f}
+}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
@@ -10399,11 +10420,59 @@ return exports;})();
     el.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape") mkNotitieSluit(); });
     document.body.appendChild(el); el.querySelector(n.id || n.i ? "#mknX" : "#mknB").focus();
   }
+  /* v625: studiereeks (Bouwronde C), alleen lokaal op dit toestel. Een dag telt pas als inhoud 5 tellen in beeld is. */
+  const MK_MIJL = [1, 3, 7, 14, 21, 30], MK_TEL_NA = 5;
+  let mkStudieT = 0, mkStudieWat = "", mkStudieSec = 0;
+  function mkDag(terug) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (terug || 0)); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function mkReeksStand() {
+    let v = null; try { v = JSON.parse(mkOpslag("mkReeks") || "null"); } catch (e) {}
+    const laatst = v && typeof v.laatst === "string" ? v.laatst : "", nu = v && v.nu > 0 ? Math.floor(v.nu) : 0, best = Math.max(v && v.best > 0 ? Math.floor(v.best) : 0, nu);
+    const vandaag = laatst !== "" && laatst >= mkDag(0), loopt = vandaag || laatst === mkDag(1);
+    return { laatst: laatst, nu: loopt ? nu : 0, best: best, vandaag: vandaag };
+  }
+  function mkReeksTel() {
+    const r = mkReeksStand(); if (r.vandaag) return false;
+    const nu = r.nu + 1;
+    return mkZet("mkReeks", { laatst: mkDag(0), nu: nu, best: Math.max(r.best, nu) });
+  }
+  function mkReeksInhoud() {
+    const r = mkReeksStand(), dag = function (n) { return n === 1 ? "dag" : "dagen"; };
+    const uitleg = r.vandaag ? "Vandaag telt mee. Fijn dat je er was. Morgen kun je rustig verder."
+      : r.nu ? "Lees of zoek vandaag even iets, dan gaat je reeks verder."
+      : r.best ? "Welkom terug. Met één rustig leesmoment begin je vandaag een nieuwe reeks."
+      : "Open een boek, een kaartje of een hadith-onderwerp en neem even de tijd. Dan begint je reeks.";
+    return '<h3>Studiereeks</h3><p class="mkr-groot"><b>' + r.nu + "</b><span>" + dag(r.nu) + ' achter elkaar</span></p><p class="mkr-best">Langste reeks: ' + r.best + " " + dag(r.best) + "</p>" +
+      '<ul class="mkr-rij" aria-label="Mijlpalen">' + MK_MIJL.map(function (m) {
+        const st = r.nu >= m ? "aan" : r.best >= m ? "eens" : "";
+        return '<li class="' + st + '"><span aria-hidden="true">' + m + '</span><span class="sr-only">' + m + " " + dag(m) + ": " + (st === "aan" ? "behaald" : st ? "eerder behaald" : "nog niet behaald") + "</span></li>";
+      }).join("") + "</ul>" + '<p class="mkr-uitleg">' + uitleg + '</p><p class="mkr-lok" role="note">Je reeks staat nu alleen op deze telefoon. Op een ander toestel, of als je de browsergegevens wist, is hij weg.</p>';
+  }
+  function mkReeksToon() { const el = document.getElementById("mkReeks"); if (el) el.innerHTML = mkReeksInhoud(); }
+  function mkInBeeld(q) {
+    return Array.prototype.some.call(document.querySelectorAll(q), function (el) {
+      const r = el.getBoundingClientRect(); return r.height > 0 && Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= Math.min(120, r.height);
+    });
+  }
+  function mkStudieZicht() {
+    if (document.hidden || document.getElementById("splash") || document.querySelector(".dialog-wrap")) return "";
+    if (document.getElementById("mkLezer")) return "boek:" + mkBoek;
+    if (document.body.classList.contains("mk-typing")) return "";
+    if ((mkTab === "enc" || mkTab === "alle") && mkInBeeld(".mk-ov .mk-card:not([hidden])")) return "kaart";
+    if (mkTab === "had" && mkInBeeld("#mkOndRes > :not(.mk-melding), #mkNrRes > :not(.mk-melding)")) return "hadith";
+    return "";
+  }
+  function mkStudieStap() {
+    if (!document.querySelector(".mk-ov") && !document.getElementById("mkLezer")) { clearInterval(mkStudieT); mkStudieT = 0; mkStudieSec = 0; return; }
+    const w = mkStudieZicht();
+    mkStudieSec = w && w === mkStudieWat ? mkStudieSec + 1 : 0; mkStudieWat = w;
+    if (mkStudieSec >= MK_TEL_NA && mkReeksTel()) { mkReeksToon(); mkToast("Vandaag telt mee voor je studiereeks"); }
+  }
+  function mkStudieStart() { clearInterval(mkStudieT); mkStudieSec = 0; mkStudieWat = ""; mkStudieT = setInterval(mkStudieStap, 1000); mkReeksToon(); }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
     const tg = function (go, d, t, s) { return '<button type="button" class="mkh-tegel" data-mkgo="' + go + '">' + ic(d) + '<span class="mkh-tx"><b>' + t + "</b><span>" + s + "</span></span>" + pijl + "</button>"; };
-    let h = '<div class="mkh" id="mkHome">' + mkFocusHtml() + '<section class="mkm" id="mkMijn" aria-label="Bewaard en notities">' + mkMijnInhoud() + '</section>' + '<div class="mkh-tegels">' +
+    let h = '<div class="mkh" id="mkHome"><section class="mkr" id="mkReeks" aria-label="Studiereeks">' + mkReeksInhoud() + '</section>' + mkFocusHtml() + '<section class="mkm" id="mkMijn" aria-label="Bewaard en notities">' + mkMijnInhoud() + '</section>' + '<div class="mkh-tegels">' +
       tg("bib", '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.5l3.8-1 3 15-3.8 1z"/>', "Bibliotheek", "Klassieke boeken, Arabisch met Nederlands") +
       tg("enc", '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>', "Encyclopedie", "Zoek een term en lees de uitleg") +
       tg("had", '<path d="M7 4h10a2 2 0 012 2v14H9a2 2 0 01-2-2z"/><path d="M7 18a2 2 0 01-2-2V6a2 2 0 012-2"/><path d="M11 9h5M11 13h5"/>', "Hadith", "Per onderwerp, met keten en gradatie") +
@@ -10501,6 +10570,7 @@ return exports;})();
     if (nEl) nEl.textContent = mkTab === "home" ? "" : mkTab === "bib" ? mkBibTel() : mkTab === "had" ? on + " onderwerp" + (on === 1 ? "" : "en") + (q ? " gevonden" : "") : n + " kaartje" + (n === 1 ? "" : "s") + (q ? " gevonden" : "");
   }
   function afterMaktabahRender() {
+    mkStudieStart();
     const inp = document.getElementById("mkIn");
     if (inp) {
       inp.addEventListener("input", function () { mkQ = inp.value; if (mkTab === "home" && mkQ.trim()) mkGo("alle", true); else mkFilter(); mkSugToon(); });
