@@ -3523,7 +3523,7 @@ body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov
 .mkw-titel{display:block;font-family:"Amiri","Scheherazade New",serif;font-weight:700;font-size:clamp(1.8rem,9vw,2.7rem);line-height:1.9;white-space:nowrap}
 .mkw-lat{display:block;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7a5a12;line-height:1.5}
 .mkw-head p{margin:4px 0 0;font-size:.85rem;font-weight:700;color:var(--muted,#4d5f55)}
-@media (prefers-color-scheme:dark){body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov){background:radial-gradient(120% 60% at 50% 0%,#3a2e1f 0%,#261f16 55%,#1d1812 100%) fixed,#1d1812}.mkw-head .mkw-back{background:#33291c;border-color:#6b5730;color:#f3dfa2}.mkw-head h1{color:#ffd54f}.mkw-lat{color:#e6cf8f}.mkw-head p{color:#cdbd97}}
+@media (prefers-color-scheme:dark){body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov){background:radial-gradient(120% 60% at 50% 0%,#1d3029 0%,#14221d 55%,#0e1815 100%) fixed,#0e1815}.mkw-head .mkw-back{background:#182a23;border-color:#6d6032;color:#f3dfa2}.mkw-head h1{color:#ffd54f}.mkw-lat{color:#e6cf8f}.mkw-head p{color:#cdbd97}}
 .mk.mkw{align-items:center;text-align:center;gap:0;padding:22px 6px 32px;animation:kdwIn .7s ease both}
 .mkw-pic{display:block;width:100%;height:auto;aspect-ratio:1376/768;object-fit:cover;border-radius:22px;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
 .mkw-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 10px}
@@ -3602,10 +3602,59 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .mk.mk-ov .mkh-pijl{color:#b8903a}
 .mk.mk-ov .mkh-plank{background:#fffdf8;color:#2a2a24;border:1px solid rgba(196,160,84,.5);border-radius:24px;padding:20px 18px;box-shadow:0 10px 26px rgba(16,62,48,.08)}
 .mk.mk-ov .mkh-plank h3{color:#0f3b2e;font-weight:800;margin-bottom:12px}
+/* v623: Bouwronde A */
+.mkw-head p.mkw-kick{margin-top:10px;font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#8a6a1f}
+.mkw-head p.mkw-ovz{margin:2px 0 0;font-size:1.15rem;font-style:italic;font-weight:600}
+.mkf h3,.mkbr h3{margin:6px 4px 4px;font-size:1.25rem;font-weight:800;color:#0f3b2e}
+.mkf-sub{margin:0 4px 14px;font-size:.9rem;line-height:1.5;color:#5c6b63}
+.mkf-keus{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.mkf-k{appearance:none;flex:1 1 28%;min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 6px;border:1px solid rgba(196,160,84,.55);border-radius:20px;background:#fffdf8;color:#0f3b2e;font:inherit;font-size:.85rem;font-weight:800;line-height:1.25;text-align:center;cursor:pointer;box-shadow:0 8px 20px rgba(16,62,48,.07)}
+.mkf-k svg{color:#a37f2c}
+.mkf-k[aria-pressed=true]{background:linear-gradient(135deg,#0f3b2e,#17533f);border-color:#c9a24a;color:#fbf3dc}
+.mkf-k[aria-pressed=true] svg{color:#e8cf8a}
+.mkf-k:focus-visible,.mkf-rij:focus-visible,.mkf-kn:focus-visible,.mkbr-kn:focus-visible,.mkbr summary:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+.mkf-uitv:not(:empty){margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.mkf-rij{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:12px 18px;border:1px solid rgba(196,160,84,.45);border-radius:18px;background:#fffdf8;color:#0f3b2e;font:inherit;text-align:left;cursor:pointer}
+.mkf-rij b{display:block;font-weight:800}
+.mkf-rij small{display:block;font-size:.8rem;color:#5c6b63}
+.mkf-rij i{font-style:normal;font-size:1.5rem;color:#b8903a}
+.mkf-uit{cursor:default;opacity:.75;border-style:dashed}
+.mkf-mel{margin:0;padding:16px 18px;border:1px solid rgba(196,160,84,.55);border-radius:18px;background:#fffdf8;color:#2a2a24;font-size:.92rem;line-height:1.55}
+.mkf-mel b{display:block;color:#0f3b2e}
+.mkf-kn{appearance:none;width:100%;min-height:54px;border:1px solid #c9a24a;border-radius:16px;background:linear-gradient(135deg,#0f3b2e,#17533f);color:#fbf3dc;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+.mkbr{margin-top:8px;padding-top:18px;border-top:1px solid rgba(196,160,84,.45);color:#5c6b63;font-size:.88rem;line-height:1.6}
+.mkbr p{margin:4px 4px 8px}
+.mkbr-st{display:inline-block;margin-right:6px;padding:0 9px;border:1px solid #c9a24a;border-radius:999px;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8a6a1f}
+.mkbr details{margin:0 4px 12px}
+.mkbr summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:800;color:#17533f;cursor:pointer}
+.mkbr summary::after{content:"›";color:#b8903a;font-size:1.3rem}
+.mkbr details[open] summary::after{transform:rotate(90deg)}
+.mkbr ul{margin:4px 0;padding-left:18px}
+.mkbr li{margin-bottom:8px}
+.mkbr-kn{appearance:none;width:100%;min-height:48px;border:1px solid rgba(196,160,84,.7);border-radius:16px;background:transparent;color:#0f3b2e;font:inherit;font-weight:800;cursor:pointer}
+@media (prefers-color-scheme:dark){
+.mk.mk-ov .mk-hkaart{box-shadow:none}
+.mkw-head p.mkw-kick{color:#e8cf8a}
+.mkf h3,.mkbr h3{color:#f0d999}
+.mkf-sub,.mkbr{color:#b9c9c0}
+.mkf-k,.mkf-rij,.mkf-mel,.mk.mk-ov .mk-hero .mkv-kaart,.mk.mk-ov .mkh-tegel,.mk.mk-ov .mkh-plank,.mk.mk-ov .mk-zk,.mk.mk-ov .mk-tab{background:#182a23;color:#f4efe2;border-color:rgba(201,162,74,.45);box-shadow:none}
+.mkf-k[aria-pressed=true]{background:linear-gradient(135deg,#1d5642,#25684f);border-color:#e8cf8a}
+.mk.mk-ov .mk-tab[aria-pressed=true]{background:linear-gradient(135deg,#ead28c,#c9a24a);color:#10291f}
+.mkf-k svg{color:#e8cf8a}
+.mkf-rij small,.mk.mk-ov .mkh-tx span,.mk.mk-ov .mk-hero .mkv-st{color:#b9c9c0}
+.mkf-mel b,.mk.mk-ov .mkh-tx b,.mk.mk-ov .mkh-plank h3,.mk.mk-ov .mk-hero .mkv-ar,.mk.mk-ov .mk-hero .mkv-nm{color:#f0d999}
+.mk.mk-ov .mk-hero .mkv-au{color:#e8cf8a}
+.mk.mk-ov .mk-hero .mkv-bar{background:#2c453a}
+.mk.mk-ov .mk-zk input{color:#f4efe2}
+.mk.mk-ov .mk-zk input::placeholder{color:#9fb3a9}
+.mk.mk-ov .mk-hero .mkv-kn{background:linear-gradient(135deg,#ead28c,#c9a24a);color:#10291f}
+.mk.mk-ov .mk-hero .mkv-ander,.mkbr summary,.mkbr-kn{color:#f0d999}
+.mkbr-st{color:#f0d999}
+}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
-  body:has(.mkw-head + .mk), body.dashfull:has(.mkw-head + .mk) { background: radial-gradient(120% 60% at 50% 0%, #3a2e1f 0%, #261f16 55%, #1d1812 100%) fixed, #1d1812; color: #f4ead4; }
+  body:has(.mkw-head + .mk), body.dashfull:has(.mkw-head + .mk) { background: radial-gradient(120% 60% at 50% 0%, #1d3029 0%, #14221d 55%, #0e1815 100%) fixed, #0e1815; color: #f4ead4; }
   .mk .mkv-kop { color: #f3dfa2; }
   .mk .mkh-voet, .mk .mk-n { color: #cdbd97; }
   .mk > .mkb-hint, .mk .mkb > .mkb-hint { color: #f3dfa2; }
@@ -10161,11 +10210,51 @@ return exports;})();
     return '<div class="mk-nieuws" role="note"><b>Let op</b><button type="button" class="mk-loop" aria-pressed="false" aria-label="Let op: ' + t + ' Tik om de balk stil te zetten of weer te laten lopen."><span class="mk-band" aria-hidden="true"><span>' + t + '</span><span>' + t + "</span></span></button></div>";
   }
   function mkBibToon() { const el = document.getElementById("mkBib"); if (el) el.innerHTML = mkBibInner(); }
+  /* v623: studiefocus (Bouwronde A) */
+  let mkFocus = "";
+  const MK_FOCUS = [
+    ["fiqh", "Fiqh", '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/>'],
+    ["aqidah", "Aqidah", '<rect x="6" y="6" width="12" height="12" rx="1"/><rect x="6" y="6" width="12" height="12" rx="1" transform="rotate(45 12 12)"/>'],
+    ["hadith", "Hadith", '<path d="M7 4h10a2 2 0 012 2v14H9a2 2 0 01-2-2z"/><path d="M7 18a2 2 0 01-2-2V6a2 2 0 012-2"/><path d="M11 9h5M11 13h5"/>'],
+    ["begrip", "Begrippen", '<path d="M5 4h11a2 2 0 012 2v5"/><path d="M5 4v16h6"/><circle cx="16" cy="16" r="3.5"/><path d="M18.6 18.6L21 21"/>'],
+    ["koran", "Koran &amp; Uitleg", '<path d="M12 6c-2-1.5-5-2-8-1.5v10c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-10c-3-.5-6 0-8 1.5z"/><path d="M12 6v10M7 21l10-4M17 21L7 17"/>']
+  ];
+  function mkFocusInhoud() {
+    const boeken = function (re) { return MK_BIB.filter(function (b) { return re.test(b.s); }).map(function (b) { return b.klaar ? '<button type="button" class="mkf-rij" data-boek="' + b.id + '"><span><b>' + esc(b.t) + '</b><small>Boek openen</small></span><i aria-hidden="true">›</i></button>' : '<div class="mkf-rij mkf-uit"><span><b>' + esc(b.t) + '</b><small>Binnenkort</small></span></div>'; }).join(""); };
+    const ga = function (tab, t, k) { return '<button type="button" class="mkf-rij" data-mkgo="' + tab + '"><span><b>' + t + '</b><small>' + k + '</small></span><i aria-hidden="true">›</i></button>'; };
+    const enc = MK_CARDS.filter(function (c) { return c.s === "enc"; }).length;
+    if (mkFocus === "fiqh") return boeken(/^Fiqh/) + ga("enc", "Encyclopedie", enc + " kaartjes");
+    if (mkFocus === "aqidah") return boeken(/^Aqidah/);
+    if (mkFocus === "hadith") return ga("had", "Hadith per onderwerp", "Sahih al-Bukhari en Sahih Muslim") + boeken(/^Hadith/);
+    if (mkFocus === "begrip") return ga("enc", "Begrippen opzoeken", "In de Encyclopedie · " + enc + " kaartjes");
+    if (mkFocus === "koran") return '<p class="mkf-mel"><b>Koran &amp; Uitleg verloopt via Tadabbur Qur’an.</b> Je verlaat de Maktabah en gaat naar je Qur’an Dagboek.</p><button type="button" class="mkf-kn" data-act="kd">Open Tadabbur Qur’an</button>';
+    return "";
+  }
+  function mkFocusHtml() {
+    return '<section class="mkf" aria-labelledby="mkfT"><h3 id="mkfT">Studiefocus</h3><p class="mkf-sub">Waar wil je vandaag in studeren of iets opzoeken?</p><div class="mkf-keus" role="group" aria-label="Studiefocus">' +
+      MK_FOCUS.map(function (f) { return '<button type="button" class="mkf-k" data-mkfocus="' + f[0] + '" aria-pressed="' + (mkFocus === f[0]) + '" aria-controls="mkfUit"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + f[2] + '</svg><span>' + f[1] + "</span></button>"; }).join("") +
+      '</div><div class="mkf-uitv" id="mkfUit" aria-live="polite">' + mkFocusInhoud() + "</div></section>";
+  }
+  function mkFocusKies(k) {
+    mkFocus = mkFocus === k ? "" : k; play("click");
+    document.querySelectorAll(".mkf-k").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.mkfocus === mkFocus)); });
+    const u = document.getElementById("mkfUit"); if (u) u.innerHTML = mkFocusInhoud();
+  }
+  function mkBronHtml() {
+    const rij = MK_BIB.filter(function (b) { return b.klaar; }).map(function (b) { return "<li><b>" + esc(b.t) + ":</b> Arabisch " + esc(b.bronAr) + "</li>"; }).join("");
+    return '<section class="mkbr" aria-labelledby="mkbrT"><h3 id="mkbrT">Bronnen en status</h3><p><span class="mkbr-st">Concept</span> De Nederlandse vertaling is een concept en is nog niet nagekeken door een geleerde.</p>' +
+      "<details><summary>Bronnen bekijken</summary><ul>" + rij + "<li><b>Hadith:</b> alleen Sahih al-Bukhari en Sahih Muslim, live opgehaald.</li></ul></details>" +
+      '<button type="button" class="mkbr-kn" data-act="mk-meld">Melding of opmerking doorgeven</button></section>';
+  }
+  function mkMeldDialog() {
+    feedbackDialog({ ctx: "Maktabah", title: "Melding of opmerking", info: "Zag je een fout in een tekst of vertaling, of heb je een opmerking? Schrijf het hier. Zet geen persoonlijke gegevens in je bericht.",
+      types: [["tekst", "Fout in tekst of vertaling", "fout"], ["bron", "Vraag over een bron", "fout"], ["idee", "Opmerking of idee", "idee"]] });
+  }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
     const tg = function (go, d, t, s) { return '<button type="button" class="mkh-tegel" data-mkgo="' + go + '">' + ic(d) + '<span class="mkh-tx"><b>' + t + "</b><span>" + s + "</span></span>" + pijl + "</button>"; };
-    let h = '<div class="mkh" id="mkHome"><div class="mkh-tegels">' +
+    let h = '<div class="mkh" id="mkHome">' + mkFocusHtml() + '<div class="mkh-tegels">' +
       tg("bib", '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.5l3.8-1 3 15-3.8 1z"/>', "Bibliotheek", "Klassieke boeken, Arabisch met Nederlands") +
       tg("enc", '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>', "Encyclopedie", "Zoek een term en lees de uitleg") +
       tg("had", '<path d="M7 4h10a2 2 0 012 2v14H9a2 2 0 01-2-2z"/><path d="M7 18a2 2 0 01-2-2V6a2 2 0 012-2"/><path d="M11 9h5M11 13h5"/>', "Hadith", "Per onderwerp, met keten en gradatie") +
@@ -10173,7 +10262,7 @@ return exports;})();
     MK_BIB.slice(0, 3).forEach(function (b) {
       h += b.klaar ? '<button type="button" class="mkb-boek" style="padding:0;background:none;box-shadow:none" data-boek="' + b.id + '" aria-label="Open ' + esc(b.t) + '">' + mkCover(b) + "</button>" : '<div aria-label="' + esc(b.t) + ' (binnenkort)">' + mkCover(b) + "</div>";
     });
-    return h + '<span class="mkh-naam" aria-hidden="true">Al-Maktabah</span></div><p class="mkh-voet">' + mkBibTel() + ".</p></div></div>";
+    return h + '<span class="mkh-naam" aria-hidden="true">Al-Maktabah</span></div><p class="mkh-voet">' + mkBibTel() + ".</p></div>" + mkBronHtml() + "</div>";
   }
   function mkGo(tab, stil) {
     mkTab = tab; if (!stil) play("click");
@@ -10195,7 +10284,7 @@ return exports;})();
   /* v620: vaste kop van de Maktabah (zoals Tadabbur, zonder groene balk) */
   function mkHead(sub) {
     return '<header class="mkw-head"><button class="hub-back mkw-back" data-act="dash" aria-label="Terug">' + icon("left", 22) + '</button>' +
-      '<h1><span class="mkw-titel" lang="ar" dir="rtl">اَلْمَكْتَبَةُ الْمُتَقَدِّمَةُ</span><span class="mkw-lat">Al-Maktabah al-Mutaqaddimah</span></h1><p>' + sub + '</p></header>';
+      '<h1><span class="mkw-titel" lang="ar" dir="rtl">اَلْمَكْتَبَةُ الْمُتَقَدِّمَةُ</span><span class="mkw-lat">Al-Maktabah al-Mutaqaddimah</span></h1>' + (sub ? '<p>' + sub + '</p>' : '<p class="mkw-kick">Mijn studie &amp; bibliotheek</p><p class="mkw-ovz">Jouw overzicht</p>') + '</header>';
   }
   function viewMkw() {
     let nm = ""; try { nm = String((P && P.name) || "").trim(); } catch (e) {}
@@ -10209,7 +10298,7 @@ return exports;})();
   function viewMaktabah() {
     if (mkw) return viewMkw();
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
-    let h = mkHead("Concept · nog niet nagekeken");
+    let h = mkHead("");
     h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/welkom.webp" alt="" width="1376" height="768">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
       '<input id="mkIn" type="search" placeholder="Zoek een term, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
@@ -10327,6 +10416,8 @@ return exports;})();
     }
     const homeP = document.getElementById("mkHome"), bibP = document.getElementById("mkBib");
     if (homeP) homeP.addEventListener("click", function (e) {
+      const fk = e.target.closest && e.target.closest("[data-mkfocus]");
+      if (fk) { mkFocusKies(fk.dataset.mkfocus); return; }
       const g = e.target.closest && e.target.closest("[data-mkgo]");
       if (g) { mkGo(g.dataset.mkgo); return; }
       mkBoekKlik(e);
@@ -19098,6 +19189,7 @@ return exports;})();
       case "nw-tab": play("click"); nwGo(+el.dataset.i); break;
       case "nw-prev": play("click"); nwGo(nwI - 1); break;
       case "nw-next": play("click"); nwGo(nwI + 1); break;
+      case "mk-meld": play("click"); mkMeldDialog(); break;
       case "mkw-go": play("click"); mkwWeg(); break;
       case "nd-mk": play("click"); if (mkOK()) { mkw = true; screen = "maktabah"; render(); window.scrollTo({ top: 0 }); } else infoDialog(T("nd.mk"), "<p>" + T("nd.mk.soon") + "</p>"); break;
       case "journey": play("click"); landFly = null; if (!voiceOnce.reis) { voiceOnce.reis = 1; voice("reis", undefined, 500); } stopTimer(); journeyReturn = false; journeyLand = null; screen = "journey"; render(); break;
