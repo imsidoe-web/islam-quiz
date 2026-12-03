@@ -3736,6 +3736,20 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .dialog-wrap.mk-af .btn.ghost{background:#182a23;color:#f0d999}
 .dialog-wrap.mk-af .btn.gold{background:#c9a24a;color:#10291f}
 }
+/* v634: markeerstift (zacht groen, anders dan het geel van zoeken) */
+mark.mks{background:rgba(116,184,132,.38);color:inherit;border-radius:3px;box-shadow:inset 0 -2px 0 rgba(46,125,84,.55);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mkl mark.mks{background:rgba(116,184,132,.38);color:inherit}
+.mkl mark.mks-eerste{background:rgba(201,162,74,.5)}
+.mks-ar{font-family:Amiri,serif;font-size:1.25rem;line-height:2;text-align:right;display:block}
+.mks-balk{box-sizing:border-box;width:100%;max-width:780px;margin:0 auto;padding:8px 12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mks-balk[hidden]{display:none}
+.mks-balk p{margin:0;flex:1 1 180px;font-size:.84rem;font-weight:800;color:#0f3b2e}
+.mks-balk div{display:flex;gap:8px;margin-left:auto}
+.mks-balk button{min-height:44px;padding:0 14px;border:1px solid #c9a24a;border-radius:12px;background:#fffdf8;color:#0f3b2e;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+.mks-balk button:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+.mkl .mkl-acties{gap:6px}
+.mkl .mkl-acties button{font-size:.8rem}
+@media (prefers-color-scheme:dark){.mkm mark.mks{background:rgba(116,184,132,.28);color:#f4efe2}}
 /* v633: melding bij een bladzijde */
 .mkmd-blz{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border:1px solid #c9a24a;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
 .mkmd-blz:focus-visible,.mkmd-kn button:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
@@ -10238,7 +10252,7 @@ return exports;})();
         h += '<article class="mkb-slide" aria-label="' + (cf[0] ? "Colofoon" : b.eind || "Einde") + '"><div class="mk-soort">' + (cf[0] ? "Colofoon" : b.eind || "Einde") + ' <span class="mk-con">Concept</span></div>' +
           (cf[0] ? '<div class="mk-ar" lang="ar" dir="rtl">' + esc(cf[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(cf[1]) + '</div>' : "") +
           '<p style="margin:12px 0 0;font-size:.82rem;color:#5d5747;' + (cf[0] ? "border-top:1px dashed #d9ceb2;padding-top:9px" : "") + '"><b>Uitgave:</b> ' + esc(b.uitgave) + '<br><b>Nagekeken door:</b> <span class="mk-leeg">nog niet</span></p></article>';
-        h += '</div><div class="mkl-acties"><button type="button" data-mkbew="1" id="mkBewKn" aria-pressed="false">Bewaar bladzijde</button><button type="button" data-mknot="1" id="mkNotKn">Notitie</button><button type="button" data-mkkop="1" id="mkKopKn">Kopieer bron</button></div><div class="mkb-nav"><button type="button" data-mkblad="-1" aria-label="Vorige bladzijde">‹ Vorige</button><span class="mkb-teller" id="mkBladN" aria-live="polite">Titelblad</span><button type="button" data-mkblad="1" aria-label="Volgende bladzijde">Volgende ›</button></div>';
+        h += '</div><div class="mks-balk" id="mksBalk" hidden></div><div class="mkl-acties"><button type="button" id="mksKn" aria-pressed="false">Stift</button><button type="button" data-mkbew="1" id="mkBewKn" aria-pressed="false">Bewaar bladzijde</button><button type="button" data-mknot="1" id="mkNotKn">Notitie</button><button type="button" data-mkkop="1" id="mkKopKn">Kopieer bron</button></div><div class="mkb-nav"><button type="button" data-mkblad="-1" aria-label="Vorige bladzijde">‹ Vorige</button><span class="mkb-teller" id="mkBladN" aria-live="polite">Titelblad</span><button type="button" data-mkblad="1" aria-label="Volgende bladzijde">Volgende ›</button></div>';
         return h;
       }
     }
@@ -10264,7 +10278,9 @@ return exports;})();
     mkLezerSluit(); mkBoek = id; mkGast = doel > 0; mkDoel = doel > 0 ? doel : 0; if (!mkGast) mkOpslag("mkLaatst", id);
     const el = document.createElement("div"); el.id = "mkLezer"; el.className = "mkl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Boek lezen");
     el.innerHTML = mkLezerHtml();
+    el.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("#mksKn")) e.preventDefault(); });
     el.addEventListener("click", function (e) {
+      if (mkStiftKlik(e)) return;
       const bd = e.target.closest && e.target.closest("[data-mkblad]");
       if (bd) { play("click"); mkBladStap(parseInt(bd.dataset.mkblad, 10)); return; }
       if (e.target.closest && e.target.closest("[data-mkterug]")) { play("click"); mkLezerSluit(); return; }
@@ -10277,7 +10293,7 @@ return exports;})();
     });
     el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); mkLezerSluit(); } });
     document.body.appendChild(el); document.body.classList.add("mk-lezer-open");
-    mkBladStil = true; mkWeerToepas(); mkBladInit(); mkBladHerstel(); mkBladStil = false; const x = el.querySelector(".mkl-x"); if (x) x.focus();
+    mkStiftAan = false; mkStiftStart = null; mkStiftWeg = ""; mkStiftTekenAlles(); mkBladStil = true; mkWeerToepas(); mkBladInit(); mkBladHerstel(); mkBladStil = false; const x = el.querySelector(".mkl-x"); if (x) x.focus();
   }
   let mkBladUpd = null, mkBladStil = true, mkLesI = 0;
   function mkBladInit() {
@@ -10291,7 +10307,7 @@ return exports;})();
       if (txt) txt.textContent = i === 0 ? "Titelblad" : i === n - 1 ? (bl.children[n - 1].getAttribute("aria-label") || "Einde") : "Stukje " + i + " van " + (n - 2);
       if (bar) bar.style.width = (n > 1 ? (i / (n - 1)) * 100 : 0) + "%";
       if (pv) pv.disabled = i === 0; if (nx) nx.disabled = i === n - 1;
-      if (mkLesAan && i !== mkLesI) mkLesStop(); mkLesI = i;
+      if (mkLesAan && i !== mkLesI) mkLesStop(); if (i !== mkLesI && (mkStiftStart || mkStiftWeg)) { const oud = mkStiftStart; mkStiftStartWeg(); mkStiftWeg = ""; if (oud) mkStiftTeken(oud.i); mkStiftBalk(); } mkLesI = i;
       mkBewKnop(i);
       if (mkBoek && stap > 0 && !mkBladStil && !mkGast) mkOpslag("mkBlad_" + mkBoek, i === 0 ? null : String(i));
     }
@@ -10324,7 +10340,7 @@ return exports;})();
     const stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
     bl.style.scrollBehavior = "auto"; bl.scrollLeft = i * stap; bl.style.scrollBehavior = "";
     if (mkBladUpd) mkBladUpd();
-    if (mkGast) { mkToast((mkZoekGast ? "Gevonden plek" : "Bewaarde bladzijde") + ". Je leesplek blijft staan."); return; }
+    if (mkGast) { mkToast((mkStiftDoel ? "Gemarkeerde plek" : mkZoekGast ? "Gevonden plek" : "Bewaarde bladzijde") + ". Je leesplek blijft staan."); return; }
     mkToast(i === bl.children.length - 1 ? "Verder waar je was: " + (bl.children[i].getAttribute("aria-label") || "Einde") : "Verder waar je was: Stukje " + i);
   }
   let mkLesAan = false;
@@ -10441,14 +10457,14 @@ return exports;})();
       const b = mkBoekVan(p.b), q = mkPlek(p.b, p.i), naam = b.t + ", " + q.waar;
       h += '<div class="mkm-item"><button type="button" class="mkm-open" data-mkpas="' + p.b + '" data-i="' + p.i + '"><small>' + esc(b.t) + " · " + q.waar + "</small>" + (q.kop ? "<b>" + esc(q.kop) + "</b>" : "") + "<span>" + esc(mkKort(q.nl, 90)) + '</span></button><button type="button" class="mkm-weg" data-mkpasweg="' + p.b + '" data-i="' + p.i + '" aria-label="Verwijder bewaarde bladzijde: ' + esc(naam) + '">×</button></div>';
     });
-    h += meer("b", mkAllesB, ps.length) + '<h3>Mijn studie-notities</h3><button type="button" class="mkm-nieuw" data-mknieuw="1">+ Nieuwe notitie</button>';
+    h += meer("b", mkAllesB, ps.length) + mkStiftOverzicht() + '<h3>Mijn studie-notities</h3><button type="button" class="mkm-nieuw" data-mknieuw="1">+ Nieuwe notitie</button>';
     if (!ns.length) h += '<p class="mkm-leeg">Nog geen notities. Schrijf bij een boek, hoofdstuk of begrip.</p>';
     ns.slice(0, mkAllesN ? ns.length : 3).forEach(function (n) {
       const b = mkBoekVan(n.b), bij = (b ? b.t : n.b === "begrip" ? "Begrip" : "Algemeen") + (n.i > 0 ? " · " + mkPlek(n.b, n.i).waar : "");
       h += '<div class="mkm-item"><button type="button" class="mkm-open" data-mknotitie="' + esc(n.id) + '"><small>' + esc(bij) + " · " + esc(n.d || "") + "</small>" + (n.t ? "<b>" + esc(n.t) + "</b>" : "") + "<span>" + esc(mkKort(n.x, 110)) + "</span></button></div>";
     });
     h += meer("n", mkAllesN, ns.length);
-    return h + '<p class="mkm-lok" role="note">Je bladwijzers en notities staan nu alleen op dit toestel. Op een ander toestel, of als je de browsergegevens wist, zijn ze weg.</p>';
+    return h + '<p class="mkm-lok" role="note">Je bladwijzers, markeringen en notities staan nu alleen op deze telefoon of dit toestel. Op een ander toestel, of als je de browsergegevens wist, zijn ze weg.</p>';
   }
   function mkMijnToon() { const el = document.getElementById("mkMijn"); if (el) el.innerHTML = mkMijnInhoud(); }
   function mkTweeKeer(kn, tekst) {
@@ -10458,6 +10474,8 @@ return exports;})();
     return false;
   }
   function mkMijnKlik(e) {
+    const ms = e.target.closest && e.target.closest("[data-mksopen],[data-mksweg],[data-mksalles]");
+    if (ms) { if (ms.dataset.mksopen) { play("click"); mkStiftOpen(ms.dataset.mksopen); } else if (ms.dataset.mksweg) { if (mkTweeKeer(ms, "Weg?")) mkStiftWis(ms.dataset.mksweg); } else { mkAllesS = !mkAllesS; play("click"); mkMijnToon(); } return true; }
     const t = function (q) { return e.target.closest && e.target.closest(q); }; let k;
     if ((k = t("[data-mkpas]"))) { play("click"); mkLezerOpen(k.dataset.mkpas, parseInt(k.dataset.i, 10)); return true; }
     if ((k = t("[data-mkpasweg]"))) { if (!mkTweeKeer(k, "Weg?")) return true; mkZet("mkPassages", mkLijst("mkPassages").filter(function (p) { return !(p.b === k.dataset.mkpasweg && p.i === parseInt(k.dataset.i, 10)); })); play("click"); mkMijnToon(); return true; }
@@ -10629,10 +10647,156 @@ return exports;})();
     if ((k = t("data-mkmweg"))) { if (!mkTweeKeer(k, "Tik nogmaals om te wissen")) return true; mkZet("mkMeldingen", mkLijst("mkMeldingen").filter(function (x) { return x.id !== k.dataset.mkmweg; })); mkMeldToon(); return true; }
     return false;
   }
+  /* v634: markeerstift. Per stukje en per taal een begin- en eindplek in de tekst, alleen op dit toestel. */
+  let mkStiftAan = false, mkStiftStart = null, mkStiftWeg = "", mkAllesS = false;
+  function mkRuw(m) { const st = MK_BIB_TEKST[m.b], p = st && st.stukken[m.i - 1]; return p ? p[m.l === "ar" ? 0 : 1] : ""; }
+  /* klopt de plek niet meer (tekst later verbeterd), zoek dan hetzelfde stukje tekst opnieuw */
+  function mkStiftLijst() {
+    return mkLijst("mkStift").map(function (m) {
+      const t = mkRuw(m); if (!t || !m.t) return null;
+      if (t.slice(m.a, m.z) === m.t) return m;
+      const k = t.indexOf(m.t); if (k < 0) return null;
+      return Object.assign({}, m, { a: k, z: k + m.t.length });
+    }).filter(Boolean);
+  }
+  function mkStiftBlok(i, l) { const bl = document.getElementById("mkBlad"), sl = bl && bl.children[i]; return sl ? sl.querySelector(l === "ar" ? ".mk-ar" : ".mk-nl") : null; }
+  function mkStiftKnopen(doel) { const w = document.createTreeWalker(doel, NodeFilter.SHOW_TEXT), r = []; let k; while ((k = w.nextNode())) if (!k.parentNode.closest(".mk-nl-kop")) r.push(k); return r; }
+  function mkStiftPlek(doel, node, off) { let n = 0; const l = mkStiftKnopen(doel); for (let j = 0; j < l.length; j++) { if (l[j] === node) return n + off; n += l[j].nodeValue.length; } return -1; }
+  function mkStiftTeken(i) {
+    if (!mkBoek) return;
+    const alle = mkStiftLijst().filter(function (m) { return m.b === mkBoek && m.i === i; });
+    ["ar", "nl"].forEach(function (l) {
+      const doel = mkStiftBlok(i, l); if (!doel) return;
+      doel.querySelectorAll("mark.mks").forEach(function (x) { const p = x.parentNode; while (x.firstChild) p.insertBefore(x.firstChild, x); x.remove(); });
+      doel.normalize();
+      alle.filter(function (m) { return m.l === l; }).forEach(function (m) {
+        let n = 0;
+        mkStiftKnopen(doel).forEach(function (node) {
+          const len = node.nodeValue.length, a = Math.max(0, m.a - n), z = Math.min(len, m.z - n); n += len;
+          if (z <= a) return;
+          let d = node; if (a > 0) d = node.splitText(a); if (z - a < d.nodeValue.length) d.splitText(z - a);
+          const x = document.createElement("mark"); x.className = "mks"; x.dataset.mks = m.id; d.parentNode.replaceChild(x, d); x.appendChild(d);
+        });
+      });
+    });
+  }
+  function mkStiftTekenAlles() { const gezien = {}; mkStiftLijst().forEach(function (m) { if (m.b === mkBoek && !gezien[m.i]) { gezien[m.i] = 1; mkStiftTeken(m.i); } }); }
+  /* nieuwe markering; overlappende of aansluitende markeringen worden er één */
+  function mkStiftZet(i, l, a, z) {
+    const t = mkRuw({ b: mkBoek, i: i, l: l });
+    while (a < z && /\s/.test(t[a])) a++; while (z > a && /\s/.test(t[z - 1])) z--;
+    if (z <= a) return false;
+    const rest = mkStiftLijst().filter(function (m) { if (m.b !== mkBoek || m.i !== i || m.l !== l || m.z < a - 1 || m.a > z + 1) return true; a = Math.min(a, m.a); z = Math.max(z, m.z); return false; });
+    rest.unshift({ id: "s" + Date.now(), b: mkBoek, i: i, l: l, a: a, z: z, t: t.slice(a, z), d: new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" }) });
+    const ok = mkZet("mkStift", rest.slice(0, 400));
+    mkStiftTeken(i); mkToast(ok ? "Gemarkeerd, bewaard op dit toestel" : "Opslaan lukt niet op dit toestel"); return ok;
+  }
+  function mkStiftWis(id) { const m = mkStiftLijst().filter(function (x) { return x.id === id; })[0]; mkZet("mkStift", mkStiftLijst().filter(function (x) { return x.id !== id; })); if (m && m.b === mkBoek) mkStiftTeken(m.i); mkMijnToon(); }
+  function mkStiftBalk() {
+    const el = document.getElementById("mksBalk"), kn = document.getElementById("mksKn"); if (!el) return;
+    if (kn) kn.setAttribute("aria-pressed", String(mkStiftAan));
+    if (mkStiftWeg) el.innerHTML = '<p role="status">Deze markering weghalen?</p><div><button type="button" data-mksdoe="weg">Weghalen</button><button type="button" data-mksdoe="nee">Laten staan</button></div>';
+    else if (mkStiftAan) el.innerHTML = '<p role="status">' + (mkStiftStart ? "Tik nu op het laatste woord." : "Tik op het eerste woord en daarna op het laatste woord.") + '</p><div><button type="button" data-mksdoe="heel">Heel stukje</button><button type="button" data-mksdoe="klaar">Klaar</button></div>';
+    else el.innerHTML = "";
+    el.hidden = !el.innerHTML;
+  }
+  function mkStiftStartWeg() { document.querySelectorAll("#mkLezer .mks-start").forEach(function (x) { x.classList.remove("mks-start"); }); mkStiftStart = null; }
+  function mkStiftUit() { mkStiftStartWeg(); mkStiftAan = false; mkStiftWeg = ""; mkStiftBalk(); }
+  /* geselecteerde tekst (muis of lang indrukken) meteen markeren */
+  function mkStiftSelectie() {
+    const s = window.getSelection && window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return false;
+    const r = s.getRangeAt(0), i = mkPagina();
+    let gedaan = false;
+    ["ar", "nl"].forEach(function (l) {
+      const doel = mkStiftBlok(i, l); if (!doel || !r.intersectsNode(doel)) return;
+      let n = 0, a = -1, z = -1;
+      mkStiftKnopen(doel).forEach(function (node) {
+        const len = node.nodeValue.length;
+        if (r.intersectsNode(node)) { const va = node === r.startContainer ? r.startOffset : 0, tot = node === r.endContainer ? r.endOffset : len; if (tot > va) { if (a < 0) a = n + va; z = n + tot; } }
+        n += len;
+      });
+      if (a >= 0 && mkStiftZet(i, l, a, z)) gedaan = true;
+    });
+    if (gedaan) s.removeAllRanges();
+    return gedaan;
+  }
+  /* het woord onder de vinger of muis */
+  function mkStiftWoord(e) {
+    const i = mkPagina(), blok = e.target.closest && e.target.closest(".mk-ar, .mk-nl"); if (!blok || e.target.closest(".mk-nl-kop")) return null;
+    const l = blok.classList.contains("mk-ar") ? "ar" : "nl"; if (mkStiftBlok(i, l) !== blok) return null;
+    let node = null, off = 0;
+    if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(e.clientX, e.clientY); if (c) { node = c.offsetNode; off = c.offset; } }
+    else if (document.caretRangeFromPoint) { const c = document.caretRangeFromPoint(e.clientX, e.clientY); if (c) { node = c.startContainer; off = c.startOffset; } }
+    if (!node || node.nodeType !== 3 || !blok.contains(node)) return null;
+    const p = mkStiftPlek(blok, node, off); if (p < 0) return null;
+    const t = mkRuw({ b: mkBoek, i: i, l: l }); let a = p, z = p;
+    if (a > 0 && (a >= t.length || /\s/.test(t[a]))) a--;
+    if (/\s/.test(t[a] || " ")) return null;
+    z = a; while (a > 0 && !/\s/.test(t[a - 1])) a--; while (z < t.length && !/\s/.test(t[z])) z++;
+    return { i: i, l: l, a: a, z: z, blok: blok };
+  }
+  /* true = de tik was voor de stift */
+  function mkStiftKlik(e) {
+    const t = function (q) { return e.target.closest && e.target.closest(q); };
+    let k;
+    if (t("#mksKn")) {
+      play("click"); mkStiftWeg = "";
+      if (mkStiftSelectie()) { mkStiftBalk(); return true; }
+      if (mkStiftAan) mkStiftUit(); else { mkStiftAan = true; mkStiftBalk(); }
+      return true;
+    }
+    if ((k = t("[data-mksdoe]"))) {
+      const w = k.dataset.mksdoe; play("click");
+      if (w === "weg") { mkStiftWis(mkStiftWeg); mkStiftWeg = ""; mkToast("Markering weggehaald"); mkStiftBalk(); }
+      else if (w === "nee") { mkStiftWeg = ""; mkStiftBalk(); }
+      else if (w === "klaar") mkStiftUit();
+      else { const i = mkPagina(), bl = document.getElementById("mkBlad"); if (!mkBronTekst(mkBoek, i)) return true;
+        const zicht = ["nl", "ar"].filter(function (l) { const d = mkStiftBlok(i, l); return d && d.offsetHeight > 0; })[0];
+        mkStiftStartWeg(); if (zicht && bl) mkStiftZet(i, zicht, 0, mkRuw({ b: mkBoek, i: i, l: zicht }).length); mkStiftBalk(); }
+      return true;
+    }
+    if (!t(".mk-ar, .mk-nl")) return false;
+    const m = t("mark.mks");
+    if (m && !mkStiftStart) { mkStiftWeg = m.dataset.mks; mkStiftBalk(); return true; }
+    if (!mkStiftAan) return false;
+    const w = mkStiftWoord(e); if (!w) return true;
+    mkStiftWeg = "";
+    if (!mkStiftStart || mkStiftStart.i !== w.i || mkStiftStart.l !== w.l) { mkStiftStartWeg(); mkStiftStart = w; w.blok.classList.add("mks-start"); mkStiftBalk(); mkStiftToonStart(w); return true; }
+    const a = Math.min(mkStiftStart.a, w.a), z = Math.max(mkStiftStart.z, w.z);
+    mkStiftStartWeg(); mkStiftTeken(w.i); mkStiftZet(w.i, w.l, a, z); mkStiftBalk(); return true;
+  }
+  function mkStiftToonStart(w) {
+    let n = 0;
+    mkStiftKnopen(w.blok).some(function (node) {
+      const len = node.nodeValue.length;
+      if (w.a < n + len) { let d = node; if (w.a > n) d = node.splitText(w.a - n); if (w.z - w.a < d.nodeValue.length) d.splitText(w.z - w.a); const x = document.createElement("mark"); x.className = "mks mks-eerste"; d.parentNode.replaceChild(x, d); x.appendChild(d); return true; }
+      n += len; return false;
+    });
+  }
+  function mkStiftOpen(id) {
+    const m = mkStiftLijst().filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    mkStiftDoel = true; mkLezerOpen(m.b, m.i); mkStiftDoel = false;
+    const x = document.querySelector('#mkLezer mark[data-mks="' + id + '"]'), sl = x && x.closest(".mkb-slide");
+    if (sl) requestAnimationFrame(function () { sl.scrollTop += x.getBoundingClientRect().top - sl.getBoundingClientRect().top - sl.clientHeight / 3; });
+  }
+  let mkStiftDoel = false;
+  function mkStiftOverzicht() {
+    const l = mkStiftLijst().filter(function (m) { return mkBoekVan(m.b); });
+    let h = "<h3>Mijn markeringen</h3>";
+    if (!l.length) return h + '<p class="mkm-leeg">Nog niets gemarkeerd. Open een boek en tik op “Stift”.</p>';
+    l.slice(0, mkAllesS ? l.length : 3).forEach(function (m) {
+      const b = mkBoekVan(m.b), q = mkPlek(m.b, m.i);
+      h += '<div class="mkm-item"><button type="button" class="mkm-open" data-mksopen="' + m.id + '"><small>' + esc(b.t) + " · " + q.waar + " · " + esc(m.d || "") + "</small>" + (q.kop ? "<b>" + esc(q.kop) + "</b>" : "") +
+        "<span" + (m.l === "ar" ? ' class="mks-ar" lang="ar" dir="rtl"' : "") + '><mark class="mks">' + esc(mkKort(m.t, 110)) + '</mark></span></button><button type="button" class="mkm-weg" data-mksweg="' + m.id + '" aria-label="Verwijder markering: ' + esc(b.t + ", " + q.waar) + '">×</button></div>';
+    });
+    if (l.length > 3) h += '<button type="button" class="mkm-meer" data-mksalles="1" aria-expanded="' + mkAllesS + '">' + (mkAllesS ? "Toon minder" : "Toon alle (" + l.length + ")") + "</button>";
+    return h;
+  }
   function mkPagina() { const bl = document.getElementById("mkBlad"); if (!bl || bl.children.length < 2) return 0; const stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft; return stap > 0 ? Math.round(bl.scrollLeft / stap) : 0; }
   function mkBewKnop(i) {
     const b = document.getElementById("mkBewKn"), n = document.getElementById("mkNotKn"); if (!b || !n) return;
     const kk = document.getElementById("mkKopKn"); if (kk) kk.disabled = !mkBronTekst(mkBoek, i);
+    const sk = document.getElementById("mksKn"); if (sk) sk.disabled = !mkBronTekst(mkBoek, i);
     const aan = mkIsBew(mkBoek, i); b.disabled = n.disabled = i === 0; b.setAttribute("aria-pressed", String(aan)); b.textContent = aan ? "✓ Bewaard" : "Bewaar bladzijde";
   }
   function mkBewaar() {
@@ -11058,8 +11222,8 @@ return exports;})();
      Elk nieuwtje komt één keer per speler (P.newsSeen), één per keer, op het startscherm en na de NurPlay- en feedback-melding. */
   const NEWS = [
     { id: "n632-mk-zoeken", scr: "maktabah", title: "Nieuw in de Maktabah",
-      label: "Nieuw in de Maktabah: zoeken in de boeken, in het Nederlands of Arabisch, in een boek de bronvermelding kopiëren en een melding bij een bladzijde doorgeven.",
-      text: "Je kunt nu <b>zoeken in de boeken zelf</b>, in het Nederlands of Arabisch.<br>In een boek kopieer je met <b>Kopieer bron</b> de bronvermelding.<br>Zie je een fout? Tik op <b>Melding bij deze bladzijde</b>." },
+      label: "Nieuw in de Maktabah: zoeken in de boeken, in het Nederlands of Arabisch, tekst markeren met een stift, de bronvermelding kopiëren en een melding bij een bladzijde doorgeven.",
+      text: "Je kunt nu <b>zoeken in de boeken zelf</b>, in het Nederlands of Arabisch.<br>In een boek kopieer je met <b>Kopieer bron</b> de bronvermelding.<br>Met <b>Stift</b> markeer je tekst. Zie je een fout? Tik op <b>Melding bij deze bladzijde</b>." },
     { id: "n322-feedback-week", title: "Jouw mening telt",
       label: "Nieuw in NurSpark: in het weekend vragen we je af en toe om feedback. Loop je ergens tegenaan of heb je een tip? Laat het ons weten.",
       text: "In het weekend vragen we je <b>af en toe om je mening</b>.<br>Loop je ergens tegenaan, ging er iets fout of heb je een tip? Je kunt het altijd sturen via <b>Instellingen › Stuur feedback</b>.",
@@ -12487,6 +12651,10 @@ return exports;})();
   }
   /* ── Te controleren (v252): lijst voor de beheerder; vinkje wordt op dit toestel bewaard ── */
   const CONTROLE = [
+    { id: "mk-634", t: "Maktabah: markeerstift",
+      v: "Tekst markeren kon niet.",
+      n: "In een boek: tik op Stift, dan op het eerste en het laatste woord. Tik op een markering om hem weg te halen. Alles staat onder Mijn markeringen.",
+      c: "Probeer het op je eigen telefoon, in het Nederlands en in het Arabisch, en op een laptop of Chromebook." },
     { id: "mk-633", t: "Maktabah: Melding bij deze bladzijde",
       v: "Een lezer moest zelf typen om welk boek en welke bladzijde het ging.",
       n: "Onder elke bladzijde staat een meldknop. Boek, onderdeel en stukje gaan automatisch mee. Een kopie blijft op het toestel van de lezer.",
@@ -12617,6 +12785,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v634", t: "Maktabah: markeerstift in de leesweergave; markeringen terug te vinden op het overzicht, alleen op het toestel." },
     { v: "v633", t: "Maktabah: knop Melding bij deze bladzijde; boek, onderdeel en stukje staan al ingevuld. Komt in Mijn studio › Feedback." },
     { v: "v632", t: "Maktabah: zoeken in de boekteksten (Nederlands en Arabisch) en in de leesweergave de knop Kopieer bron." },
     { v: "v331", t: "Ranglijst-venster: het venster aan het einde van een land verschijnt nu ook als je eerst een kist opent en doorvliegt naar het volgende land." },
