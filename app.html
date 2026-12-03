@@ -10503,6 +10503,9 @@ return exports;})();
     confirmDialog("Maktabah afsluiten?", "Je gaat terug naar het NurSpark Dashboard.", "Ja", weg, "Nee");
     const w = document.querySelectorAll(".dialog-wrap"); if (w.length) w[w.length - 1].classList.add("mk-af");
   }
+  /* v629: kwam je via de Maktabah in Tadabbur, dan eindigt het pijltje weer op het overzicht van de Maktabah */
+  let kdMk = false;
+  function kdNaarMk() { if (screen !== "dash" || !kdMk || !mkOK()) return; kdMk = false; kdw = false; mkw = false; mkTab = "home"; mkQ = ""; mkFocus = ""; screen = "maktabah"; }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
@@ -12997,7 +13000,7 @@ return exports;})();
     bonEnsureDefs();
     if (screen === "home") screen = lastRoot || "journey";
     clearInterval(dashTick); clearInterval(calTick); clearInterval(qTick); if (qObs) { qObs.disconnect(); qObs = null; }
-    if (screen === "dash" || screen === "journey") lastRoot = screen;
+    if (screen === "dash" || screen === "journey") { lastRoot = screen; kdMk = false; }
     if (screen !== "journey") { const fl = document.getElementById("flyer"); if (fl) fl.remove(); }
     const prevA = a11yBefore(); speakStop();
     stopTimer(); mgClear(); idleStop();
@@ -19266,15 +19269,15 @@ return exports;})();
       }
       case "q-journal": { const jb = document.getElementById("qSel"), jk = jb && jb.dataset.k; if (!jk || !tdOK()) break; play("click"); qjKey = jk; qjFrom = "reader"; screen = "qj"; render(); window.scrollTo({ top: 0 }); break; }
       case "qj-back": { qjAuto(); play("click"); if (qjFrom === "kdo") { screen = "kdo"; render(); window.scrollTo({ top: 0 }); break; } if (qjFrom === "dash") { screen = "dash"; render(); window.scrollTo({ top: 0 }); break; } if (qjFrom === "list") { screen = "kd"; render(); window.scrollTo({ top: 0 }); break; } if (qjFrom === "notes") { screen = "mn"; render(); window.scrollTo({ top: 0 }); break; } const jp = String(qjKey).split(":"); qSurah = parseInt(jp[0], 10) || 1; qJump = parseInt(jp[1], 10) || 1; screen = "qread"; render(); break; }
-      case "kd": if (!tdOK()) break; play("click"); kdw = true; kdwPick(); kdi = null; kdiDraft = null; kdQ = ""; screen = "kd"; render(); window.scrollTo({ top: 0 }); break;
+      case "kd": if (!tdOK()) break; play("click"); kdMk = screen === "maktabah"; kdw = true; kdwPick(); kdi = null; kdiDraft = null; kdQ = ""; screen = "kd"; render(); window.scrollTo({ top: 0 }); break;
       case "kdw-go": play("click"); kdw = false; memFirst = !!(kdwMsg && kdwMsg.first); screen = memFirst ? "mem" : "kdo"; kdoF = null; kdoM = 0; render(); window.scrollTo({ top: 0 }); break;
-      case "kd-back": play("click"); if (kdw) screen = "dash"; else if (kdi !== null) { if (kdiGet()) { kdi = null; kdiDraft = null; screen = "kd"; } else screen = "dash"; } else if (kdiGet()) { kdoF = null; kdoM = 0; screen = "kdo"; } else screen = "dash"; render(); window.scrollTo({ top: 0 }); break;
+      case "kd-back": play("click"); if (kdw) screen = "dash"; else if (kdi !== null) { if (kdiGet()) { kdi = null; kdiDraft = null; screen = "kd"; } else screen = "dash"; } else if (kdiGet()) { kdoF = null; kdoM = 0; screen = "kdo"; } else screen = "dash"; kdNaarMk(); render(); window.scrollTo({ top: 0 }); break;
       case "mn-screen": { if (!tdOK()) break; play("click"); mnQ = ""; screen = "mn"; render(); window.scrollTo({ top: 0 }); break; }
       case "mn-back": play("click"); kdoF = null; kdoM = 0; screen = "kdo"; render(); window.scrollTo({ top: 0 }); break;
       case "mem-open": { if (!tdOK()) break; play("click"); screen = "mem"; render(); window.scrollTo({ top: 0 }); break; }
       case "mem-back": { play("click"); memFirst = false; screen = "kd"; render(); window.scrollTo({ top: 0 }); break; }
       case "kdo-open": { if (!tdOK()) break; play("click"); kdoF = null; kdoM = 0; screen = "kdo"; render(); window.scrollTo({ top: 0 }); break; }
-      case "kdo-back": play("click"); screen = "dash"; render(); window.scrollTo({ top: 0 }); break;
+      case "kdo-back": play("click"); screen = "dash"; kdNaarMk(); render(); window.scrollTo({ top: 0 }); break;
       case "kdo-list": play("click"); screen = "kd"; render(); window.scrollTo({ top: 0 }); break;
       case "kdo-notes": play("click"); screen = "mn"; render(); window.scrollTo({ top: 0 }); break;
       case "kdo-cal": play("click"); screen = "kdc"; render(); window.scrollTo({ top: 0 }); break;
