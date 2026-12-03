@@ -4128,6 +4128,22 @@ html[data-nur-theme="light"] .dash.nd .nd-theme .moon { display: block; }
 .mkb-slide .mk-ar{font-size:1.4rem}
 .mkb-hint{margin:10px 0 0;font-size:.85rem;font-weight:800;color:#16503e;text-align:center}
 @media (prefers-reduced-motion:reduce){.mkb-blad{scroll-behavior:auto}.mkb-bar span{transition:none}}
+/* v573: boek schermvullend lezen (Maktabah) */
+body.mk-lezer-open{overflow:hidden}
+.mkl{position:fixed;inset:0;z-index:3000;background:#f3ecd8;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.mkl-top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#16503e;color:#faf7ee}
+.mkl-x{appearance:none;border:0;background:#0f3b2e;color:#e6cf8f;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.mkl-x:focus-visible,.mkl .mkb-nav button:focus-visible{outline:3px solid #ffd54f;outline-offset:2px}
+.mkl-titel{font-size:1.05rem;font-weight:900;flex:1;min-width:0;text-align:center;padding-right:44px}
+.mkl .mkb-bar{border-radius:0;height:5px}
+.mkl .mkb-blad{flex:1;min-height:0;gap:20px;padding:14px 14px 10px;align-items:stretch}
+.mkl .mkb-slide{max-height:none;min-height:0;height:auto;display:flex;flex-direction:column;padding:26px 20px;border:2px solid #c9a24a;border-radius:20px;background:#fffdf6;box-shadow:inset 0 0 0 6px #fffdf6,inset 0 0 0 7.5px #dcc88f,0 2px 8px rgba(15,59,46,.1)}
+.mkl .mkb-slide>:first-child{margin-top:auto}
+.mkl .mkb-slide>:last-child{margin-bottom:auto}
+.mkl .mkb-slide .mk-ar{font-size:1.65rem;line-height:2.05;margin:12px 0}
+.mkl .mkb-slide .mk-nl{font-size:1.05rem;line-height:1.65}
+.mkl .mkb-voet{margin-top:18px;padding-top:10px;border-top:1px dashed #d9ceb2;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:#8a6d1f}
+.mkl .mkb-nav{padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:#f3ecd8}
 /* v569: donkere achtergrond een tikje smaragd (richting zwart) */
 body.dashfull:has(.dash.nw) { background: #0b1c15; color: #F4EFE6; }
 html[data-nur-theme="light"] body.dashfull:has(.dash.nw) { background: #FAF6EE; color: #1A211E; }
@@ -9816,13 +9832,12 @@ return exports;})();
     const k = MK_BIB.filter(function (b) { return b.klaar; }).length;
     return k + " boek" + (k === 1 ? "" : "en") + " klaar · " + (MK_BIB.length - k) + " binnenkort";
   }
-  function mkBibInner() {
+  function mkLezerHtml() {
     if (mkBoek) {
       const b = MK_BIB.filter(function (x) { return x.id === mkBoek; })[0], st = MK_BIB_TEKST[mkBoek] || { bism: ["", ""], stukken: [], colofoon: ["", ""] };
       if (b) {
         const ss = st.stukken, bm = st.bism, cf = st.colofoon, nn = ss.length;
-        let h = '<button type="button" class="mkb-terug" data-mkterug="1">← Terug naar de boekenplank</button>' +
-          '<div class="mkb-nav"><button type="button" data-mkblad="-1" aria-label="Vorige bladzijde">‹ Vorige</button><span class="mkb-teller" id="mkBladN" aria-live="polite">Titelblad</span><button type="button" data-mkblad="1" aria-label="Volgende bladzijde">Volgende ›</button></div>' +
+        let h = '<div class="mkl-top"><button type="button" class="mkl-x" data-mkterug="1" aria-label="Sluit het boek"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="mkl-titel">' + esc(b.t) + "</span></div>" +
           '<div class="mkb-bar" aria-hidden="true"><span id="mkBladB"></span></div>' +
           '<div class="mkb-blad" id="mkBlad" tabindex="0" role="region" aria-label="Bladzijden van ' + esc(b.t) + '">' +
           '<article class="mkb-slide" aria-label="Titelblad"><p style="font-family:Amiri,serif;font-size:1.5rem;line-height:1.6;text-align:center;color:#16503e;margin:0" lang="ar" dir="rtl">' + esc(bm[0]) + '</p><p style="text-align:center;font-size:.8rem;color:#5d5747;margin:0 0 8px">' + esc(bm[1]) + '</p><p class="mkb-t" style="font-family:Amiri,serif;font-size:1.9rem;line-height:1.4;text-align:center;color:#0f3b2e;margin:6px 0" lang="ar" dir="rtl">' + b.ar + "</p><h3 style=\"margin:2px 0 4px;font-size:1.15rem;font-weight:900;color:#0f3b2e;text-align:center\">" + esc(b.t) + "</h3>" +
@@ -9831,14 +9846,17 @@ return exports;})();
           '<p class="mkb-hint">Veeg naar links om te beginnen →</p></article>';
         ss.forEach(function (p, i) {
           h += '<article class="mkb-slide" aria-label="Stukje ' + (i + 1) + " van " + nn + '"><div class="mk-soort">Stukje ' + (i + 1) + ' <span class="mk-con">Concept</span></div>' +
-            '<div class="mk-ar" lang="ar" dir="rtl">' + esc(p[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(p[1]) + "</div></article>";
+            '<div class="mk-ar" lang="ar" dir="rtl">' + esc(p[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(p[1]) + '</div><div class="mkb-voet">' + esc(b.t) + " · " + (i + 1) + " / " + nn + "</div></article>";
         });
         h += '<article class="mkb-slide" aria-label="Colofoon"><div class="mk-soort">Colofoon <span class="mk-con">Concept</span></div><div class="mk-ar" lang="ar" dir="rtl">' + esc(cf[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(cf[1]) + '</div>' +
           '<p style="margin:12px 0 0;font-size:.82rem;color:#5d5747;border-top:1px dashed #d9ceb2;padding-top:9px"><b>Uitgave:</b> William Cureton (uitgever), Londen, 1843, Society for the Publication of Oriental Texts. Dit is de tweede, korte tekst in dat boek.<br><b>Nagekeken door:</b> <span class="mk-leeg">nog niet</span></p></article>';
-        h += "</div>";
+        h += '</div><div class="mkb-nav"><button type="button" data-mkblad="-1" aria-label="Vorige bladzijde">‹ Vorige</button><span class="mkb-teller" id="mkBladN" aria-live="polite">Titelblad</span><button type="button" data-mkblad="1" aria-label="Volgende bladzijde">Volgende ›</button></div>';
         return h;
       }
     }
+    return "";
+  }
+  function mkBibInner() {
     let h = '<div class="mkb-rek">';
     MK_BIB.forEach(function (b) {
       if (b.klaar) h += '<button type="button" class="mkb-boek" data-boek="' + b.id + '" aria-label="Open ' + esc(b.t) + '">' + mkCover(b) + "<b>" + esc(b.t) + '</b><span class="sub">' + esc(b.s) + "</span></button>";
@@ -9847,6 +9865,24 @@ return exports;})();
     return h + "</div>";
   }
   function mkBibPaneel() { return '<div class="mkb" id="mkBib" hidden>' + mkBibInner() + "</div>"; }
+  /* v573: het boek vult het hele scherm (los van de rest van Maktabah) */
+  function mkLezerSluit() {
+    const el = document.getElementById("mkLezer"); if (el) el.remove();
+    document.body.classList.remove("mk-lezer-open"); mkBoek = null; mkBladUpd = null;
+  }
+  function mkLezerOpen(id) {
+    mkLezerSluit(); mkBoek = id;
+    const el = document.createElement("div"); el.id = "mkLezer"; el.className = "mkl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Boek lezen");
+    el.innerHTML = mkLezerHtml();
+    el.addEventListener("click", function (e) {
+      const bd = e.target.closest && e.target.closest("[data-mkblad]");
+      if (bd) { play("click"); mkBladStap(parseInt(bd.dataset.mkblad, 10)); return; }
+      if (e.target.closest && e.target.closest("[data-mkterug]")) { play("click"); mkLezerSluit(); }
+    });
+    el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); mkLezerSluit(); } });
+    document.body.appendChild(el); document.body.classList.add("mk-lezer-open");
+    mkBladInit(); const x = el.querySelector(".mkl-x"); if (x) x.focus();
+  }
   let mkBladUpd = null;
   function mkBladInit() {
     const bl = document.getElementById("mkBlad"); mkBladUpd = null; if (!bl) return;
@@ -9870,7 +9906,7 @@ return exports;})();
     const stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
     bl.scrollBy({ left: d * stap, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
-  function mkBibToon() { const el = document.getElementById("mkBib"); if (el) el.innerHTML = mkBibInner(); mkBladInit(); }
+  function mkBibToon() { const el = document.getElementById("mkBib"); if (el) el.innerHTML = mkBibInner(); }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
@@ -9924,7 +9960,7 @@ return exports;})();
       b.hidden = !ok; if (ok) on++;
     });
     const nEl = document.getElementById("mkN");
-    if (nEl) nEl.textContent = mkTab === "home" ? "" : mkTab === "bib" ? (mkBoek ? "" : mkBibTel()) : mkTab === "had" ? on + " onderwerp" + (on === 1 ? "" : "en") + (q ? " gevonden" : "") : n + " kaartje" + (n === 1 ? "" : "s") + (q ? " gevonden" : "");
+    if (nEl) nEl.textContent = mkTab === "home" ? "" : mkTab === "bib" ? mkBibTel() : mkTab === "had" ? on + " onderwerp" + (on === 1 ? "" : "en") + (q ? " gevonden" : "") : n + " kaartje" + (n === 1 ? "" : "s") + (q ? " gevonden" : "");
   }
   function afterMaktabahRender() {
     const inp = document.getElementById("mkIn");
@@ -9978,11 +10014,7 @@ return exports;})();
     /* v570: voorpagina en boekenplank */
     function mkBoekKlik(e) {
       const bk = e.target.closest && e.target.closest("[data-boek]");
-      if (bk) { play("click"); mkBoek = bk.dataset.boek; mkBibToon(); mkGo("bib", true); window.scrollTo({ top: 0 }); return; }
-      const bd = e.target.closest && e.target.closest("[data-mkblad]");
-      if (bd) { play("click"); mkBladStap(parseInt(bd.dataset.mkblad, 10)); return; }
-      const tr = e.target.closest && e.target.closest("[data-mkterug]");
-      if (tr) { play("click"); mkBoek = null; mkBibToon(); mkFilter(); window.scrollTo({ top: 0 }); }
+      if (bk) { play("click"); mkLezerOpen(bk.dataset.boek); }
     }
     const homeP = document.getElementById("mkHome"), bibP = document.getElementById("mkBib");
     if (homeP) homeP.addEventListener("click", function (e) {
@@ -9991,7 +10023,7 @@ return exports;})();
       mkBoekKlik(e);
     });
     if (bibP) bibP.addEventListener("click", mkBoekKlik);
-    mkBladInit();
+    mkLezerSluit();
     mkFilter();
   }
 
