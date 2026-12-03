@@ -4077,6 +4077,7 @@ html[data-nur-theme="light"] .dash.nd .nd-theme .moon { display: block; }
 .dash.nd .nd-mkbtn { appearance: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
 .dash.nd .nd-mkbtn:active { transform: scale(.99); }
 .dash.nd .nd-mkt { font-family: var(--f-d); font-size: 21px; font-weight: 600; line-height: 1.1; margin: 6px 0 8px; color: var(--text); display: block; }
+.dash.nd .nd-mka { display: block; font-family: var(--f-ar); font-size: 25px; line-height: 1.7; text-align: center; color: var(--gold-text); font-weight: 400; margin: 0 0 6px; padding: 4px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .dash.nd .nd-mkbtn .nd-mkphoto { display: block; margin-bottom: -13px; overflow: hidden; border-radius: 0 0 17px 17px; }
 .dash.nd .nd-mkbtn .nd-mkphoto::after { border-radius: 0 0 17px 17px; }
 .dash.nd .nd-link { appearance: none; margin-top: auto; background: none; border: 0; cursor: pointer; color: var(--gold-text); font-weight: 700; font-size: 12.5px; text-align: left; padding: 4px 0 0; }
@@ -9686,7 +9687,7 @@ return exports;})();
     h += ndPrayersHtml();
     }
     h += '<div class="nd-row2"><section class="nd-tile nd-quran" aria-labelledby="ndQT"><span class="nd-eye">Al-Qur’an</span><h3 id="ndQT" lang="ar" dir="rtl">الْقُرْآنُ الْكَرِيمُ</h3><span class="nd-lbl">' + (hasQ ? T("nd.q.more") : T("qt.first")) + '</span><span class="nd-ref">' + (hasQ ? esc(T("dv.surah") + " " + Q_TR[sn - 1] + " • " + sn + ":" + an) : "&nbsp;") + '</span><button type="button" class="nd-btn sm" data-act="quran">' + T("nd.q.open") + "</button></section>" +
-      '<button type="button" class="nd-tile nd-small nd-mkbtn" data-act="nd-mk" aria-label="' + T("nd.mk") + ' - ' + T("nd.mk.open") + '"><span class="nd-mkt" aria-hidden="true">' + T("nd.mk") + '</span><span class="nd-photo nd-mkphoto" aria-hidden="true"><img src="maktabah/tegel.webp?v=2" alt="" width="700" height="869" loading="lazy"></span></button></div>';
+      '<button type="button" class="nd-tile nd-small nd-mkbtn" data-act="nd-mk" aria-label="' + T("nd.mk") + ' - ' + T("nd.mk.open") + '"><span class="nd-mkt" aria-hidden="true">' + T("nd.mk") + '</span><span class="nd-mka" lang="ar" dir="rtl" aria-hidden="true">المكتبة</span><span class="nd-photo nd-mkphoto" aria-hidden="true"><img src="maktabah/tegel.webp?v=2" alt="" width="700" height="869" loading="lazy"></span></button></div>';
     h += '<button type="button" class="nd-tile nd-play" data-act="play" aria-label="' + T("dash.play.aria") + '"><span aria-hidden="true">' + dIc("pad", "#E2BE5B", 28) + "</span><span><b>NurPlay</b><small>" + T("dash.play.sub") + '</small></span><span class="nd-chev" aria-hidden="true">›</span></button>';
     h += ndNavHtml();
     return '<section class="dash nd' + (NW ? " nw" : "") + (NW && mkOwner() ? " gd" : "") + '">' + h + "</section>"; /* v515: gouden stijl nacht, eerst alleen beheerder */
