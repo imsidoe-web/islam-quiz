@@ -3542,7 +3542,7 @@ body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov
 /* v620: foto en datum bovenaan het Maktabah-overzicht (zoals Tadabbur, in Maktabah-kleuren) */
 .mk-hero[hidden]{display:none}
 .mk-hkaart{border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(58,46,31,.16)}
-.mk-hkaart img{display:block;width:100%;height:auto;aspect-ratio:1100/1514;object-fit:cover}
+.mk-hkaart img{display:block;width:100%;height:auto;aspect-ratio:1100/757;object-fit:cover}
 .mk-hkaart .kdo-date{justify-content:center;border-radius:0;background:#3a2e1f;border-bottom:3px solid #c9a24a;text-align:center;padding:14px}
 .mk-hero .kdo-hn{margin:8px 6px 0;line-height:1.5;color:var(--muted,#4d5f55)}
 @media (prefers-color-scheme:dark){.mk-hero .kdo-hn{color:#cdbd97}}
@@ -10552,7 +10552,7 @@ return exports;})();
     if (mkw) return viewMkw();
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
     let h = mkHead("");
-    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/overzicht.webp" alt="" width="1100" height="1514">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
+    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/overzicht.webp?v=2" alt="" width="1100" height="757">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
       '<input id="mkIn" type="search" placeholder="Zoek een term, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
       '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Overzicht") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
