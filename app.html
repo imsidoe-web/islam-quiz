@@ -3516,7 +3516,7 @@ body.kosmos .rad-inv-ban { background: rgba(8,12,40,.95); border-color: #3fe6d0;
 .mk-balk u{text-decoration:none;color:#e6cf8f}
 @media (prefers-reduced-motion:reduce){.mk-badge i{animation:none}}
 /* v617: Maktabah-welkomscherm */
-body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov){background:#f9f7f1}
+body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov){background:#faf6ee}
 .mkw-head{position:relative;margin:0 -12px;padding:8px 62px 14px;text-align:center;border-bottom:1px solid rgba(154,118,38,.25)}
 .mkw-head .mkw-back{position:absolute;left:12px;top:22px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#f3eee0;border:1px solid #ddd0ac;color:var(--text,#1b4332)}
 .mkw-head h1{margin:0;color:var(--text,#1b4332)}
@@ -3561,7 +3561,7 @@ body.mk-typing .mkw-head,body.mk-typing .mk-hero{display:none}
 .mk-hero .mkv-kn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:#3a2e1f;color:#f7e7b4;font:inherit;font-size:1rem;font-weight:900;cursor:pointer}
 .mk-hero .mkv-ander{appearance:none;display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:transparent;color:#6b5a30;font:inherit;font-size:.9rem;font-weight:800;text-decoration:underline;cursor:pointer}
 @media (prefers-color-scheme:dark){.mk-hero .mkv-kop{color:#f3dfa2}.mk-hero .mkv-kn{background:#c9a24a;color:#1b2a1f}}
-.mk-nieuws{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:stretch;background:#2b2116;border-top:3px solid #c9a24a;padding-bottom:env(safe-area-inset-bottom,0px)}
+.mk-nieuws{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:stretch;background:#0f3b2e;border-top:2px solid #c9a24a;padding-bottom:env(safe-area-inset-bottom,0px)}
 .mk-nieuws>b{flex:none;display:flex;align-items:center;padding:0 12px;background:#c9a24a;color:#1b1408;font-size:.82rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;z-index:1}
 .mk-loop{appearance:none;flex:1;min-width:0;overflow:hidden;border:0;background:transparent;padding:0;min-height:48px;color:#fbf3dc;font:inherit;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
 .mk-band{display:inline-flex;white-space:nowrap;animation:mkLoop 40s linear infinite}
@@ -3572,6 +3572,36 @@ body.mk-typing .mkw-head,body.mk-typing .mk-hero{display:none}
 @keyframes mkLoop{to{transform:translateX(-50%)}}
 body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 @media (prefers-reduced-motion:reduce){.mk-band{animation:none;white-space:normal;display:block;padding:6px 0}.mk-band span{display:block;font-size:.82rem}.mk-band span+span{display:none}.mk-loop{max-height:96px;overflow-y:auto}}
+/* v622: strakke, lichte bibliotheekstijl (crème, smaragd, fijn goud) */
+.mk.mk-ov{gap:18px;padding-top:20px}
+.mk.mk-ov .mk-hkaart{border:1px solid rgba(196,160,84,.55);box-shadow:0 14px 34px rgba(16,62,48,.12)}
+.mk.mk-ov .mk-hkaart .kdo-date{background:linear-gradient(135deg,#0f3b2e,#17533f);border-bottom:2px solid #c9a24a;padding:18px 16px}
+.mk.mk-ov .kdo-date b{font-weight:800;letter-spacing:.01em}
+.mk.mk-ov .kdo-date span,.mk.mk-ov .kdo-moon{color:#e8cf8a}
+.mk.mk-ov .mk-hero .mkv{margin:30px 0 0}
+.mk.mk-ov .mk-hero .mkv-kop{font-weight:800;font-size:1.35rem;letter-spacing:-.01em;margin-bottom:14px}
+.mk.mk-ov .mk-hero .mkv-kaart{background:#fffdf8;border:1px solid rgba(196,160,84,.5);border-radius:26px;padding:28px 24px 16px;box-shadow:0 14px 34px rgba(16,62,48,.1)}
+.mk.mk-ov .mk-hero .mkv-ar{color:#0f3b2e}
+.mk.mk-ov .mk-hero .mkv-nm{color:#0f3b2e;font-weight:800;margin-top:8px}
+.mk.mk-ov .mk-hero .mkv-au{color:#8a6a1f;margin:6px 0 20px;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.mk.mk-ov .mk-hero .mkv-bar{height:4px;background:#eee4cc}
+.mk.mk-ov .mk-hero .mkv-bar span{background:#c9a24a}
+.mk.mk-ov .mk-hero .mkv-st{color:#5c6b63;margin:12px 0 18px}
+.mk.mk-ov .mk-hero .mkv-kn{background:linear-gradient(135deg,#0f3b2e,#17533f);color:#fbf3dc;border:1px solid #c9a24a;min-height:56px;letter-spacing:.04em;font-weight:800;box-shadow:0 8px 18px rgba(15,59,46,.22)}
+.mk.mk-ov .mk-hero .mkv-ander{color:#17533f;margin-top:8px;text-underline-offset:4px}
+.mk.mk-ov .mk-zk{background:#fffdf8;border:1px solid rgba(196,160,84,.65);border-radius:18px;padding:8px 18px;gap:12px;box-shadow:0 8px 22px rgba(16,62,48,.07)}
+.mk.mk-ov .mk-zk input{font-weight:600}
+.mk.mk-ov .mk-tabs{flex-wrap:wrap;justify-content:center;overflow:visible;gap:10px;padding:0;-webkit-mask-image:none;mask-image:none}
+.mk.mk-ov .mk-tab{min-height:44px;padding:0 20px;font-size:.88rem;font-weight:800;background:#fffdf8;color:#0f3b2e;border:1px solid rgba(196,160,84,.65)}
+.mk.mk-ov .mk-tab[aria-pressed=true]{background:linear-gradient(135deg,#ead28c,#c9a24a);border-color:#b8903a;color:#10291f;box-shadow:0 6px 14px rgba(184,144,58,.3)}
+.mk.mk-ov .mkh-tegels{gap:16px}
+.mk.mk-ov .mkh-tegel{background:#fffdf8;border:1px solid rgba(196,160,84,.5);border-radius:24px;padding:22px 20px;gap:18px;box-shadow:0 10px 26px rgba(16,62,48,.08)}
+.mk.mk-ov .mkh-tegel .mkh-ic{background:linear-gradient(135deg,#0f3b2e,#17533f);border:1px solid #c9a24a;color:#e8cf8a}
+.mk.mk-ov .mkh-tx b{font-weight:800;color:#0f3b2e}
+.mk.mk-ov .mkh-tx span{margin-top:4px;line-height:1.5;color:#5c6b63}
+.mk.mk-ov .mkh-pijl{color:#b8903a}
+.mk.mk-ov .mkh-plank{background:#fffdf8;color:#2a2a24;border:1px solid rgba(196,160,84,.5);border-radius:24px;padding:20px 18px;box-shadow:0 10px 26px rgba(16,62,48,.08)}
+.mk.mk-ov .mkh-plank h3{color:#0f3b2e;font-weight:800;margin-bottom:12px}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
