@@ -4144,6 +4144,7 @@ body.mk-lezer-open{overflow:hidden}
 .mkl .mkb-slide .mk-nl{font-size:1.05rem;line-height:1.65}
 .mkl .mkb-voet{margin-top:18px;padding-top:10px;border-top:1px dashed #d9ceb2;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:#8a6d1f}
 .mkl .mkb-nav{padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:#f3ecd8}
+.mk-uitleg{font-style:italic;color:#5d5747}
 /* v569: donkere achtergrond een tikje smaragd (richting zwart) */
 body.dashfull:has(.dash.nw) { background: #0b1c15; color: #F4EFE6; }
 html[data-nur-theme="light"] body.dashfull:has(.dash.nw) { background: #FAF6EE; color: #1A211E; }
@@ -9832,6 +9833,7 @@ return exports;})();
     const k = MK_BIB.filter(function (b) { return b.klaar; }).length;
     return k + " boek" + (k === 1 ? "" : "en") + " klaar · " + (MK_BIB.length - k) + " binnenkort";
   }
+  function mkNlUitleg(t) { return t.replace(/\((?!s\.a\.w\.\))([^)]*)\)/g, '<em class="mk-uitleg">($1)</em>'); }
   function mkLezerHtml() {
     if (mkBoek) {
       const b = MK_BIB.filter(function (x) { return x.id === mkBoek; })[0], st = MK_BIB_TEKST[mkBoek] || { bism: ["", ""], stukken: [], colofoon: ["", ""] };
@@ -9846,7 +9848,7 @@ return exports;})();
           '<p class="mkb-hint">Veeg naar links om te beginnen →</p></article>';
         ss.forEach(function (p, i) {
           h += '<article class="mkb-slide" aria-label="Stukje ' + (i + 1) + " van " + nn + '"><div class="mk-soort">Stukje ' + (i + 1) + ' <span class="mk-con">Concept</span></div>' +
-            '<div class="mk-ar" lang="ar" dir="rtl">' + esc(p[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(p[1]) + '</div><div class="mkb-voet">' + esc(b.t) + " · " + (i + 1) + " / " + nn + "</div></article>";
+            '<div class="mk-ar" lang="ar" dir="rtl">' + esc(p[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + mkNlUitleg(esc(p[1])) + '</div><div class="mkb-voet">' + esc(b.t) + " · " + (i + 1) + " / " + nn + "</div></article>";
         });
         h += '<article class="mkb-slide" aria-label="Colofoon"><div class="mk-soort">Colofoon <span class="mk-con">Concept</span></div><div class="mk-ar" lang="ar" dir="rtl">' + esc(cf[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(cf[1]) + '</div>' +
           '<p style="margin:12px 0 0;font-size:.82rem;color:#5d5747;border-top:1px dashed #d9ceb2;padding-top:9px"><b>Uitgave:</b> William Cureton (uitgever), Londen, 1843, Society for the Publication of Oriental Texts. Dit is de tweede, korte tekst in dat boek.<br><b>Nagekeken door:</b> <span class="mk-leeg">nog niet</span></p></article>';
