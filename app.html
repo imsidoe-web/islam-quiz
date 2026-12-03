@@ -3736,6 +3736,10 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .dialog-wrap.mk-af .btn.ghost{background:#182a23;color:#f0d999}
 .dialog-wrap.mk-af .btn.gold{background:#c9a24a;color:#10291f}
 }
+/* v639: sierschrift-label, kaft "in voorbereiding" en nachtstand van de leesbladzijde */
+.mk-hkaart{position:relative}
+.mk-foto-noot{position:absolute;top:8px;left:8px;z-index:2;max-width:calc(100% - 16px);padding:3px 10px;border-radius:999px;background:rgba(11,30,23,.82);color:#f7edd0;font-size:.68rem;font-weight:800;line-height:1.5}
+.mkk.soon .mkk-l,.mkh-rij .mkk.soon .mkk-l{left:9%;width:59%;top:82%;white-space:normal;font-size:7.2cqw;line-height:1.15;padding:3px 0;border-radius:8px;border:1px solid rgba(236,208,138,.75);background:rgba(11,30,23,.88);color:#f7e3ab}
 /* v637: op heel smalle telefoons niet over het pijltje heen */
 @media (max-width:360px){.mk-ov,.mkw-head{min-width:0}.mkw-head h1 .mkw-titel{font-size:1.5rem;padding:0 50px}.mkw-head h1 .mkw-lat{padding:0 50px;font-size:.6rem;letter-spacing:.06em}}
 /* v636: stand van de inhoud */
@@ -4640,6 +4644,34 @@ html[data-nur-theme="light"] .dash.nd.nw .nd-nav { box-shadow: 0 -6px 16px rgba(
 .dash.nw .nw-halimg { height: 92px; object-position: 50% 33.2%; }
 .dash.nd.nw .nd-row2 { align-items: stretch; }
 @media (prefers-reduced-motion: reduce) { .dash.nw .nw-tr, .dash.nw .nw-vp { transition: none; } }
+/* v639: nachtstand leesbladzijde (moet na de dagregels staan) */
+@media (prefers-color-scheme:dark){
+.mkl,.mkl .mkl-top,.mkl .mkb-nav{background:#0e1815;color:#e9e4d4}
+.mkl .mkl-top{border-bottom-color:#24392f}
+.mkl .mkl-titel{color:#f0d999}
+.mkl .mkl-x,.mkl .mkl-w,.mkl .mkl-v{background:#182a23;color:#f0d999;border-color:rgba(201,162,74,.45)}
+.mkl .mkl-v.aan{background:#c9a24a;color:#10291f}
+.mkl .mkb-bar{background:#24392f}
+.mkl .mkb-slide{background:#14221d;color:#e9e4d4}
+.mkl .mkb-slide .mk-ar{color:#f1ead7}
+.mkl .mkb-slide .mk-nl{color:#e2ded0;border-top-color:#2f463b}
+.mkl .mkb-slide .mk-nl-kop,.mkl .mkb-slide .mkb-kop,.mkl .mkb-voet,.mkl .mkb-slide .mk-soort{color:#d9bd72}
+.mkl .mkb-voet{border-top-color:#2f463b}
+.mkl .mkb-slide [style*="color:"]{color:#cfd8cf!important}
+.mkl .mkb-slide .mkb-t[style],.mkl .mkb-slide h3[style]{color:#f0d999!important}
+.mkl .mkb-hint{color:#f0d999}
+.mkl .mk-con{background:#33301d;color:#ecd08a}
+.mkl .mk-leeg{color:#a9b8ae}
+.mkl .mk-waar{background:#25291a;color:#ece4c8;border-color:#8f773a}
+.mkl .mk-waar b{color:#f0d999}
+.mkl .mkl-acties button,.mks-balk button,.mkl .mkb-nav button,.mkl .mkb-nav .mkb-teller{background:#182a23;color:#f4efe2;border-color:rgba(201,162,74,.55)}
+.mkl .mkl-acties button[aria-pressed=true]{background:#c9a24a;color:#10291f}
+.mkl .mks-balk p{color:#f0d999}
+.mkzb mark,.mkl mark{background:#6a5a22;color:#fff3c8}
+.mkl mark.mks{background:rgba(96,170,124,.34);color:inherit}
+.mkl mark.mks-eerste{background:rgba(201,162,74,.55)}
+.mkl .mkb-slide{scrollbar-color:#8f773a transparent}
+}
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
@@ -10283,11 +10315,11 @@ return exports;})();
     l.forEach(function (h, j) { h.tot = j + 1 < l.length ? l[j + 1].van - 1 : st.stukken.length; });
     return l;
   }
-  const MK_LEGENDA = '<p class="mk-legenda"><span class="mk-con">Concept</span> de tekst staat er, maar is nog niet nagekeken. <span class="mk-vb">In voorbereiding</span> er staat nog geen tekst (op de kaft: Binnenkort).</p>';
+  const MK_LEGENDA = '<p class="mk-legenda"><span class="mk-con">Concept</span> de tekst staat er, maar is nog niet nagekeken. <span class="mk-vb">In voorbereiding</span> er staat nog geen tekst.</p>';
   function mkInhoudHtml() {
     let h = '<section class="mk-stand" aria-labelledby="mkStT"><h3 id="mkStT">Inhoud en stand</h3>' + MK_LEGENDA;
     MK_BIB.forEach(function (b) {
-      if (!b.klaar) { h += '<div class="mk-vak mk-vak-uit"><div class="mk-vak-kop"><b>' + esc(b.t) + "</b>" + mkChip(b) + "</div><small>" + esc(b.s) + " · nog geen tekst in de app</small></div>"; return; }
+      if (!b.klaar) { h += '<div class="mk-vak mk-vak-uit"><div class="mk-vak-kop"><b>' + esc(b.t) + "</b>" + mkChip(b) + "</div><small>" + esc(b.s) + " · nog geen tekst in de app, nog niets gecontroleerd</small></div>"; return; }
       const hs = mkHoofdstukken(b.id);
       h += '<details class="mk-vak"><summary><span class="mk-vak-kop"><b>' + esc(b.t) + "</b>" + mkChip(b) + "</span><small>" + MK_BIB_TEKST[b.id].stukken.length + " stukjes · bekijk de inhoud</small></summary><ul>" +
         hs.map(function (x) { return '<li><button type="button" data-mkhfst="' + b.id + '" data-i="' + x.van + '"><span>' + esc(x.t) + "</span><small>Stukje " + x.van + " t/m " + x.tot + "</small></button></li>"; }).join("") +
@@ -10298,7 +10330,7 @@ return exports;})();
   /* alleen titels uit de onderwerpenlijst; hadith komen pas erbij als de verwijzingen zijn nagezocht en bekeken */
   const MK_OND_LATER = ["Reinheid (Tahara)", "Ghusl", "Tayammum", "Adhaan en Iqamah", "Vrijdaggebed (Jumu’ah)", "Ramadan en vasten", "Zakah", "Hajj en Umrah", "Eerlijkheid (Sidq)", "Goed karakter (Akhlaq)", "Familiebanden en buren", "Kennis zoeken", "De Qur’an lezen en leren", "Dhikr en Du’a", "Dankbaarheid (Shukr)", "Barmhartigheid", "Iman en Ihsan", "De dood en Jannah"];
   function mkOndLaterHtml() {
-    return '<details class="mk-vak" id="mkOndLater"><summary><span class="mk-vak-kop"><b>Meer onderwerpen (' + MK_OND_LATER.length + ')</b><span class="mk-vb">In voorbereiding</span></span><small>Nog zonder hadith</small></summary><ul>' +
+    return '<details class="mk-vak" id="mkOndLater"><summary><span class="mk-vak-kop"><b>Meer onderwerpen (' + MK_OND_LATER.length + ')</b><span class="mk-vb">In voorbereiding</span></span><small>Nog zonder hadith. De titels zijn nog niet gecontroleerd.</small></summary><ul>' +
       MK_OND_LATER.map(function (t) { return '<li class="mk-wacht" data-k="' + esc(mkNorm(t)) + '"><span>' + t + "</span></li>"; }).join("") + "</ul></details>";
   }
   function mkEncLaterHtml() {
@@ -10311,7 +10343,7 @@ return exports;})();
       "</li><li><b>Hadith:</b> " + MK_OND.length + " onderwerpen met hadith, " + MK_OND_LATER.length + " in voorbereiding</li><li><b>Artikelen:</b> " + MK_CARDS.length + " kaartjes, meer in voorbereiding</li><li><b>Nagekeken door een geleerde:</b> " + (na ? na + " onderdelen" : "nog niets") + "</li></ul></details>";
   }
   function mkCover(b) {
-    return '<span class="mkk' + (b.klaar ? "" : " soon") + '"><img class="mkk-img" src="/maktabah/boek.webp" alt="" width="760" height="1281" loading="lazy"><span class="mkk-t" lang="ar" dir="rtl">' + b.ar.split(" ").map(esc).join("<br>") + '</span><span class="mkk-l"' + mkLF(b) + '>' + (b.klaar ? esc(b.kort || b.t) : "Binnenkort") + "</span></span>";
+    return '<span class="mkk' + (b.klaar ? "" : " soon") + '"><img class="mkk-img" src="/maktabah/boek.webp" alt="" width="760" height="1281" loading="lazy"><span class="mkk-t" lang="ar" dir="rtl">' + b.ar.split(" ").map(esc).join("<br>") + '</span><span class="mkk-l"' + mkLF(b) + '>' + (b.klaar ? esc(b.kort || b.t) : "In<br>voorbereiding") + "</span></span>";
   }
   function mkBibTel() {
     const k = MK_BIB.filter(function (b) { return b.klaar; }).length;
@@ -10549,7 +10581,7 @@ return exports;})();
       h += '<div class="mkm-item"><button type="button" class="mkm-open" data-mknotitie="' + esc(n.id) + '"><small>' + esc(bij) + " · " + esc(n.d || "") + "</small>" + (n.t ? "<b>" + esc(n.t) + "</b>" : "") + "<span>" + esc(mkKort(n.x, 110)) + "</span></button></div>";
     });
     h += meer("n", mkAllesN, ns.length);
-    return h + '<p class="mkm-lok" role="note">Alles staat alleen op dit toestel. <button type="button" class="mkd-naar" data-mkdnaar="1">Maak een back-up</button></p>';
+    return h + '<p class="mkm-lok" role="note">Je studiereeks, bladzijden, markeringen en notities staan alleen op dit toestel. <button type="button" class="mkd-naar" data-mkdnaar="1">Maak een back-up</button></p>';
   }
   function mkMijnToon() { const el = document.getElementById("mkMijn"); if (el) el.innerHTML = mkMijnInhoud(); mkDataBericht = ""; mkdToon(); }
   function mkTweeKeer(kn, tekst) {
@@ -10585,14 +10617,19 @@ return exports;})();
     });
     return mkZkIdx;
   }
+  /* v639: verwante zoekwoorden (alleen woorden, geen teksten). Zoek je links, dan telt rechts ook mee. */
+  const MK_VERWANT = Object.assign(Object.create(null), { gebed: ["salah"], gebeden: ["salah"], salah: ["gebed"], salaat: ["salah", "gebed"], salat: ["salah", "gebed"], wassing: ["wudhu", "ghusl"], wudu: ["wudhu"], woedoe: ["wudhu"], oproep: ["adhaan"], adhaan: ["oproep"], adhan: ["adhaan", "oproep"], vasten: ["sawm"], sawm: ["vasten"], aalmoes: ["zakah"], zakah: ["aalmoes"], zakat: ["zakah", "aalmoes"], bedevaart: ["hajj"], hajj: ["bedevaart"], hadj: ["hajj", "bedevaart"], intentie: ["niyyah"], bedoeling: ["niyyah"], niyyah: ["intentie"], reiniging: ["tahara"], reinheid: ["tahara", "reiniging"], tahara: ["reiniging", "reinheid"], paradijs: ["jannah"], jannah: ["paradijs"], geduld: ["sabr"], sabr: ["geduld"], sujud: ["neerknieling"], neerknieling: ["sujud"], buiging: ["ruku"], ruku: ["buiging"] });
+  function mkVormen(w) { return [w].concat(MK_VERWANT[w] || []); }
+  function mkPast(hooi, woorden) { return woorden.every(function (w) { return mkVormen(w).some(function (v) { return String(hooi).indexOf(v) !== -1; }); }); }
+  function mkOokOp(q) { const l = []; mkNorm(q.trim()).split(/\s+/).forEach(function (w) { (MK_VERWANT[w] || []).forEach(function (v) { if (l.indexOf(v) < 0) l.push(v); }); }); return l; }
   function mkZkVraag(q) {
     const ar = /[؀-ۿ]/.test(q), fn = ar ? mkNormAr : mkNorm;
     const w = fn(String(q).trim()).split(/\s+/).filter(Boolean);
-    return w.join("").length >= (ar ? 2 : 3) ? { ar: ar, fn: fn, w: w } : null;
+    return w.join("").length >= (ar ? 2 : 3) ? { ar: ar, fn: fn, w: w, alle: ar ? w : w.reduce(function (l, x) { return l.concat(mkVormen(x)); }, []) } : null;
   }
   function mkZkFragment(x, v) {
     let eerst = -1, len = 0;
-    v.w.forEach(function (w) { const k = x.n.indexOf(w); if (k >= 0 && (eerst < 0 || k < eerst)) { eerst = k; len = w.length; } });
+    v.alle.forEach(function (w) { const k = x.n.indexOf(w); if (k >= 0 && (eerst < 0 || k < eerst)) { eerst = k; len = w.length; } });
     const a = x.m[eerst], z = x.m[eerst + len - 1] + 1, t = x.t;
     let van = Math.max(0, a - 50), tot = Math.min(t.length, z + 70);
     if (van > 0) { const s = t.indexOf(" ", van); if (s >= 0 && s < a) van = s + 1; }
@@ -10604,7 +10641,7 @@ return exports;})();
     const el = document.getElementById("mkZkBoek"); if (!el) return -1;
     const v = (mkTab === "alle" || mkTab === "bib") ? mkZkVraag(mkQ) : null;
     if (!v) { el.hidden = true; el.innerHTML = ""; return -1; }
-    const raak = mkZkIndex().filter(function (r) { const x = v.ar ? r.ar : r.nl; return v.w.every(function (w) { return x.n.indexOf(w) !== -1; }); });
+    const raak = mkZkIndex().filter(function (r) { const x = v.ar ? r.ar : r.nl; return v.ar ? v.w.every(function (w) { return x.n.indexOf(w) !== -1; }) : mkPast(x.n, v.w); });
     let h = "<h3>In de boeken</h3>";
     if (!raak.length) h += '<p class="mkzb-leeg">Niet gevonden in de boekteksten. Probeer een ander woord, in het Nederlands of Arabisch.</p>';
     MK_BIB.forEach(function (b) {
@@ -10629,7 +10666,7 @@ return exports;})();
     let eerste = null;
     knopen.forEach(function (node) {
       const x = mkZkMaak(node.nodeValue, v.fn), stuk = [];
-      v.w.forEach(function (w) { let p = x.n.indexOf(w); while (p >= 0) { let z = x.m[p + w.length - 1] + 1; while (z < x.t.length && /[ً-ٰٟ]/.test(x.t[z])) z++; stuk.push([x.m[p], z]); p = x.n.indexOf(w, p + w.length); } });
+      v.alle.forEach(function (w) { let p = x.n.indexOf(w); while (p >= 0) { let z = x.m[p + w.length - 1] + 1; while (z < x.t.length && /[ً-ٰٟ]/.test(x.t[z])) z++; stuk.push([x.m[p], z]); p = x.n.indexOf(w, p + w.length); } });
       if (!stuk.length) return;
       stuk.sort(function (a, b) { return a[0] - b[0]; });
       const f = document.createDocumentFragment(); let tot = 0;
@@ -10961,7 +10998,7 @@ return exports;})();
       '<ul class="mkr-rij" aria-label="Mijlpalen">' + MK_MIJL.map(function (m) {
         const st = r.nu >= m ? "aan" : r.best >= m ? "eens" : "";
         return '<li class="' + st + '"><span aria-hidden="true">' + m + '</span><span class="sr-only">' + m + " " + dag(m) + ": " + (st === "aan" ? "behaald" : st ? "eerder behaald" : "nog niet behaald") + "</span></li>";
-      }).join("") + "</ul>" + '<p class="mkr-uitleg">' + uitleg + '</p><p class="mkr-lok" role="note">Je reeks staat alleen op dit toestel.</p>';
+      }).join("") + "</ul>" + '<p class="mkr-uitleg">' + uitleg + '</p>';
   }
   function mkReeksToon() { const el = document.getElementById("mkReeks"); if (el) el.innerHTML = mkReeksInhoud(); mkdToon(); }
   function mkInBeeld(q) {
@@ -11252,7 +11289,7 @@ return exports;})();
     if (mkw) return viewMkw();
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
     let h = mkHead("");
-    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/overzicht.webp?v=2" alt="" width="1100" height="757">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek in de Maktabah</span>' +
+    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><span class="mk-foto-noot">Sfeerbeeld · sierschrift niet gecontroleerd</span><img src="maktabah/overzicht.webp?v=2" alt="" width="1100" height="757">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek in de Maktabah</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
       '<input id="mkIn" type="search" placeholder="Zoek in boeken en uitleg, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
       '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Overzicht") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
@@ -11286,7 +11323,7 @@ return exports;})();
   function mkZkOnderwerpen() {
     const el = document.getElementById("mkZkHad"); if (!el) return 0;
     const q = mkNorm(mkQ.trim());
-    const l = mkTab === "alle" && q.length >= 3 ? MK_OND.filter(function (o) { const k = mkNorm(o.t + " " + o.k); return q.split(/\s+/).every(function (w) { return k.indexOf(w) !== -1; }); }) : [];
+    const l = mkTab === "alle" && q.length >= 3 ? MK_OND.filter(function (o) { const k = mkNorm(o.t + " " + o.k); return mkPast(k, q.split(/\s+/)); }) : [];
     el.hidden = !l.length;
     el.innerHTML = l.length ? "<h3>Bij Hadith</h3>" + l.map(function (o) { return '<div class="mkm-item"><button type="button" class="mkm-open" data-mkond="' + o.id + '"><small>Hadith-onderwerp</small><b>' + o.t + "</b></button></div>"; }).join("") : "";
     return l.length;
@@ -11297,7 +11334,7 @@ return exports;})();
     const hr = document.getElementById("mkHero"); if (hr) hr.hidden = mkTab !== "home";
     const q = mkNorm(mkQ.trim()); let n = 0;
     document.querySelectorAll(".mk-card").forEach(function (el) {
-      const ok = (mkTab === "alle" || el.dataset.s === mkTab) && (!q || q.split(/\s+/).every(function (w) { return el.dataset.k.indexOf(w) !== -1; }));
+      const ok = (mkTab === "alle" || el.dataset.s === mkTab) && (!q || mkPast(el.dataset.k, q.split(/\s+/)));
       el.hidden = !ok; if (ok) n++;
     });
     const nb = mkZkBoeken(), nh = mkZkOnderwerpen();
@@ -11309,16 +11346,17 @@ return exports;})();
     const bp = document.getElementById("mkBib"); if (bp) bp.hidden = mkTab !== "bib";
     let on = 0;
     document.querySelectorAll("#mkOnd button").forEach(function (b) {
-      const ok = !q || q.split(/\s+/).every(function (w) { return b.dataset.k.indexOf(w) !== -1; });
+      const ok = !q || mkPast(b.dataset.k, q.split(/\s+/));
       b.hidden = !ok; if (ok) on++;
     });
     const el = document.getElementById("mkEncLater"); if (el) el.hidden = !(mkTab === "enc" && !q);
     let later = 0;
-    document.querySelectorAll("#mkOndLater li").forEach(function (li) { const ok = !q || q.split(/\s+/).every(function (w) { return li.dataset.k.indexOf(w) !== -1; }); li.hidden = !ok; if (ok && q) later++; });
+    document.querySelectorAll("#mkOndLater li").forEach(function (li) { const ok = !q || mkPast(li.dataset.k, q.split(/\s+/)); li.hidden = !ok; if (ok && q) later++; });
     const ol = document.getElementById("mkOndLater"); if (ol) { ol.hidden = !!q && !later; if (q && later) ol.open = true; else if (ol.dataset.zoek) ol.open = false; ol.dataset.zoek = q && later ? "1" : ""; }
     const nEl = document.getElementById("mkN");
     if (nEl) nEl.textContent = mkTab === "home" ? "" : mkTab === "bib" ? mkBibTel() : mkTab === "had" ? on + " onderwerp" + (on === 1 ? "" : "en") + (q ? " gevonden" : "") + (later ? " · " + later + " in voorbereiding" : "") : n + " kaartje" + (n === 1 ? "" : "s") + (q ? " gevonden" : "") + (nb >= 0 ? " · " + nb + (nb === 1 ? " plek" : " plekken") + " in boeken" : "") + (nh ? " · " + nh + (nh === 1 ? " hadith-onderwerp" : " hadith-onderwerpen") : "");
     if (nEl && mkTab === "bib" && nb >= 0) nEl.textContent = nb + (nb === 1 ? " plek" : " plekken") + " in boeken";
+    const ook = mkOokOp(mkQ); if (nEl && mkTab !== "home" && ook.length) nEl.textContent += " · ook gezocht op: " + ook.join(", ");
   }
   function afterMaktabahRender() {
     mkStudieStart();
@@ -11505,8 +11543,8 @@ return exports;})();
      Elk nieuwtje komt één keer per speler (P.newsSeen), één per keer, op het startscherm en na de NurPlay- en feedback-melding. */
   const NEWS = [
     { id: "n632-mk-zoeken", scr: "maktabah", title: "Nieuw in de Maktabah",
-      label: "Nieuw in de Maktabah: zoeken in de boeken, in het Nederlands of Arabisch, tekst markeren met een stift, de bronvermelding kopiëren, een melding bij een bladzijde doorgeven, een back-up van je eigen gegevens maken en per boek de hoofdstukken en de stand zien.",
-      text: "Je kunt nu <b>zoeken in de boeken zelf</b>, in het Nederlands of Arabisch.<br>In een boek kopieer je met <b>Kopieer bron</b> de bronvermelding.<br>Met <b>Stift</b> markeer je tekst. Zie je een fout? Tik op <b>Melding bij deze bladzijde</b>.<br>Onderaan het overzicht maak je een <b>back-up</b> van je eigen gegevens.<br>Bij <b>Bibliotheek</b> zie je wat <b>concept</b> is en wat <b>in voorbereiding</b> is." },
+      label: "Nieuw in de Maktabah: zoeken in de boeken, in het Nederlands of Arabisch, tekst markeren met een stift, de bronvermelding kopiëren, een melding bij een bladzijde doorgeven, een back-up van je eigen gegevens maken en per boek de hoofdstukken en de stand zien. Ook: lezen in nachtstand en zoeken op verwante woorden.",
+      text: "Je kunt nu <b>zoeken in de boeken zelf</b>, in het Nederlands of Arabisch.<br>In een boek kopieer je met <b>Kopieer bron</b> de bronvermelding.<br>Met <b>Stift</b> markeer je tekst. Zie je een fout? Tik op <b>Melding bij deze bladzijde</b>.<br>Onderaan het overzicht maak je een <b>back-up</b> van je eigen gegevens.<br>Bij <b>Bibliotheek</b> zie je wat <b>concept</b> is en wat <b>in voorbereiding</b> is.<br>Zoek je op <b>gebed</b>, dan vind je ook <b>Salah</b>." },
     { id: "n322-feedback-week", title: "Jouw mening telt",
       label: "Nieuw in NurSpark: in het weekend vragen we je af en toe om feedback. Loop je ergens tegenaan of heb je een tip? Laat het ons weten.",
       text: "In het weekend vragen we je <b>af en toe om je mening</b>.<br>Loop je ergens tegenaan, ging er iets fout of heb je een tip? Je kunt het altijd sturen via <b>Instellingen › Stuur feedback</b>.",
@@ -12934,6 +12972,10 @@ return exports;})();
   }
   /* ── Te controleren (v252): lijst voor de beheerder; vinkje wordt op dit toestel bewaard ── */
   const CONTROLE = [
+    { id: "mk-639", t: "Maktabah: verwante zoekwoorden",
+      v: "Zoeken op gebed vond niet vanzelf Salah.",
+      n: "Zoeken telt nu verwante woorden mee, zoals gebed/Salah, wassing/Wudhu en Ghusl, vasten/Sawm, aalmoes/Zakah, bedevaart/Hajj, intentie/Niyyah, paradijs/Jannah, geduld/Sabr.",
+      c: "Kijk of deze woordparen kloppen en of er een mist." },
     { id: "mk-637", t: "Maktabah: afbeelding op het overzicht",
       v: "Nagelopen op stijl.",
       n: "Op de grote bibliotheekfoto staan twee schilderijen met sierschrift die door AI lijken gemaakt. Ogen zijn niet te zien.",
@@ -13080,6 +13122,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v639", t: "Maktabah: leesbladzijde volgt de nachtstand, overal In voorbereiding, zoeken op verwante woorden, label bij de bibliotheekfoto." },
     { v: "v638", t: "Maktabah: kleine reparaties (gezochte of gemarkeerde taal altijd zichtbaar, eerste tik tijdens typen, Escape sluit eerst de stift)." },
     { v: "v637", t: "Maktabah: nagelopen en opgeschoond; zoeken bij Alles vindt ook hadith-onderwerpen; spelling Salah in twee hoofdstukkoppen." },
     { v: "v636", t: "Maktabah: duidelijke stand per boek, hadith-onderwerp en artikel (concept of in voorbereiding) en hoofdstukoverzicht per boek." },
