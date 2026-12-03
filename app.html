@@ -1765,6 +1765,8 @@ body .q-page:has(.qbn) .q-ph { display: none; }
 body .qvx .qbn { filter: none; margin: 2px 0 12px; } body .qvx .qbn-bar { background: transparent; border: 0; border-radius: 0; padding: 4px 8px 8px; color: var(--qgold, #b98a3e); } body .qvx .qbn-art { border-radius: 10px; }
 body .qvx.qvx-dark.qvg .q-bar { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 /* v542: Boek-weergave (proef) */
+.bk-found { margin: 6px 12px 2px; padding: 8px 14px; text-align: center; font: 600 .95rem/1.3 system-ui, sans-serif; color: #e8c766; background: rgba(226,184,69,.14); border: 1px solid rgba(226,184,69,.45); border-radius: 14px; }
+::highlight(mbverse) { background-color: rgba(226,184,69,.30); }
 .bk-wrap { margin: 6px 6px 0; } .bk-page { font-weight: 400; } .bk-l { display: block; text-align: center; white-space: nowrap; line-height: 2.3; } .bk-l > span { display: inline-block; white-space: nowrap; } .bk-e { font-style: normal; font-size: .8em; }
 .bk-hd { margin: 4px 0 6px; } .bk-no { text-align: center; font-size: .85rem; margin: 8px 0 12px; opacity: .75; } .bk-nobtn button { visibility: hidden; }
 .qvx.qvx-dark.qvg .bk-l { color: #f1e7cc; } .qvx.qvx-dark.qvg .bk-b { color: #e8c766; } .qvx.qvx-dark.qvg .bk-e { color: #e2b845; } .qvx.qvx-dark.qvg .bk-no { color: #cdbf9a; }
@@ -10309,7 +10311,31 @@ return exports;})();
       MBSP = sp; MBK = d; mbBusy = false; if (screen === "qread") render();
     }).catch(function () { mbBusy = false; mbErr = true; if (screen === "qread") render(); });
   }
-  let mbJump = null;
+  let mbJump = null, mbMark = null;
+  /* v568: gouden markering van het gezochte vers op de pagina (CSS Custom Highlight), met zachte scroll ernaartoe */
+  function mbHit() {
+    if (!mbMark || !window.CSS || !CSS.highlights || typeof Highlight === "undefined") return;
+    const pg = document.querySelector(".bk-page"); if (!pg) return;
+    const dg = function (t) { return parseInt(String(t).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }), 10); };
+    let cur = MBT[mbPg] || 1, prev = null, end = null, first = null, last = null;
+    Array.prototype.slice.call(pg.children).forEach(function (k) {
+      if (k.classList.contains("bk-hd")) { cur = +k.dataset.s || cur; return; }
+      if (k.offsetParent === null || k.classList.contains("bk-b")) return;
+      if (cur !== mbMark.s) return;
+      if (!first) first = k; last = k;
+      Array.prototype.forEach.call(k.querySelectorAll(".bk-e"), function (e) {
+        const n = dg(e.textContent.replace(/[\uFD3E\uFD3F\s]/g, ""));
+        if (n === mbMark.a - 1) prev = e; else if (n === mbMark.a && !end) end = e;
+      });
+    });
+    if (!first) return;
+    const r = document.createRange();
+    if (prev) r.setStartAfter(prev); else r.setStart(first, 0);
+    if (end) r.setEndAfter(end); else r.setEndAfter(last);
+    CSS.highlights.set("mbverse", new Highlight(r));
+    if (!mbMark.done) { const mk = mbMark; setTimeout(function () { if (mk.done || mbMark !== mk || !r.startContainer.isConnected || !r.endContainer.isConnected) return; const b = r.getBoundingClientRect(); if (b && b.height) { mk.done = true; window.scrollTo({ top: Math.max(0, window.scrollY + b.top - 220), behavior: "smooth" }); } }, 400); }
+  }
+  function mbHitClear() { mbMark = null; if (window.CSS && CSS.highlights) CSS.highlights.delete("mbverse"); }
   /* v567: zoek de pagina waar vers a van soera s begint (versnummers staan tussen ﴿ ﴾ aan het einde van elk vers) */
   function mbPageOf(sr, a) {
     if (!MBK || a < 2) return 0;
@@ -10391,7 +10417,7 @@ return exports;})();
     const sp = Array.prototype.slice.call(pg.querySelectorAll(".bk-l:not(.bk-b) > span")); if (!sp.length) return;
     Array.prototype.forEach.call(pg.querySelectorAll(".bk-g"), function (x) { x.remove(); });
     Array.prototype.forEach.call(pg.querySelectorAll(".bk-l"), function (x) { x.style.display = ""; });
-    if (pg.dataset.big === "1") { mbFlow(pg); return; }
+    if (pg.dataset.big === "1") { mbFlow(pg); mbHit(); return; }
     pg.style.fontSize = "40px"; sp.forEach(function (x) { x.style.wordSpacing = "0px"; });
     const W = pg.clientWidth; if (!W) return;
     let mx = 0; sp.forEach(function (x) { mx = Math.max(mx, x.offsetWidth); });
@@ -10733,16 +10759,16 @@ return exports;})();
     }
     if (mode === "boek") {
       if (!MBK) { mbLoad(); return qvWrap(h + '<section class="hub"><p class="hub-intro">' + (mbErr ? "De pagina's konden niet geladen worden. Controleer je verbinding en probeer het opnieuw." : "De pagina's worden geladen…") + "</p>" + (mbErr ? '<button class="btn block" data-act="q-open" data-s="' + s + '" data-a="1">Opnieuw proberen</button>' : "") + "</section>"); }
-      if (!mbPg) { mbPg = (mbJump && mbJump.s === s && mbPageOf(s, mbJump.a)) || MBSP[s] || 1; mbJump = null; }
+      if (!mbPg) { const jp = mbJump && mbJump.s === s ? mbPageOf(s, mbJump.a) : 0; mbPg = jp || MBSP[s] || 1; mbMark = jp ? { s: s, a: mbJump.a } : null; mbJump = null; }
       const pg = mbPg;
       const tjOn = !!S.qTj; if (tjOn) mbtjLoad();
       const srcP = (tjOn && MBTJ) ? MBTJ : MBK;
       const tjInfo = tjOn ? '<details class="tj-info"><summary>Tajweed-regels en kleuren</summary><div class="tj-leg tj-rules">' + TJ_UIT.map(function (l) { return '<p><i class="' + l[0] + '"></i><span><b>' + l[1] + "</b> " + l[2] + "</span></p>"; }).join("") + "<small>Eerste uitleg, nog te laten nakijken door een geleerde.</small></div></details>" : "";
-      let pgH = tjInfo + '<div class="bk-wrap"><div class="bk-page q-uth' + (tjOn && MBTJ ? " q-tj" : "") + '" lang="ar" dir="rtl" translate="no" data-big="1">';
+      let pgH = (mbMark ? '<p class="bk-found">📍 Vers ' + mbMark.s + ":" + mbMark.a + " · in goud gemarkeerd</p>" : "") + tjInfo + '<div class="bk-wrap"><div class="bk-page q-uth' + (tjOn && MBTJ ? " q-tj" : "") + '" lang="ar" dir="rtl" translate="no" data-big="1">';
       let bsDone = false;
       srcP[pg - 1].forEach(function (x) {
         if (pg === 1 && !bsDone && x[0] !== "#" && x !== "B" && x.indexOf("\uFD3E") > -1) { bsDone = true; pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>"; x = x.slice(x.indexOf("\uFD3E") + 1).trim(); if (!x) return; }
-        if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr">' + qbBanner(+x.slice(1)) + "</div>";
+        if (x[0] === "#") pgH += '<div class="bk-hd" dir="ltr" data-s="' + (+x.slice(1)) + '">' + qbBanner(+x.slice(1)) + "</div>";
         else if (x === "B") pgH += '<div class="bk-l bk-b">' + BISM_AR + "</div>";
         else [x].forEach(function (y) { pgH += '<div class="bk-l" data-r="' + y.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") + '"><span>' + y.replace(SJ_RE, SJ_F).replace(/\u06DA/g, '<i class="wq">\u062C</i>').replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<i class="bk-e">\uFD3F$1\uFD3E</i>') + "</span></div>"; });
       });
@@ -18306,11 +18332,11 @@ return exports;})();
       case "today": play("click"); screen = "today"; render(); break;
       case "quran": qsOpen = false; document.body.classList.remove("qs-lock"); play("click"); screen = "quran"; render(); break;
       case "q-recent-clear": { qState().recent = []; saveState(); render(); break; }
-      case "bk-go": { const bp = Math.max(1, Math.min(604, parseInt(el.dataset.p, 10) || 1)); if (MBK) { mbPg = bp; qSurah = MBT[bp] || qSurah; } play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "bk-go": { mbHitClear(); const bp = Math.max(1, Math.min(604, parseInt(el.dataset.p, 10) || 1)); if (MBK) { mbPg = bp; qSurah = MBT[bp] || qSurah; } play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-tj": { S.qTj = !S.qTj; if (S.qMode !== "boek") { S.qMode = "boek"; mbPg = 0; } saveState(); play("click"); render(); break; }
       case "qs-open": { qsOpen = true; play("click"); render(); break; }
       case "qs-close": { qsOpen = false; play("click"); render(); break; }
-      case "q-open": { qsOpen = false; mbPg = 0; const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; mbJump = qa > 1 ? { s: qSurah, a: qa } : null; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
+      case "q-open": { qsOpen = false; mbPg = 0; mbHitClear(); const qs = parseInt(el.dataset.s, 10) || 1, qa = parseInt(el.dataset.a, 10) || 1; qSurah = Math.max(1, Math.min(114, qs)); qNote(qSurah); qJump = qa; mbJump = qa > 1 ? { s: qSurah, a: qa } : null; if (qa === 1) qState().last = qSurah + ":1"; saveState(); screen = "qread"; render(); if (qa === 1) window.scrollTo({ top: 0 }); break; }
       case "q-sel": {
         document.querySelectorAll(".qa.sel, .qa.hl").forEach(function (x) { x.classList.remove("sel", "hl"); });
         el.classList.add("sel");
@@ -18326,7 +18352,7 @@ return exports;})();
         if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
         break;
       }
-      case "q-mode": { qsOpen = false; mbPg = 0; mbJump = null; if (mkOwner() && el.dataset.m !== "ayah") { S.qTj = el.dataset.m === "tajweed"; el.dataset.m = "boek"; } S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
+      case "q-mode": { qsOpen = false; mbPg = 0; mbJump = null; mbHitClear(); if (mkOwner() && el.dataset.m !== "ayah") { S.qTj = el.dataset.m === "tajweed"; el.dataset.m = "boek"; } S.qMode = el.dataset.m === "mushaf" ? "mushaf" : (el.dataset.m === "tajweed" ? "tajweed" : (el.dataset.m === "boek" ? "boek" : "ayah")); saveState(); play("click"); render(); window.scrollTo({ top: 0 }); break; }
       case "q-bm": {
         const qk = el.dataset.k, qm = qState().marks, qi = qm.indexOf(qk);
         if (qi === -1) { qm.unshift(qk); qm.splice(50); } else qm.splice(qi, 1);
