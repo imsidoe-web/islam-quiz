@@ -3736,6 +3736,25 @@ body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
 .dialog-wrap.mk-af .btn.ghost{background:#182a23;color:#f0d999}
 .dialog-wrap.mk-af .btn.gold{background:#c9a24a;color:#10291f}
 }
+/* v635: eigen gegevens en back-up */
+.mkd{scroll-margin-top:80px}
+.mkd:focus{outline:none}
+.mkd-uitleg,.mkd-tel,.mkd-st{margin:2px 0;font-size:.86rem;line-height:1.55;color:#5c6b63}
+.mkd-tel{font-weight:800;color:#0f3b2e}
+.mkd-st:empty{display:none}
+.mkd-st{padding:10px 14px;border-radius:14px;border:1px solid rgba(46,125,84,.5);background:rgba(116,184,132,.18);color:#0f3b2e;font-weight:700;overflow-wrap:anywhere}
+.mkd-kn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mkd-kn button{flex:1 1 150px;min-height:48px;padding:8px 14px;border:1px solid #c9a24a;border-radius:16px;background:#fffdf8;color:#0f3b2e;font:inherit;font-weight:800;cursor:pointer}
+.mkd-kn button.mkd-hoofd{background:#0f3b2e;color:#fbf3dc}
+.mkd-wis,.mkd-naar{appearance:none;border:0;background:transparent;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.mkd-wis{align-self:center;min-height:44px;padding:0 14px;font-size:.86rem;color:#9b2c1d}
+.mkd-naar{min-height:44px;padding:0 4px;color:#0f3b2e}
+.mkn label.mkd-vink{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:6px;font-size:.92rem;font-weight:700;letter-spacing:0;text-transform:none;color:inherit;cursor:pointer}
+.mkn .mkd-vink input{flex:none;width:24px;height:24px;min-height:0;padding:0;accent-color:#0f3b2e}
+.mkd-weg{flex:none;min-height:50px;border:1px solid #9b2c1d;border-radius:16px;background:#9b2c1d;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.mkd-weg:disabled{background:transparent;color:#9b2c1d;opacity:.5;cursor:default}
+.mkn .mkd-nee{color:inherit}
+@media (prefers-color-scheme:dark){.mkd-uitleg,.mkd-tel{color:#b9c9c0}.mkd-tel{color:#f0d999}.mkd-st{color:#e6f2e8}.mkd-kn button{background:#182a23;color:#f4efe2;border-color:rgba(201,162,74,.6)}.mkd-kn button.mkd-hoofd{background:#c9a24a;color:#10291f}.mkd-wis{color:#ffb4a6}.mkd-naar{color:#f0d999}.mkd-weg:disabled{color:#ffb4a6;border-color:#ffb4a6}.mkn .mkd-vink input{accent-color:#c9a24a}}
 /* v634: markeerstift (zacht groen, anders dan het geel van zoeken) */
 mark.mks{background:rgba(116,184,132,.38);color:inherit;border-radius:3px;box-shadow:inset 0 -2px 0 rgba(46,125,84,.55);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .mkl mark.mks{background:rgba(116,184,132,.38);color:inherit}
@@ -10464,9 +10483,9 @@ return exports;})();
       h += '<div class="mkm-item"><button type="button" class="mkm-open" data-mknotitie="' + esc(n.id) + '"><small>' + esc(bij) + " · " + esc(n.d || "") + "</small>" + (n.t ? "<b>" + esc(n.t) + "</b>" : "") + "<span>" + esc(mkKort(n.x, 110)) + "</span></button></div>";
     });
     h += meer("n", mkAllesN, ns.length);
-    return h + '<p class="mkm-lok" role="note">Je bladwijzers, markeringen en notities staan nu alleen op deze telefoon of dit toestel. Op een ander toestel, of als je de browsergegevens wist, zijn ze weg.</p>';
+    return h + '<p class="mkm-lok" role="note">Alles staat alleen op dit toestel. <button type="button" class="mkd-naar" data-mkdnaar="1">Maak een back-up</button></p>';
   }
-  function mkMijnToon() { const el = document.getElementById("mkMijn"); if (el) el.innerHTML = mkMijnInhoud(); }
+  function mkMijnToon() { const el = document.getElementById("mkMijn"); if (el) el.innerHTML = mkMijnInhoud(); mkDataBericht = ""; mkdToon(); }
   function mkTweeKeer(kn, tekst) {
     if (kn.dataset.zeker) return true;
     kn.dataset.zeker = "1"; const oud = kn.textContent; kn.textContent = tekst; kn.classList.add("zeker");
@@ -10595,7 +10614,7 @@ return exports;})();
     const q = mkMeldPlek(m), s = MK_MS.filter(function (x) { return x[0] === m.s; })[0] || MK_MS[3];
     if (!q || !sb || mkMeldBezig[m.id]) return Promise.resolve(false);
     mkMeldBezig[m.id] = 1;
-    const klaar = function (ok) { delete mkMeldBezig[m.id]; if (ok) { m.ok = true; mkMeldBewaar(m); } mkMeldToon(); return ok; };
+    const klaar = function (ok) { delete mkMeldBezig[m.id]; if (ok) { m.ok = true; if (mkLijst("mkMeldingen").some(function (x) { return x.id === m.id; })) mkMeldBewaar(m); } mkMeldToon(); return ok; };
     const wacht = new Promise(function (res) { setTimeout(function () { res(false); }, 12000); });
     const weg = appVersie().then(function (ver) { return sb.rpc("feedback_sturen", { p_type: s[2], p_bericht: "[Maktabah · " + q.boek + (q.kop ? " · " + q.kop : "") + " · " + q.stuk + " · " + s[1] + "] " + m.x, p_modus: (P && P.mode) || null, p_scherm: "maktabah", p_versie: ver }); }).then(function (r) { return !!(r && !r.error); });
     return Promise.race([weg, wacht]).then(klaar, function () { return klaar(false); });
@@ -10821,7 +10840,7 @@ return exports;})();
       (n.i > 0 ? '<p class="mkn-waar">Bij ' + mkPlek(n.b, n.i).waar.toLowerCase() + "</p>" : "") +
       '<label for="mknH">Hoofdstuk of begrip (mag leeg)</label><input id="mknH" maxlength="120" value="' + esc(n.t || "") + '">' +
       '<label for="mknX">Mijn notitie</label><textarea id="mknX" rows="6" maxlength="4000" placeholder="Schrijf hier…">' + esc(n.x || "") + "</textarea>" +
-      '<p class="mkn-lok" id="mknM" role="status">Wordt alleen op dit toestel bewaard.</p><button type="button" class="mkn-ok" data-n="ok">Bewaren</button>' + (n.id ? '<button type="button" class="mkn-del" data-n="del">Verwijderen</button>' : "") + "</div>";
+      '<p class="mkn-lok" id="mknM" role="status">Wordt alleen op dit toestel bewaard. Een back-up maak je onderaan het Maktabah-overzicht.</p><button type="button" class="mkn-ok" data-n="ok">Bewaren</button>' + (n.id ? '<button type="button" class="mkn-del" data-n="del">Verwijderen</button>' : "") + "</div>";
     el.addEventListener("click", function (e) {
       const k = e.target.closest && e.target.closest("[data-n]"); if (!k) return;
       if (k.dataset.n === "x") { play("click"); mkNotitieSluit(); return; }
@@ -10865,7 +10884,7 @@ return exports;})();
         return '<li class="' + st + '"><span aria-hidden="true">' + m + '</span><span class="sr-only">' + m + " " + dag(m) + ": " + (st === "aan" ? "behaald" : st ? "eerder behaald" : "nog niet behaald") + "</span></li>";
       }).join("") + "</ul>" + '<p class="mkr-uitleg">' + uitleg + '</p><p class="mkr-lok" role="note">Je reeks staat nu alleen op deze telefoon. Op een ander toestel, of als je de browsergegevens wist, is hij weg.</p>';
   }
-  function mkReeksToon() { const el = document.getElementById("mkReeks"); if (el) el.innerHTML = mkReeksInhoud(); }
+  function mkReeksToon() { const el = document.getElementById("mkReeks"); if (el) el.innerHTML = mkReeksInhoud(); mkdToon(); }
   function mkInBeeld(q) {
     return Array.prototype.some.call(document.querySelectorAll(q), function (el) {
       const r = el.getBoundingClientRect(); return r.height > 0 && Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= Math.min(120, r.height);
@@ -10949,6 +10968,159 @@ return exports;})();
     const i = mkLesI, stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
     bl.style.scrollBehavior = "auto"; bl.scrollLeft = i * stap; bl.style.scrollBehavior = "";
   });
+  /* v635: eigen Maktabah-gegevens op dit toestel: back-up downloaden, terugzetten en alles wissen */
+  const MKD_SOORT = "maktabah-backup", MKD_LOS = ["mkNotities", "mkPassages", "mkStift", "mkMeldingen", "mkReeks", "mkLaatst", "mkWeer"];
+  let mkDataBericht = "";
+  function mkdBlad() { const r = {}; MK_BIB.forEach(function (b) { const i = parseInt(mkOpslag("mkBlad_" + b.id), 10); if (i > 0) r[b.id] = i; }); return r; }
+  /* maakt van onbekende invoer alleen geldige gegevens; al het andere valt weg */
+  function mkdSchoon(g) {
+    g = g && typeof g === "object" ? g : {};
+    const arr = function (v) { return Array.isArray(v) ? v.filter(function (x) { return x && typeof x === "object"; }).slice(0, 5000) : []; };
+    const tekst = function (v, n) { return typeof v === "string" ? v.slice(0, n) : ""; };
+    const id = function (v) { return typeof v === "string" && /^[\w-]{1,40}$/.test(v) ? v : ""; };
+    const len = function (b) { return mkBoekVan(b) && MK_BIB_TEKST[b] ? MK_BIB_TEKST[b].stukken.length : 0; };
+    const plek = function (b, i, extra) { return len(b) && Number.isInteger(i) && i >= 1 && i <= len(b) + extra; };
+    const u = {};
+    u.mkNotities = arr(g.mkNotities).map(function (n) {
+      const b = n.b === "begrip" || mkBoekVan(n.b) ? n.b : "", x = tekst(n.x, 4000);
+      return id(n.id) && x.trim() ? { id: n.id, b: b, i: plek(b, n.i, 1) ? n.i : 0, t: tekst(n.t, 140), x: x, d: tekst(n.d, 30) } : null;
+    }).filter(Boolean);
+    u.mkPassages = arr(g.mkPassages).filter(function (q) { return plek(q.b, q.i, 1); }).map(function (q) { return { b: q.b, i: q.i }; });
+    u.mkStift = arr(g.mkStift).map(function (m) {
+      return id(m.id) && plek(m.b, m.i, 0) && (m.l === "ar" || m.l === "nl") && Number.isInteger(m.a) && Number.isInteger(m.z) && m.a >= 0 && m.z > m.a && typeof m.t === "string" && m.t ? { id: m.id, b: m.b, i: m.i, l: m.l, a: m.a, z: m.z, t: m.t.slice(0, 6000), d: tekst(m.d, 30) } : null;
+    }).filter(Boolean);
+    u.mkMeldingen = arr(g.mkMeldingen).filter(function (m) { return id(m.id) && plek(m.b, m.i, 0) && tekst(m.x, 700); }).map(function (m) {
+      return { id: m.id, b: m.b, i: m.i, s: MK_MS.some(function (x) { return x[0] === m.s; }) ? m.s : "idee", x: tekst(m.x, 700), d: tekst(m.d, 30), ok: m.ok === true };
+    });
+    const r = g.mkReeks, getal = function (v) { return Number.isInteger(v) && v > 0 && v < 100000 ? v : 0; };
+    u.mkReeks = r && typeof r === "object" && /^\d{4}-\d\d-\d\d$/.test(r.laatst) && r.laatst <= mkDag(0) && getal(r.nu) ? { laatst: r.laatst, nu: r.nu, best: Math.max(getal(r.best), r.nu) } : null;
+    u.blad = {}; if (g.blad && typeof g.blad === "object") MK_BIB.forEach(function (b) { if (plek(b.id, g.blad[b.id], 1)) u.blad[b.id] = g.blad[b.id]; });
+    u.mkLaatst = len(g.mkLaatst) ? g.mkLaatst : ""; u.mkWeer = MK_WEER.indexOf(g.mkWeer) >= 0 ? g.mkWeer : "";
+    return u;
+  }
+  function mkdNu() {
+    let r = null; try { r = JSON.parse(mkOpslag("mkReeks") || "null"); } catch (e) { }
+    return mkdSchoon({ mkNotities: mkLijst("mkNotities"), mkPassages: mkLijst("mkPassages"), mkStift: mkLijst("mkStift"), mkMeldingen: mkLijst("mkMeldingen"), mkReeks: r, blad: mkdBlad(), mkLaatst: mkOpslag("mkLaatst"), mkWeer: mkOpslag("mkWeer") });
+  }
+  function mkdTel(g) {
+    const e = function (n, een, meer) { return n + " " + (n === 1 ? een : meer); };
+    return [e(g.mkPassages.length, "bewaarde bladzijde", "bewaarde bladzijden"), e(g.mkStift.length, "markering", "markeringen"), e(g.mkNotities.length, "notitie", "notities"), e(g.mkMeldingen.length, "melding", "meldingen"), "langste reeks " + e(g.mkReeks ? g.mkReeks.best : 0, "dag", "dagen")].join(" · ");
+  }
+  function mkdLeeg(g) { return !g.mkNotities.length && !g.mkPassages.length && !g.mkStift.length && !g.mkMeldingen.length && !g.mkReeks && !Object.keys(g.blad).length; }
+  /* samenvoegen: wat al op het toestel staat blijft altijd bestaan */
+  function mkdSamen(nu, oud) {
+    const uit = {};
+    const not = nu.mkNotities.slice();
+    oud.mkNotities.forEach(function (n) {
+      if (not.some(function (m) { return m.b === n.b && m.i === n.i && m.x === n.x && (m.t === n.t || m.t === "(uit back-up) " + n.t); })) return;
+      if (not.some(function (m) { return m.id === n.id; })) n = Object.assign({}, n, { id: (n.id.slice(0, 24) + "-bk" + Date.now() + not.length).slice(0, 40), t: "(uit back-up) " + n.t });
+      not.push(n);
+    });
+    uit.mkNotities = not;
+    const pas = nu.mkPassages.slice(); oud.mkPassages.forEach(function (q) { if (!pas.some(function (m) { return m.b === q.b && m.i === q.i; })) pas.push(q); }); uit.mkPassages = pas;
+    let st = nu.mkStift.slice();
+    oud.mkStift.forEach(function (m) {
+      const t = mkRuw(m); let a = m.a, z = m.z;
+      if (t.slice(a, z) !== m.t) { const k = t.indexOf(m.t); if (k < 0) return; a = k; z = k + m.t.length; }
+      let id = m.id, d = m.d;
+      st = st.filter(function (x) { if (x.b !== m.b || x.i !== m.i || x.l !== m.l || x.z < a - 1 || x.a > z + 1) return true; a = Math.min(a, x.a); z = Math.max(z, x.z); id = x.id; d = x.d; return false; });
+      if (st.some(function (x) { return x.id === id; })) id = (id.slice(0, 24) + "-bk" + st.length).slice(0, 40);
+      st.push({ id: id, b: m.b, i: m.i, l: m.l, a: a, z: z, t: t.slice(a, z), d: d });
+    });
+    uit.mkStift = st.slice(0, 400);
+    const ml = nu.mkMeldingen.slice(); oud.mkMeldingen.forEach(function (m) { if (!ml.some(function (x) { return x.id === m.id; })) ml.push(m); }); uit.mkMeldingen = ml.slice(0, 50);
+    const a = nu.mkReeks, b = oud.mkReeks;
+    if (a && b) { const l = a.laatst > b.laatst ? a : b.laatst > a.laatst ? b : a.nu >= b.nu ? a : b; uit.mkReeks = { laatst: l.laatst, nu: l.nu, best: Math.max(a.best, b.best) }; } else uit.mkReeks = a || b;
+    uit.blad = Object.assign({}, oud.blad, nu.blad); uit.mkLaatst = nu.mkLaatst || oud.mkLaatst; uit.mkWeer = nu.mkWeer || oud.mkWeer;
+    return uit;
+  }
+  /* alles of niets: lukt één onderdeel niet, dan komt de oude stand terug */
+  function mkdSchrijf(g) {
+    const sleutels = MKD_LOS.concat(Object.keys(g.blad).map(function (b) { return "mkBlad_" + b; }));
+    const was = sleutels.map(function (k) { return mkOpslag(k); });
+    let ok = ["mkNotities", "mkPassages", "mkStift", "mkMeldingen"].every(function (k) { return mkZet(k, g[k]); });
+    if (ok && g.mkReeks) ok = mkZet("mkReeks", g.mkReeks);
+    if (ok) { Object.keys(g.blad).forEach(function (b) { mkOpslag("mkBlad_" + b, String(g.blad[b])); }); if (g.mkLaatst) mkOpslag("mkLaatst", g.mkLaatst); if (g.mkWeer) mkOpslag("mkWeer", g.mkWeer); }
+    else sleutels.forEach(function (k, j) { mkOpslag(k, was[j]); });
+    return ok;
+  }
+  function mkdWisAlles() { MKD_LOS.forEach(function (k) { mkOpslag(k, null); }); MK_BIB.forEach(function (b) { mkOpslag("mkBlad_" + b.id, null); }); }
+  function mkdDownload() {
+    const g = mkdNu();
+    try {
+      const url = URL.createObjectURL(new Blob([JSON.stringify({ app: "NurSpark", soort: MKD_SOORT, versie: 1, gemaakt: new Date().toISOString(), gegevens: g }, null, 2)], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = "nurspark-maktabah-backup-" + mkDag(0) + ".json"; a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      return { ok: true, t: "Back-up gemaakt: " + a.download + ". Kijk bij je downloads en bewaar het bestand goed." };
+    } catch (e) { return { ok: false, t: "Downloaden lukt niet op dit toestel. Probeer het in een andere browser." }; }
+  }
+  function mkdLees(tekst) {
+    let v = null; try { v = JSON.parse(tekst); } catch (e) { }
+    if (!v || v.soort !== MKD_SOORT || !v.gegevens) return { fout: "Dit is geen back-up van de Maktabah. Er is niets veranderd." };
+    if (v.versie !== 1) return { fout: "Deze back-up komt uit een nieuwere versie van de app. Er is niets veranderd." };
+    const g = mkdSchoon(v.gegevens); if (mkdLeeg(g)) return { fout: "In dit bestand staan geen gegevens die gelezen kunnen worden. Er is niets veranderd." };
+    return { g: g, d: typeof v.gemaakt === "string" && !isNaN(Date.parse(v.gemaakt)) ? new Date(v.gemaakt).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }) : "" };
+  }
+  function mkdInhoud() {
+    return '<h3>Mijn gegevens en back-up</h3><p class="mkd-uitleg" role="note">Je notities, bewaarde bladzijden, markeringen en studiegegevens staan voorlopig <b>alleen op dit toestel</b>. Wis je de browsergegevens of gebruik je een ander toestel, dan gaan ze niet vanzelf mee.</p>' +
+      '<p class="mkd-tel">' + mkdTel(mkdNu()) + '</p><div class="mkd-kn"><button type="button" class="mkd-hoofd" data-mkd="uit">Back-up downloaden</button><button type="button" data-mkd="in">Back-up terugzetten</button></div>' +
+      '<input type="file" id="mkdBestand" accept=".json,application/json" hidden><p class="mkd-st" id="mkdM" role="status">' + esc(mkDataBericht) + '</p><button type="button" class="mkd-wis" data-mkd="wis">Alles wissen…</button>';
+  }
+  function mkdToon() { const el = document.getElementById("mkData"); if (el) el.innerHTML = mkdInhoud(); }
+  function mkdZeg(t) { mkDataBericht = t; const el = document.getElementById("mkdM"); if (el) el.textContent = t; }
+  function mkdVers(t) { mkAllesB = mkAllesN = mkAllesS = false; if (screen === "maktabah") { const y = window.scrollY; render(); window.scrollTo(0, y); } mkdZeg(t); }
+  function mkdVenster(titel, binnen) {
+    mkNotitieSluit();
+    const el = document.createElement("div"); el.id = "mknOv"; el.className = "mkn-ov"; el.mkTerug = document.activeElement;
+    el.innerHTML = '<div class="mkn" role="dialog" aria-modal="true" aria-labelledby="mkdT"><div class="mkn-kop"><h3 id="mkdT">' + titel + '</h3><button type="button" class="mkn-x" data-d="x" aria-label="Sluiten">×</button></div>' + binnen + "</div>";
+    el.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape") mkNotitieSluit(); });
+    document.body.appendChild(el); return el;
+  }
+  function mkdTerugVraag(r, proef) {
+    const el = mkdVenster("Back-up terugzetten", '<p class="mkn-waar">' + (r.d ? "Gemaakt op " + r.d + ".<br>" : "") + "In dit bestand: " + mkdTel(r.g) + '.</p><p class="mkn-waar">Wat nu al op dit toestel staat, blijft staan. De back-up wordt erbij gezet.</p><p class="mkn-lok" id="mkdVM" role="status"></p><button type="button" class="mkn-ok" data-d="ok">Terugzetten</button><button type="button" class="mkn-del mkd-nee" data-d="x">Annuleren</button>');
+    el.addEventListener("click", function (e) {
+      const k = e.target.closest && e.target.closest("[data-d]"); if (!k) return;
+      play("click");
+      if (k.dataset.d === "x") { mkNotitieSluit(); return; }
+      if (proef) { el.querySelector("#mkdVM").textContent = "Voorbeeld: er wordt niets veranderd."; return; }
+      if (!mkdSchrijf(mkdSamen(mkdNu(), r.g))) { el.querySelector("#mkdVM").textContent = "Opslaan lukt niet op dit toestel, misschien is de opslag vol. Er is niets veranderd."; return; }
+      mkNotitieSluit(); mkdVers("Back-up teruggezet. Op dit toestel staat nu: " + mkdTel(mkdNu()) + ".");
+      announce("Back-up teruggezet");
+    });
+    el.querySelector(".mkn-ok").focus();
+  }
+  function mkdWisVraag(proef) {
+    const el = mkdVenster("Alles wissen?", '<p class="mkn-waar">Je wist hiermee van dit toestel: ' + mkdTel(mkdNu()) + ', en je leesplekken in de boeken.</p><p class="mkn-waar">Dit kan niet worden teruggedraaid. De rest van NurSpark blijft zoals het is. Meldingen die al verstuurd zijn, worden niet ingetrokken.</p><button type="button" class="mkn-ok" data-d="uit">Eerst een back-up downloaden</button><label class="mkd-vink"><input type="checkbox" id="mkdZeker"><span>Ik begrijp dat dit niet terug kan</span></label><p class="mkn-lok" id="mkdVM" role="status"></p><button type="button" class="mkd-weg" data-d="wis" disabled>Alles wissen</button><button type="button" class="mkn-del mkd-nee" data-d="x">Annuleren</button>');
+    el.addEventListener("change", function (e) { if (e.target.id === "mkdZeker") el.querySelector("[data-d=wis]").disabled = !e.target.checked; });
+    el.addEventListener("click", function (e) {
+      const k = e.target.closest && e.target.closest("[data-d]"); if (!k || k.disabled) return;
+      const m = el.querySelector("#mkdVM"); play("click");
+      if (k.dataset.d === "x") mkNotitieSluit();
+      else if (proef) m.textContent = "Voorbeeld: er wordt niets gedownload of gewist.";
+      else if (k.dataset.d === "uit") m.textContent = mkdDownload().t;
+      else if (el.querySelector("#mkdZeker").checked) { mkdWisAlles(); mkNotitieSluit(); mkdVers("Alles van de Maktabah is van dit toestel gewist."); announce("Gegevens gewist"); }
+    });
+    el.querySelector(".mkd-nee").focus();
+  }
+  function mkdKlik(e) {
+    const naar = e.target.closest && e.target.closest("[data-mkdnaar]");
+    if (naar) { play("click"); const d = document.getElementById("mkData"); if (d) { d.scrollIntoView({ block: "start" }); d.focus({ preventScroll: true }); } return true; }
+    const k = e.target.closest && e.target.closest("[data-mkd]"); if (!k) return false;
+    play("click");
+    if (k.dataset.mkd === "uit") { const r = mkdDownload(); mkdToon(); mkdZeg(r.t); }
+    else if (k.dataset.mkd === "wis") mkdWisVraag();
+    else { const f = document.getElementById("mkdBestand"); if (f) { f.value = ""; f.click(); } }
+    return true;
+  }
+  function mkdBestandGekozen(e) {
+    if (e.target.id !== "mkdBestand") return;
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 4e6) { mkdZeg("Dit bestand is te groot om een back-up van de Maktabah te zijn. Er is niets veranderd."); return; }
+    const l = new FileReader();
+    l.onload = function () { const r = mkdLees(String(l.result)); if (r.fout) mkdZeg(r.fout); else { mkdZeg(""); mkdTerugVraag(r); } };
+    l.onerror = function () { mkdZeg("Het bestand kon niet worden gelezen. Er is niets veranderd."); };
+    l.readAsText(f);
+  }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
@@ -10961,7 +11133,7 @@ return exports;})();
     MK_BIB.slice(0, 3).forEach(function (b) {
       h += b.klaar ? '<button type="button" class="mkb-boek" style="padding:0;background:none;box-shadow:none" data-boek="' + b.id + '" aria-label="Open ' + esc(b.t) + '">' + mkCover(b) + "</button>" : '<div aria-label="' + esc(b.t) + ' (binnenkort)">' + mkCover(b) + "</div>";
     });
-    return h + '<span class="mkh-naam" aria-hidden="true">Al-Maktabah</span></div><p class="mkh-voet">' + mkBibTel() + ".</p></div>" + mkBronHtml() + "</div>";
+    return h + '<span class="mkh-naam" aria-hidden="true">Al-Maktabah</span></div><p class="mkh-voet">' + mkBibTel() + ".</p></div>" + '<section class="mkm mkd" id="mkData" tabindex="-1" aria-label="Mijn gegevens en back-up">' + mkdInhoud() + "</section>" + mkBronHtml() + "</div>";
   }
   function mkGo(tab, stil) {
     mkTab = tab; if (!stil) play("click");
@@ -11125,12 +11297,14 @@ return exports;})();
     if (homeP) homeP.addEventListener("click", function (e) {
       const fk = e.target.closest && e.target.closest("[data-mkfocus]");
       if (fk) { mkFocusKies(fk.dataset.mkfocus); return; }
-      if (mkMeldKlik(e)) return;
+      if (mkdKlik(e)) return;
+      if (mkMeldKlik(e)) { mkdToon(); return; }
       if (mkMijnKlik(e)) return;
       const g = e.target.closest && e.target.closest("[data-mkgo]");
       if (g) { mkGo(g.dataset.mkgo); return; }
       mkBoekKlik(e);
     });
+    if (homeP) homeP.addEventListener("change", mkdBestandGekozen);
     if (bibP) bibP.addEventListener("click", mkBoekKlik);
     const heroP = document.getElementById("mkHero");
     if (heroP) heroP.addEventListener("click", function (e) {
@@ -11222,8 +11396,8 @@ return exports;})();
      Elk nieuwtje komt één keer per speler (P.newsSeen), één per keer, op het startscherm en na de NurPlay- en feedback-melding. */
   const NEWS = [
     { id: "n632-mk-zoeken", scr: "maktabah", title: "Nieuw in de Maktabah",
-      label: "Nieuw in de Maktabah: zoeken in de boeken, in het Nederlands of Arabisch, tekst markeren met een stift, de bronvermelding kopiëren en een melding bij een bladzijde doorgeven.",
-      text: "Je kunt nu <b>zoeken in de boeken zelf</b>, in het Nederlands of Arabisch.<br>In een boek kopieer je met <b>Kopieer bron</b> de bronvermelding.<br>Met <b>Stift</b> markeer je tekst. Zie je een fout? Tik op <b>Melding bij deze bladzijde</b>." },
+      label: "Nieuw in de Maktabah: zoeken in de boeken, in het Nederlands of Arabisch, tekst markeren met een stift, de bronvermelding kopiëren, een melding bij een bladzijde doorgeven en een back-up van je eigen gegevens maken.",
+      text: "Je kunt nu <b>zoeken in de boeken zelf</b>, in het Nederlands of Arabisch.<br>In een boek kopieer je met <b>Kopieer bron</b> de bronvermelding.<br>Met <b>Stift</b> markeer je tekst. Zie je een fout? Tik op <b>Melding bij deze bladzijde</b>.<br>Onderaan het overzicht maak je een <b>back-up</b> van je eigen gegevens." },
     { id: "n322-feedback-week", title: "Jouw mening telt",
       label: "Nieuw in NurSpark: in het weekend vragen we je af en toe om feedback. Loop je ergens tegenaan of heb je een tip? Laat het ons weten.",
       text: "In het weekend vragen we je <b>af en toe om je mening</b>.<br>Loop je ergens tegenaan, ging er iets fout of heb je een tip? Je kunt het altijd sturen via <b>Instellingen › Stuur feedback</b>.",
@@ -12651,6 +12825,10 @@ return exports;})();
   }
   /* ── Te controleren (v252): lijst voor de beheerder; vinkje wordt op dit toestel bewaard ── */
   const CONTROLE = [
+    { id: "mk-635", t: "Maktabah: back-up van eigen gegevens",
+      v: "Notities en markeringen stonden alleen op het toestel, zonder manier om ze mee te nemen.",
+      n: "Onderaan het Maktabah-overzicht: Mijn gegevens en back-up. Downloaden, terugzetten of alles wissen.",
+      c: "Download op je eigen telefoon een back-up en zet hem op een laptop terug. Kijk ook of alles er weer is." },
     { id: "mk-634", t: "Maktabah: markeerstift",
       v: "Tekst markeren kon niet.",
       n: "In een boek: tik op Stift, dan op het eerste en het laatste woord. Tik op een markering om hem weg te halen. Alles staat onder Mijn markeringen.",
@@ -12785,6 +12963,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v635", t: "Maktabah: blok Mijn gegevens en back-up (downloaden, terugzetten, alles wissen met bevestiging) en rustige melding dat alles alleen op het toestel staat." },
     { v: "v634", t: "Maktabah: markeerstift in de leesweergave; markeringen terug te vinden op het overzicht, alleen op het toestel." },
     { v: "v633", t: "Maktabah: knop Melding bij deze bladzijde; boek, onderdeel en stukje staan al ingevuld. Komt in Mijn studio › Feedback." },
     { v: "v632", t: "Maktabah: zoeken in de boekteksten (Nederlands en Arabisch) en in de leesweergave de knop Kopieer bron." },
@@ -13000,7 +13179,7 @@ return exports;})();
   }
   function viewTests() {
     const ic = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
-    const items = [["mk-nieuws", "Nieuwtje: nieuw in de Maktabah", "Het nieuwtje dat spelers in de Maktabah zien"], ["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["kaart", "Gebedsmat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-ark", "Ark van Nuh-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-walvis", "Yunus en de vis-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-mier", "De wijze mier-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hoepoe", "De hop van Saba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kaaba", "De Ka’ba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-zakat", "Zakaat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-maan", "as-Sawm-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hira", "De grot Hira-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-medina", "De Profetenmoskee-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-uhud", "De berg Uhud-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kameel", "De kameel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-rehal", "De Koranstandaard-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-qalam", "De pen-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-fanous", "De lantaarn-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-sterren", "De sterrenhemel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-roos", "De roos-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-cadeau", "Het cadeau-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hart", "Het zachte hart-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-vrede", "De vredestak-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
+    const items = [["mk-nieuws", "Nieuwtje: nieuw in de Maktabah", "Het nieuwtje dat spelers in de Maktabah zien"], ["mk-terug", "Maktabah: back-up terugzetten", "Alleen kijken: de vraag voor het terugzetten"], ["mk-wis", "Maktabah: alles wissen", "Alleen kijken: de bevestiging voor het wissen"], ["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["kaart", "Gebedsmat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-ark", "Ark van Nuh-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-walvis", "Yunus en de vis-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-mier", "De wijze mier-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hoepoe", "De hop van Saba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kaaba", "De Ka’ba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-zakat", "Zakaat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-maan", "as-Sawm-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hira", "De grot Hira-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-medina", "De Profetenmoskee-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-uhud", "De berg Uhud-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kameel", "De kameel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-rehal", "De Koranstandaard-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-qalam", "De pen-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-fanous", "De lantaarn-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-sterren", "De sterrenhemel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-roos", "De roos-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-cadeau", "Het cadeau-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hart", "Het zachte hart-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-vrede", "De vredestak-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
     let h = '<div class="bd"><header class="bd-top"><button class="bd-ib" data-act="bd-ideas-back" aria-label="Terug naar beheer">' + ic('<path d="M15 18l-6-6 6-6"/>') + '</button><div class="bd-tt"><b>Meldingen testen</b><small>Tik om een melding te tonen</small></div><span style="width:44px"></span></header><main class="bd-m">';
     items.forEach(function (x) { h += '<button class="bd-idbtn" data-act="bd-test" data-t="' + x[0] + '"><span>' + x[1] + "<small>" + x[2] + "</small></span></button>"; });
     h += '<p class="bd-note">De melding verschijnt bovenop deze pagina. Sluit hem en je bent weer terug bij de lijst. Dit verandert niets in je voortgang.</p><p class="bd-ft">NurSpark Beheer · alleen zichtbaar voor de beheerder</p></main></div>';
@@ -19826,6 +20005,8 @@ return exports;})();
       case "bd-test": {
         if (!mkOwner() || !P) break; play("click");
         const t = el.dataset.t;
+        if (t === "mk-terug") mkdTerugVraag({ d: "3 december 2026", g: mkdSchoon({ mkNotities: [{ id: "n1", x: "Voorbeeld" }], mkPassages: [{ b: "quduri", i: 1 }] }) }, true);
+        if (t === "mk-wis") mkdWisVraag(true);
         if (t === "mk-nieuws") { const mn = NEWS.find(function (x) { return x.id === "n632-mk-zoeken"; }); if (mn) meldingDialog({ id: "newsWrap", badge: "NIEUW", title: mn.title, label: mn.label, text: mn.text, later: T("md.later") }); }
         else if (t === "welkom") welcomeDialog(false); else if (t === "welkomlang") { if (!imamWelcomeBack()) welcomeDialog(true); }
         else if (t === "gebed") { const nx = salNext(); if (nx) salRemDialog(nx.k, nx.at); else salRemDialog("dhuhr", 13 * 60); }
