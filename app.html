@@ -3547,6 +3547,31 @@ body:has(.mkw),body.dashfull:has(.mkw),body:has(.mk-ov),body.dashfull:has(.mk-ov
 .mk-hero .kdo-hn{margin:8px 6px 0;line-height:1.5;color:var(--muted,#4d5f55)}
 @media (prefers-color-scheme:dark){.mk-hero .kdo-hn{color:#cdbd97}}
 body.mk-typing .mkw-head,body.mk-typing .mk-hero{display:none}
+/* v621: Verder lezen-tegel en nieuwsbalk */
+.mk.mk-ov{padding-bottom:92px}
+.mk-hero .mkv{margin:22px 0 4px;text-align:center}
+.mk-hero .mkv-kop{margin:0 4px 10px;text-align:left;font-size:1.4rem;font-weight:900;color:var(--text,#1b4332)}
+.mk-hero .mkv-kaart{display:block;background:#f2ebda;border:1px solid #ddd0ac;border-radius:24px;padding:18px 20px 12px;box-shadow:0 8px 28px rgba(58,46,31,.12);color:#2a2a24}
+.mk-hero .mkv-ar{font-family:"Amiri","Scheherazade New",serif;font-weight:700;font-size:2.1rem;line-height:1.8;color:#3a2e1f}
+.mk-hero .mkv-nm{margin:2px 0 0;font-size:1.15rem;font-weight:900;color:#3a2e1f}
+.mk-hero .mkv-au{display:block;margin:2px 0 12px;font-size:.85rem;font-weight:700;color:#6b5a30}
+.mk-hero .mkv-bar{display:block;width:100%;height:5px;border-radius:9px;background:#ddd0ac;overflow:hidden}
+.mk-hero .mkv-bar span{display:block;height:100%;background:#9a7626}
+.mk-hero .mkv-st{margin:8px 0 12px;font-size:.9rem;font-weight:700;color:#5d5747}
+.mk-hero .mkv-kn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:#3a2e1f;color:#f7e7b4;font:inherit;font-size:1rem;font-weight:900;cursor:pointer}
+.mk-hero .mkv-ander{appearance:none;display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:transparent;color:#6b5a30;font:inherit;font-size:.9rem;font-weight:800;text-decoration:underline;cursor:pointer}
+@media (prefers-color-scheme:dark){.mk-hero .mkv-kop{color:#f3dfa2}.mk-hero .mkv-kn{background:#c9a24a;color:#1b2a1f}}
+.mk-nieuws{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:stretch;background:#2b2116;border-top:3px solid #c9a24a;padding-bottom:env(safe-area-inset-bottom,0px)}
+.mk-nieuws>b{flex:none;display:flex;align-items:center;padding:0 12px;background:#c9a24a;color:#1b1408;font-size:.82rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;z-index:1}
+.mk-loop{appearance:none;flex:1;min-width:0;overflow:hidden;border:0;background:transparent;padding:0;min-height:48px;color:#fbf3dc;font:inherit;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+.mk-band{display:inline-flex;white-space:nowrap;animation:mkLoop 40s linear infinite}
+.mk-band span{padding-left:20px}
+.mk-band span::after{content:"◆";margin-left:20px;color:#c9a24a;font-size:.7rem}
+.mk-loop[aria-pressed=true] .mk-band{animation-play-state:paused}
+.mk-loop:focus-visible{outline:3px solid #ffd54f;outline-offset:-3px}
+@keyframes mkLoop{to{transform:translateX(-50%)}}
+body.mk-typing .mk-nieuws,body.mk-lezer-open .mk-nieuws{display:none}
+@media (prefers-reduced-motion:reduce){.mk-band{animation:none;white-space:normal;display:block;padding:6px 0}.mk-band span{display:block;font-size:.82rem}.mk-band span+span{display:none}.mk-loop{max-height:96px;overflow-y:auto}}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
 @media (prefers-color-scheme: dark) {
@@ -9997,7 +10022,7 @@ return exports;})();
     document.body.classList.remove("mk-lezer-open"); mkBoek = null; mkBladUpd = null;
   }
   function mkLezerOpen(id) {
-    mkLezerSluit(); mkBoek = id;
+    mkLezerSluit(); mkBoek = id; mkOpslag("mkLaatst", id);
     const el = document.createElement("div"); el.id = "mkLezer"; el.className = "mkl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Boek lezen");
     el.innerHTML = mkLezerHtml();
     el.addEventListener("click", function (e) {
@@ -10090,24 +10115,27 @@ return exports;})();
     const stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
     bl.scrollBy({ left: d * stap, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+  /* v621: Verder lezen als grote tegel (zoals Tadabbur), onder de datum */
   function mkVerderHtml() {
-    let r = "";
-    MK_BIB.some(function (b) {
-      if (!b.klaar || !MK_BIB_TEKST[b.id]) return false;
-      const i = parseInt(mkOpslag("mkBlad_" + b.id), 10), n = MK_BIB_TEKST[b.id].stukken.length + 2;
-      if (!(i > 0) || i >= n) return false;
-      const pct = Math.round(i / (n - 1) * 100);
-      r = '<section class="mkv" aria-label="Verder lezen"><h3 class="mkv-kop">Verder lezen</h3><div class="mkv-kaart"><span class="mkv-img" aria-hidden="true">' + mkCover(b) + '</span><div class="mkv-tx"><span class="mkv-au">' + esc(b.auteur.replace(/ Abu Hafs Umar/, "")) + "</span><b>" + esc(b.t) + '</b><div class="mkv-rij"><span class="mkv-bar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span><span class="mkv-pct">' + pct + '%</span></div></div><button type="button" class="mkv-kn" data-boek="' + b.id + '" aria-label="Lees verder in ' + esc(b.t) + '">Lees nu</button></div></section>';
-      return true;
-    });
-    return r;
+    const kan = MK_BIB.filter(function (b) { return b.klaar && MK_BIB_TEKST[b.id]; });
+    const pos = function (b) { const i = parseInt(mkOpslag("mkBlad_" + b.id), 10); return i > 0 && i < MK_BIB_TEKST[b.id].stukken.length + 2 ? i : 0; };
+    const laatst = mkOpslag("mkLaatst");
+    const b = kan.filter(function (x) { return x.id === laatst && pos(x); })[0] || kan.filter(pos)[0] || kan[0];
+    if (!b) return "";
+    const i = pos(b), n = MK_BIB_TEKST[b.id].stukken.length, blz = Math.min(i, n), pct = i ? Math.round(blz / n * 100) : 0, kn = i ? "Verder lezen" : "Begin met lezen";
+    return '<section class="mkv" aria-label="Verder lezen"><h3 class="mkv-kop">Verder lezen</h3><div class="mkv-kaart"><div class="mkv-ar" lang="ar" dir="rtl">' + b.ar + '</div><p class="mkv-nm">' + esc(b.t) + '</p><p class="mkv-au">' + esc(b.kort) + '</p><span class="mkv-bar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span><p class="mkv-st">' + (i ? "Verder bij bladzijde " + blz + " van " + n : "Nog niet begonnen") + '</p><button type="button" class="mkv-kn" data-boek="' + b.id + '" aria-label="' + kn + ": " + esc(b.t) + '">' + kn + '</button><button type="button" class="mkv-ander" data-mkgo="bib">Kies een ander boek</button></div></section>';
+  }
+  /* v621: de waarschuwing als lopende nieuwsbalk onderaan */
+  function mkNieuwsHtml() {
+    const t = "Dit is een concept. De Nederlandse vertaling is een eerste versie en is nog niet nagekeken door een geleerde. Gebruik dit boek om te leren en te lezen, niet als fatwa. Heb je een vraag over je Salah, Wudhu of ander gebod? Vraag het aan je imam of een geleerde.";
+    return '<div class="mk-nieuws" role="note"><b>Let op</b><button type="button" class="mk-loop" aria-pressed="false" aria-label="Let op: ' + t + ' Tik om de balk stil te zetten of weer te laten lopen."><span class="mk-band" aria-hidden="true"><span>' + t + '</span><span>' + t + "</span></span></button></div>";
   }
   function mkBibToon() { const el = document.getElementById("mkBib"); if (el) el.innerHTML = mkBibInner(); }
   function mkHomePaneel() {
     const pijl = '<svg class="mkh-pijl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const ic = function (d) { return '<span class="mkh-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg></span>"; };
     const tg = function (go, d, t, s) { return '<button type="button" class="mkh-tegel" data-mkgo="' + go + '">' + ic(d) + '<span class="mkh-tx"><b>' + t + "</b><span>" + s + "</span></span>" + pijl + "</button>"; };
-    let h = '<div class="mkh" id="mkHome"><div id="mkVerder">' + mkVerderHtml() + '</div><div class="mkh-tegels">' +
+    let h = '<div class="mkh" id="mkHome"><div class="mkh-tegels">' +
       tg("bib", '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.5l3.8-1 3 15-3.8 1z"/>', "Bibliotheek", "Klassieke boeken, Arabisch met Nederlands") +
       tg("enc", '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>', "Encyclopedie", "Zoek een term en lees de uitleg") +
       tg("had", '<path d="M7 4h10a2 2 0 012 2v14H9a2 2 0 01-2-2z"/><path d="M7 18a2 2 0 01-2-2V6a2 2 0 012-2"/><path d="M11 9h5M11 13h5"/>', "Hadith", "Per onderwerp, met keten en gradatie") +
@@ -10152,7 +10180,7 @@ return exports;})();
     if (mkw) return viewMkw();
     const tab = function (k, t) { return '<button class="mk-tab" data-mk="' + k + '" aria-pressed="' + (mkTab === k) + '">' + t + "</button>"; };
     let h = mkHead("Concept · nog niet nagekeken");
-    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/welkom.webp" alt="" width="1376" height="768">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '</div><div class="mk-waar" role="note"><b>Let op: dit is een concept.</b> De Nederlandse vertaling is een eerste versie en is nog niet nagekeken door een geleerde. Gebruik dit boek om te leren en te lezen, niet als fatwa. Heb je een vraag over je Salah, Wudhu of ander gebod? Vraag het aan je imam of een geleerde.</div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
+    h += '<section class="mk mk-ov"><div class="mk-hero" id="mkHero"' + (mkTab === "home" ? "" : " hidden") + '><div class="mk-hkaart"><img src="maktabah/welkom.webp" alt="" width="1376" height="768">' + kdoDateHtml().replace('<p class="kdo-hn">', '</div><p class="kdo-hn">') + (kdoDateHtml().indexOf("kdo-hn") === -1 ? "</div>" : "") + '<div id="mkVerder">' + mkVerderHtml() + '</div></div><label class="mk-zk"><span class="sr-only">Zoek een term</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
       '<input id="mkIn" type="search" placeholder="Zoek een term, bijv. Wudhu" value="' + esc(mkQ) + '" autocomplete="off"></label><div class="mk-sug" id="mkSug" role="group" aria-label="Suggesties" hidden></div>' +
       '<div class="mk-tabs" role="group" aria-label="Onderdeel">' + tab("home", "Start") + tab("alle", "Alles") + tab("enc", "Encyclopedie") + tab("bib", "Bibliotheek") + tab("had", "Hadith") + "</div>" +
@@ -10163,7 +10191,7 @@ return exports;})();
     });
     h += mkHomePaneel() + mkBibPaneel() +
       '<div class="mk-leeg-blok" data-leeg="geen">Niets gevonden. Probeer een ander woord, bijv. Wudhu, braken of Niyyah.</div></div>' + mkHadPaneel() + '</section>';
-    return h;
+    return h + mkNieuwsHtml();
   }
   let mkTermen = null;
   function mkSugBouw() {
@@ -10274,6 +10302,14 @@ return exports;})();
       mkBoekKlik(e);
     });
     if (bibP) bibP.addEventListener("click", mkBoekKlik);
+    const heroP = document.getElementById("mkHero");
+    if (heroP) heroP.addEventListener("click", function (e) {
+      const g = e.target.closest && e.target.closest("[data-mkgo]");
+      if (g) { mkGo(g.dataset.mkgo); return; }
+      mkBoekKlik(e);
+    });
+    const loop = document.querySelector(".mk-loop");
+    if (loop) loop.addEventListener("click", function () { loop.setAttribute("aria-pressed", String(loop.getAttribute("aria-pressed") !== "true")); });
     mkLezerSluit();
     mkFilter();
   }
