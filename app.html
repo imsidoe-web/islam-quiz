@@ -11300,7 +11300,7 @@ return exports;})();
   }
   function afterMaktabahRender() {
     mkStudieStart();
-    const rij = document.querySelector(".mk-ov .mk-tabs"); if (rij) { rij.addEventListener("scroll", function () { mkTabRand(rij); }, { passive: true }); requestAnimationFrame(mkTabZicht); }
+    const rij = document.querySelector(".mk-ov .mk-tabs"); if (rij) { rij.addEventListener("pointerdown", function (e) { if (document.body.classList.contains("mk-typing")) e.preventDefault(); }); rij.addEventListener("scroll", function () { mkTabRand(rij); }, { passive: true }); requestAnimationFrame(mkTabZicht); }
     const inp = document.getElementById("mkIn");
     if (inp) {
       const zk = document.getElementById("mkZkBoek");
