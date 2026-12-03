@@ -3517,7 +3517,11 @@ body.kosmos .rad-inv-ban { background: rgba(8,12,40,.95); border-color: #3fe6d0;
 @media (prefers-reduced-motion:reduce){.mk-badge i{animation:none}}
 /* v107: Maktabah-scherm */
 .mk{display:flex;flex-direction:column;gap:12px;padding:16px 0 28px}
-html:not([data-nur-theme="light"]) body:has(.hub-head + .mk), html:not([data-nur-theme="light"]) body.dashfull:has(.hub-head + .mk) { background: radial-gradient(120% 60% at 50% 0%, #3a2e1f 0%, #261f16 55%, #1d1812 100%) fixed, #1d1812; color: #f4ead4; }
+@media (prefers-color-scheme: dark) {
+  body:has(.hub-head + .mk), body.dashfull:has(.hub-head + .mk) { background: radial-gradient(120% 60% at 50% 0%, #3a2e1f 0%, #261f16 55%, #1d1812 100%) fixed, #1d1812; color: #f4ead4; }
+  .mk .mkv-kop { color: #f3dfa2; }
+  .mk .mkh-voet { color: #cdbd97; }
+}
 .mk-waar{background:#fff4d6;color:#4a3a10;border:2px solid #c9a24a;border-radius:14px;padding:10px 14px;font-size:.88rem;line-height:1.5;text-align:left}
 .mk-waar b{color:#7a5a0a}
 .mk-zk{display:flex;align-items:center;gap:8px;background:#fbf8ef;color:#16503e;border:2px solid #c9a24a;border-radius:14px;padding:4px 12px}
