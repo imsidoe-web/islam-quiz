@@ -9275,6 +9275,7 @@ return exports;})();
     const grid = document.getElementById("badgesGrid");
     if (!grid || !P) return;
     let h = "";
+    if (((P.edities || {})["rajab-1448"] || {}).kist) h += '<div class="badge-section">Speciale edities</div><div class="badge-card unlocked grand" style="--bc:#c9962e"><div class="badge-icon"><img src="spel/edities/rajab-badge.webp" width="104" height="104" alt=""></div><div class="badge-title">Rajab-badge</div><div class="badge-desc">Speciale editie<br>Rajab 1448</div><div class="badge-status-tag">' + T("bdg.st.got") + "</div></div>";
     MODES.forEach(function (lv) {
       h += '<div class="badge-section">' + modeName(lv) + (lv === "beginner" ? NEW_LABEL_H() : "") + "</div>";
       landsFor(lv).forEach(function (c) {
@@ -13294,6 +13295,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v648", t: "Rajab-kaart: nieuwe gouden Rajab-badge in de schatkist en bij je badges." },
     { v: "v647", t: "Rajab-kaart: Rajab-badge staat weer op één regel onder de schatkist." },
     { v: "v646", t: "Rajab-kaart: eenvoudigere regel bovenaan, zonder datum: welke dag Rajab begint hangt af van de maan." },
     { v: "v645", t: "Rajab-kaart: regel bovenaan over 1 Rajab en de maanwaarneming." },

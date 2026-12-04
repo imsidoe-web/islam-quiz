@@ -76,6 +76,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .film{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:3px solid #d9b45a;margin:10px 0;background:#ead9b5}
 .film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film video{opacity:0;transition:opacity .4s}.film video.aan{opacity:1}
+.medaille{display:block;width:180px;height:180px;margin:10px auto;animation:stempelm .7s ease-out;filter:drop-shadow(0 0 14px rgba(255,200,70,.75))}
+.medaille.dof{filter:grayscale(1) opacity(.55);animation:none}
+@keyframes stempelm{from{transform:scale(.3) rotate(-30deg);opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -195,9 +198,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
       (st ? '<button class="knop" data-sluit>Terug naar de kaart</button><button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
   }
   function openKist() {
-    if (!alles()) return venster("<h2>Nog op slot</h2><p>Haal in alle drie de gebieden de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>Haal in alle drie de gebieden de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
     D.kist = true; bewaar(); toon([523, 659, 784, 1046, 1318]);
-    venster('<h2>Alhamdulillah!</h2><div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.badge) + "</div><p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p><p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
   }
   /* Opening: eerst meteen het stilstaande beeld; de video komt er alleen overheen als dat prettig kan */
   function rustig() { const c = navigator.connection || {}; return matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "") || navigator.onLine === false; }
