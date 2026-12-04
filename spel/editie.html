@@ -232,7 +232,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     $("ov").querySelector(".kaart").scrollTop = 0;
   }
   function openKist() {
-    if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>Haal in alle 3 de landen de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    const open = E.gebieden.filter(function (g, i) { return !gebiedKlaar(i); }).map(function (g) { return g.naam; }), n = E.gebieden.length;
+    const stand = (n - open.length) + " van " + n + " landen klaar. Nog spelen: " + (open.length > 1 ? open.slice(0, -1).join(", ") + " en " : "") + open[open.length - 1] + ". Dan gaat de schatkist open.";
+    if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>" + esc(stand) + "</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
     const voor = waarde(); D.kist = true; bewaar(); const erbij = waarde() - voor; toon([523, 659, 784, 1046, 1318]);
     venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p>" + gems(erbij) + "<p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
   }
