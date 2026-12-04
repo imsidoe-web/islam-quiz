@@ -3,6 +3,7 @@
 window.EDITIE = {
   id: "rajab-1448", naam: "Rajab", ar: "رَجَب", sub: "Speciale editie 1448",
   badge: "Rajab-badge",
+  intro: { video: "edities/rajab-intro.mp4", beeld: "edities/rajab-intro.webp", titel: "Welkom in Rajab", tekst: "Tijd om te zaaien, in shaa Allah.", alt: "Een plantje groeit op een zandheuvel bij een oase, onder een gouden maan en ster, met waterdruppels en zachte glinsteringen." },
   gebieden: [
     { id: "beginner", naam: "Zaaien", niveau: "Beginner", stops: [
       { naam: "De maand leren kennen", v: [

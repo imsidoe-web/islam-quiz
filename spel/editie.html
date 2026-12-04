@@ -52,6 +52,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 #ov{position:fixed;inset:0;z-index:10;background:rgba(25,25,20,.62);display:flex;align-items:center;justify-content:center;padding:12px}
 #ov[hidden]{display:none}
 .kaart{width:100%;max-width:440px;max-height:100%;overflow-y:auto;background:linear-gradient(#fffbf2,#f8efd8);border:4px solid #d9b45a;border-radius:120px 120px 22px 22px/70px 70px 22px 22px;padding:30px 18px 18px;text-align:center}
+.kaart h2:focus{outline:none}
 .kaart h2{font-size:19px;color:#1f5c46;line-height:1.3;margin-bottom:6px}
 .kaart p{font-size:15px;line-height:1.45;margin:8px 0}
 .stap{font-size:12px;font-weight:900;color:#9a6f12;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
@@ -69,12 +70,16 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .stempel{width:132px;height:132px;margin:10px auto;border-radius:50%;border:5px double #9a6f12;background:radial-gradient(circle,#fff0bd,#e9bd4f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a3305;font-weight:900;transform:rotate(-7deg);animation:stempel .6s ease-out}
 .stempel span{font-family:Amiri,serif;font-size:30px;line-height:1.3}
 @keyframes stempel{from{transform:rotate(-7deg) scale(2);opacity:0}}
+#film{font-size:15px}
+.film{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:3px solid #d9b45a;margin:10px 0;background:#ead9b5}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film video{opacity:0;transition:opacity .4s}.film video.aan{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header id="top"><div class="rij"><button class="rond" id="terug" aria-label="Terug naar de app">‹</button><div class="tt"><h1 id="titel"></h1><small id="sub"></small></div><span class="tot" id="tot"></span></div><nav id="spring" aria-label="Spring naar een gebied"></nav></header>
+<header id="top"><div class="rij"><button class="rond" id="terug" aria-label="Terug naar de app">‹</button><div class="tt"><h1 id="titel"></h1><small id="sub"></small></div><button class="rond" id="film" aria-label="Bekijk de opening opnieuw" hidden>▶</button><span class="tot" id="tot"></span></div><nav id="spring" aria-label="Spring naar een gebied"></nav></header>
 <main id="scroll"><div id="wereld"></div></main>
 <button id="dag"></button>
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
@@ -192,6 +197,18 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     D.kist = true; bewaar(); toon([523, 659, 784, 1046, 1318]);
     venster('<h2>Alhamdulillah!</h2><div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.badge) + "</div><p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
   }
+  /* Opening: eerst meteen het stilstaande beeld; de video komt er alleen overheen als dat prettig kan */
+  function rustig() { const c = navigator.connection || {}; return matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "") || navigator.onLine === false; }
+  function intro() {
+    const I = E.intro; if (!I) return;
+    venster("<h2>" + esc(I.titel) + '</h2><div class="film"><img src="' + I.beeld + '" alt="' + esc(I.alt) + '"></div><p>' + esc(I.tekst) + '</p><button class="knop" data-sluit id="over">' + (rustig() ? "Naar de kaart" : "Overslaan") + "</button>", I.titel);
+    if (rustig()) return;
+    const v = document.createElement("video"), knop = $("over"); v.muted = true; v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.preload = "auto";
+    const weg = function () { v.remove(); knop.textContent = "Naar de kaart"; };
+    v.onplaying = function () { v.classList.add("aan"); }; v.onended = function () { knop.textContent = "Naar de kaart"; }; v.onerror = weg;
+    v.src = I.video; $("ov").querySelector(".film").appendChild(v);
+    const p = v.play(); if (p) p.catch(weg);
+  }
   function vandaag() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function dagQuiz() {
     const alle = STOPS.reduce(function (a, x) { return a.concat(x.s.v); }, []).concat(E.extra || []), dag = vandaag();
@@ -209,11 +226,12 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     else if (b.dataset.spring !== undefined) { const i = +b.dataset.spring, t = $("scroll"); t.scrollTo({ top: BORD[i] / H * $("wereld").offsetHeight - t.clientHeight * .82, behavior: "smooth" }); }
     else if (b.id === "kist") openKist();
     else if (b.id === "dag") dagQuiz();
+    else if (b.id === "film") intro();
     else if (b.dataset.sluit !== undefined) { sluit(); if (terugFocus && terugFocus.id === "dag") $("dag").focus(); }
     else if (b.dataset.opnieuw !== undefined) speel(+b.dataset.opnieuw);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("ov").hidden) sluit(); else if (inApp) post({ type: "close" }); } });
-  function start(x) { lees(x); teken(); if (!klaar) { klaar = true; requestAnimationFrame(naarStop); } }
+  function start(x) { lees(x); teken(); if (!klaar) { klaar = true; $("film").hidden = !E.intro; requestAnimationFrame(function () { naarStop(); if (E.intro && !D.gezien.intro) { D.gezien.intro = 1; bewaar(); intro(); } }); } }
   if (inApp) {
     window.addEventListener("message", function (e) { if (e.origin === location.origin && e.source === window.parent && e.data && e.data.nurspark && e.data.type === "edInit") start(e.data.data); });
     post({ type: "edReady", id: E.id });
