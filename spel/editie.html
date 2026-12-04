@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NurSpark speciale editie</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;background:#f6ecd6;color:#2b2415;font-family:Nunito,"Trebuchet MS",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid #1f5c46;outline-offset:3px}
+#top{position:fixed;z-index:5;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:rgba(253,248,236,.96);border-bottom:2px solid #d9b45a;box-shadow:0 3px 12px rgba(90,60,10,.16)}
+.rij{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto}
+.rond{width:44px;height:44px;border-radius:50%;border:2px solid #d9b45a;background:#fffaf0;font-size:24px;font-weight:900;color:#1f5c46;flex:0 0 44px}
+h1{font-size:19px;color:#1f5c46;line-height:1.15}
+h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
+#top small{display:block;font-size:12px;font-weight:700;color:#7a6637}
+.tt{flex:1;min-width:0}
+.tot{font-weight:900;background:#1f5c46;color:#ffe9a8;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+#spring{display:flex;gap:6px;max-width:520px;margin:8px auto 0}
+#spring button{flex:1;border-radius:999px;border:2px solid #d9b45a;background:#fffaf0;font-weight:800;font-size:13px;padding:7px 4px;color:#1f5c46}
+#scroll{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden}
+#scroll{background:linear-gradient(#14213f 50%,#f4e3ba 50%)}
+#wereld{margin-bottom:0;position:relative;width:100%;max-width:520px;margin:0 auto;overflow:hidden}
+#wereld svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.ding{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 5px rgba(70,45,10,.28))}
+.palm{transform-origin:50% 100%;animation:wieg 6s ease-in-out infinite}
+@keyframes wieg{50%{transform:rotate(1.6deg)}}
+.glim{animation:glim 3.5s ease-in-out infinite}
+@keyframes glim{50%{filter:drop-shadow(0 0 14px rgba(255,214,110,.95))}}
+.stop{position:absolute;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:5px solid #f0c75a;background:radial-gradient(circle at 35% 30%,#4fae86,#1f5c46 70%);color:#fff;font-size:28px;font-weight:900;box-shadow:0 6px 0 #9a6f12,0 10px 18px rgba(60,40,5,.35),inset 0 3px 0 rgba(255,255,255,.35)}
+.stop.dicht{background:radial-gradient(circle at 35% 30%,#d8cdb4,#988b6c 72%);border-color:#e9dcb8;box-shadow:0 6px 0 #8a7d5c,0 10px 16px rgba(60,40,5,.3)}
+.stop.nieuw{animation:puls 1.8s ease-in-out infinite}
+@keyframes puls{50%{box-shadow:0 6px 0 #9a6f12,0 0 0 12px rgba(255,221,120,.45)}}
+.stop .vink{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:#fffaf0;color:#1f5c46;border:2px solid #d9b45a;font-size:16px;line-height:24px}
+.label{position:absolute;transform:translateX(-50%);width:170px;text-align:center;pointer-events:none}
+.label b{display:inline-block;background:rgba(255,250,240,.95);border:2px solid #d9b45a;border-radius:12px;padding:3px 9px;font-size:13px;color:#1f5c46;line-height:1.2}
+.sterren{display:block;font-size:22px;line-height:1.1;letter-spacing:2px;color:#ffc933;text-shadow:0 1px 0 #7a540a,0 0 3px #7a540a}
+.sterren i{font-style:normal;color:rgba(110,90,50,.32);text-shadow:none}
+.bord{position:absolute;left:50%;transform:translate(-50%,-50%);width:min(84%,330px);background:linear-gradient(#fffaf0,#f6e8c4);border:3px solid #d9b45a;border-radius:18px;text-align:center;padding:8px 12px;box-shadow:0 8px 16px rgba(60,40,5,.25)}
+.bord b{display:block;font-size:18px;color:#1f5c46}
+.bord small{font-weight:800;font-size:12px;color:#7a6637}
+.bord.klaar{background:linear-gradient(#fff3c9,#f1cd6a)}
+#kist{position:absolute;transform:translate(-50%,-50%);background:none;border:0;width:130px}
+#kist img{width:100%;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+#kist.dicht img{filter:grayscale(.55) drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+#kist span{display:inline-block;background:#fffaf0;border:2px solid #d9b45a;border-radius:12px;padding:3px 10px;font-weight:900;font-size:13px;color:#1f5c46}
+#dag{position:fixed;z-index:5;right:max(12px,calc(50% - 248px));bottom:calc(env(safe-area-inset-bottom) + 14px);border:3px solid #f0c75a;border-radius:20px;background:linear-gradient(#2f7a5c,#1f5c46);color:#fff;font-weight:900;font-size:14px;padding:11px 15px;box-shadow:0 6px 16px rgba(30,20,0,.4);text-align:center;line-height:1.2}
+#dag small{display:block;font-size:11px;color:#ffe9a8}
+#ov{position:fixed;inset:0;z-index:10;background:rgba(25,25,20,.62);display:flex;align-items:center;justify-content:center;padding:12px}
+#ov[hidden]{display:none}
+.kaart{width:100%;max-width:440px;max-height:100%;overflow-y:auto;background:linear-gradient(#fffbf2,#f8efd8);border:4px solid #d9b45a;border-radius:120px 120px 22px 22px/70px 70px 22px 22px;padding:30px 18px 18px;text-align:center}
+.kaart h2{font-size:19px;color:#1f5c46;line-height:1.3;margin-bottom:6px}
+.kaart p{font-size:15px;line-height:1.45;margin:8px 0}
+.stap{font-size:12px;font-weight:900;color:#9a6f12;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.opt{display:block;width:100%;min-height:52px;margin-top:10px;padding:12px 14px;border-radius:16px;border:2px solid #d9b45a;background:#fff;font-weight:800;font-size:16px;text-align:left}
+.opt.goed{background:#d9f2e2;border-color:#1f7a4c;color:#0f4a2c}
+.opt.fout{background:#fbe0d8;border-color:#b4462c;color:#6e2412}
+.opt:disabled{cursor:default;color:#2b2415}.opt.goed:disabled{color:#0f4a2c}.opt.fout:disabled{color:#6e2412}
+.weet{margin-top:12px;border:2px dashed #b8902f;border-radius:14px;background:#fff6da;padding:10px 12px;text-align:left;font-size:14px;line-height:1.45}
+.weet b{display:block;color:#9a6f12;margin-bottom:2px}
+.knop{display:block;width:100%;margin-top:14px;border:3px solid #f0c75a;border-radius:999px;background:linear-gradient(#2f7a5c,#1f5c46);color:#fff;font-weight:900;font-size:17px;padding:12px}
+.knop:disabled{opacity:.5;cursor:default}
+.knop.licht{background:#fffaf0;color:#1f5c46;border-color:#d9b45a;font-size:15px}
+.groot{font-size:44px;color:#ffc933;text-shadow:0 2px 0 #7a540a,0 0 5px #7a540a;letter-spacing:4px}
+.groot i{font-style:normal;color:rgba(110,90,50,.28);text-shadow:none}
+.stempel{width:132px;height:132px;margin:10px auto;border-radius:50%;border:5px double #9a6f12;background:radial-gradient(circle,#fff0bd,#e9bd4f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a3305;font-weight:900;transform:rotate(-7deg);animation:stempel .6s ease-out}
+.stempel span{font-family:Amiri,serif;font-size:30px;line-height:1.3}
+@keyframes stempel{from{transform:rotate(-7deg) scale(2);opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header id="top"><div class="rij"><button class="rond" id="terug" aria-label="Terug naar de app">‹</button><div class="tt"><h1 id="titel"></h1><small id="sub"></small></div><span class="tot" id="tot"></span></div><nav id="spring" aria-label="Spring naar een gebied"></nav></header>
+<main id="scroll"><div id="wereld"></div></main>
+<button id="dag"></button>
+<div id="ov" hidden role="dialog" aria-modal="true"></div>
+<p class="sr" id="zeg" aria-live="polite"></p>
+<script src="edities/rajab-1448.js"></script>
+<script>
+(function () {
+  "use strict";
+  const E = window.EDITIE, Q = new URLSearchParams(location.search), SND = Q.get("snd") === "1", inApp = window.parent !== window;
+  const KEY = "nurspark-editie-" + E.id, STOPS = [];
+  E.gebieden.forEach(function (g, gi) { g.stops.forEach(function (s, si) { STOPS.push({ g: gi, si: si, s: s, k: g.id + (si + 1), n: STOPS.length + 1 }); }); });
+  /* hoogte van de wereld in ontwerp-eenheden (breedte 400); onder = begin */
+  const H = 2200;
+  const POS = [[130, 1810], [275, 1620], [135, 1260], [270, 1070], [135, 700], [270, 510]];
+  const BORD = [1955, 1430, 870], KIST = [200, 305];
+  let D = { s: {}, d: {}, kist: false, gezien: {} }, klaar = false;
+  const $ = function (id) { return document.getElementById(id); };
+  const esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  const post = function (m) { if (inApp) { m.nurspark = true; parent.postMessage(m, location.origin); } };
+  function lees(x) { x = x || {}; D = { s: x.s || {}, d: x.d || {}, kist: !!x.kist, gezien: x.gezien || {} }; }
+  function bewaar() { if (inApp) post({ type: "edSave", id: E.id, data: D }); else try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  const ster = function (k) { return D.s[k] || 0; };
+  const open = function (i) { const st = STOPS[i]; return st.si === 0 || ster(STOPS[i - 1].k) > 0; };
+  const gebiedKlaar = function (gi) { return STOPS.filter(function (x) { return x.g === gi; }).every(function (x) { return ster(x.k) > 0; }); };
+  const alles = function () { return E.gebieden.every(function (_, i) { return gebiedKlaar(i); }); };
+  const sterTxt = function (n) { return "★".repeat(n) + "<i>" + "★".repeat(3 - n) + "</i>"; };
+  let ac = null;
+  function toon(fs) { if (!SND) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); fs.forEach(function (f, i) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .12; o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .36); }); } catch (e) {} }
+
+  const px = function (x) { return (x / 4) + "%"; }, py = function (y) { return (y / H * 100) + "%"; };
+  function ding(src, x, y, w, cls, delay) { return '<img class="ding ' + (cls || "") + '" src="../reiskaart-glans/' + src + '.webp" alt="" style="left:' + px(x) + ";top:" + py(y) + ";width:" + px(w) + (delay ? ";animation-delay:-" + delay + "s" : "") + '">'; }
+  function decor() {
+    /* onder: stille ochtend · midden: oase · boven: avond met lantaarns. Geen figuren; de nachtreis alleen als lucht en sterren. */
+    return ding("duin", -50, 1975, 160) + ding("duin-goud", 300, 1985, 150) + ding("palmboom", 282, 1735, 110, "palm") + ding("tent", 4, 1610, 130) + ding("kameel-rust", 292, 1835, 96) + ding("palmboom", -18, 1450, 100, "palm", 2) +
+      ding("oase", 235, 1250, 165) + ding("palmboom", 300, 1140, 105, "palm", 1) + ding("palmboom", 4, 1060, 100, "palm", 3) + ding("waterput", 8, 1340, 104) + ding("grasbos", 352, 1290, 42, "palm", 4) + ding("koran-standaard", 20, 940, 92) + ding("palmboom", 305, 935, 88, "palm", 5) +
+      ding("nachtmoskee", 262, 640, 130) + ding("lantaarn", 8, 480, 56, "glim") + ding("lantaarn", 336, 405, 52, "glim", 1) + ding("palmboom", 0, 600, 78, "palm", 2) + ding("lamp", 335, 790, 40, "glim", 2);
+  }
+  function lucht() {
+    let s = "", r = 7; const rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    for (let i = 0; i < 80; i++) { const y = rnd() * 640; s += '<circle cx="' + (rnd() * 400).toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rnd() * 1.4 + .5).toFixed(1) + '" fill="#fff6d0" opacity="' + (1 - y / 760).toFixed(2) + '"/>'; }
+    let pad = "M200 2060 C200 1960 130 1920 130 1810";
+    for (let i = 1; i < POS.length; i++) { const a = POS[i - 1], b = POS[i], m = (a[1] + b[1]) / 2; pad += " C" + a[0] + " " + m + " " + b[0] + " " + m + " " + b[0] + " " + b[1]; }
+    pad += " C270 410 200 420 200 340";
+    return '<svg class="bg" viewBox="0 0 400 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#14213f"/><stop offset=".18" stop-color="#34406b"/><stop offset=".30" stop-color="#c98f8a"/><stop offset=".40" stop-color="#f4cf94"/><stop offset=".52" stop-color="#bfe3e4"/><stop offset=".72" stop-color="#cfeaf0"/><stop offset="1" stop-color="#fdf1d4"/></linearGradient></defs>' +
+      '<rect width="400" height="' + H + '" fill="url(#l)"/>' + s + '<rect y="2050" width="400" height="150" fill="#f4e3ba"/>' +
+      '<path d="M322 205a30 30 0 1 0 28 42a24 24 0 1 1-28-42z" fill="#ffe6a0"/>' +
+      '<path d="M0 520Q110 440 220 500T400 470V900H0Z" fill="#a98a73" opacity=".75"/><path d="M0 640Q120 580 250 650T400 610V1000H0Z" fill="#d6ac78"/>' +
+      '<path d="M0 870Q100 800 230 880T400 850V1500H0Z" fill="#ecd29c"/><path d="M0 1150Q140 1080 270 1170T400 1140V1700H0Z" fill="#e6c88c"/>' +
+      '<path d="M0 1420Q110 1360 220 1440T400 1400V2060H0Z" fill="#f1dcae"/><path d="M0 1700Q150 1630 280 1720T400 1690V2060H0Z" fill="#ead09a"/><path d="M0 1930Q130 1880 260 1950T400 1920V2060H0Z" fill="#f4e3ba"/>' +
+      '<path d="' + pad + '" fill="none" stroke="#b98a3c" stroke-width="34" stroke-linecap="round" opacity=".55"/><path d="' + pad + '" fill="none" stroke="#fff3d2" stroke-width="26" stroke-linecap="round"/><path d="' + pad + '" fill="none" stroke="#d9b45a" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/></svg>';
+  }
+  function teken() {
+    $("titel").innerHTML = esc(E.naam) + '<span lang="ar">' + E.ar + "</span>"; $("sub").textContent = E.sub; document.title = "NurSpark · " + E.naam;
+    const t = STOPS.reduce(function (n, x) { return n + ster(x.k); }, 0); $("tot").textContent = "★ " + t + "/" + STOPS.length * 3; $("tot").setAttribute("aria-label", t + " van " + STOPS.length * 3 + " sterren");
+    $("spring").innerHTML = E.gebieden.map(function (g, i) { return '<button data-spring="' + i + '">' + (gebiedKlaar(i) ? "✓ " : "") + esc(g.niveau) + "</button>"; }).join("");
+    const w = $("wereld"); w.style.aspectRatio = "400 / " + H;
+    let h = lucht() + decor();
+    E.gebieden.forEach(function (g, i) { const k = gebiedKlaar(i); h += '<div class="bord' + (k ? " klaar" : "") + '" id="gebied' + i + '" style="top:' + py(BORD[i]) + '"><b>' + (i + 1) + ". " + esc(g.naam) + "</b><small>" + esc(g.niveau) + (k ? " · stempel behaald ✓" : "") + "</small></div>"; });
+    STOPS.forEach(function (x, i) {
+      const p = POS[i], o = open(i), n = ster(x.k);
+      h += '<button class="stop' + (o ? (n ? "" : " nieuw") : " dicht") + '" data-stop="' + i + '" style="left:' + px(p[0]) + ";top:" + py(p[1]) + '" aria-label="Stop ' + x.n + ", " + esc(x.s.naam) + ", " + esc(E.gebieden[x.g].niveau) + (o ? (n ? ", " + n + " van 3 sterren" : ", open") : ", nog op slot") + '">' + (o ? x.n : "🔒") + (n ? '<span class="vink" aria-hidden="true">✓</span>' : "") + "</button>";
+      h += '<div class="label" aria-hidden="true" style="left:' + px(p[0]) + ";top:calc(" + py(p[1]) + ' + 44px)">' + (o ? '<span class="sterren">' + sterTxt(n) + "</span>" : "") + "<b>" + esc(x.s.naam) + "</b></div>";
+    });
+    h += '<button id="kist" class="' + (alles() ? "glim" : "dicht") + '" style="left:' + px(KIST[0]) + ";top:" + py(KIST[1]) + '" aria-label="Schatkist met de ' + esc(E.badge) + (alles() ? (D.kist ? ", geopend" : ", klaar om te openen") : ", nog op slot") + '"><img src="../reiskaart-glans/schatkist.webp" alt=""><span>' + (D.kist ? "✓ " + esc(E.badge) : alles() ? "Open mij!" : "🔒 " + esc(E.badge)) + "</span></button>";
+    w.innerHTML = h;
+    const gedaan = D.d[vandaag()] !== undefined;
+    $("dag").innerHTML = (gedaan ? "✓ " : "☀ ") + "Quiz van de Dag<small>" + (gedaan ? "morgen weer een vraag" : "1 vraag over " + esc(E.naam)) + "</small>";
+  }
+  function naarStop() { let i = 0; for (let k = 0; k < STOPS.length; k++) { if (open(k) && !ster(STOPS[k].k)) { i = k; break; } } const t = $("scroll"), y = POS[i][1] / H * $("wereld").offsetHeight; t.scrollTop = i === 0 ? t.scrollHeight : y - t.clientHeight * .55; }
+
+  let terugFocus = null;
+  function venster(html, label) { if ($("ov").hidden) terugFocus = document.activeElement; $("ov").hidden = false; $("ov").setAttribute("aria-label", label); $("ov").innerHTML = '<div class="kaart">' + html + "</div>"; const f = $("ov").querySelector("h2"); if (f) { f.tabIndex = -1; f.focus(); } ["top", "scroll", "dag"].forEach(function (i) { $(i).setAttribute("aria-hidden", "true"); $(i).inert = true; }); }
+  function sluit() { clearTimeout(wacht); $("ov").hidden = true; $("ov").innerHTML = ""; ["top", "scroll", "dag"].forEach(function (i) { $(i).removeAttribute("aria-hidden"); $(i).inert = false; }); const y = $("scroll").scrollTop; teken(); $("scroll").scrollTop = y; }
+  const hussel = function (a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  let wacht = null;
+  function vraag(q, kop, na) {
+    const opts = hussel([0, 1, 2]);
+    venster('<div class="stap">' + esc(kop) + "</div><h2>" + esc(q[0]) + "</h2>" + opts.map(function (i) { return '<button class="opt" data-o="' + i + '">' + esc(q[1][i]) + "</button>"; }).join("") + '<div id="na"></div><button class="knop licht" data-sluit>Terug naar de kaart</button>', kop);
+    $("ov").querySelectorAll(".opt").forEach(function (b) {
+      b.onclick = function () {
+        const goed = +b.dataset.o === q[2];
+        $("ov").querySelectorAll(".opt").forEach(function (x) { x.disabled = true; if (+x.dataset.o === q[2]) { x.classList.add("goed"); x.textContent = "✓ " + x.textContent; } });
+        if (!goed) { b.classList.add("fout"); b.textContent = "✗ " + b.textContent; }
+        toon(goed ? [660, 880] : [260]);
+        $("zeg").textContent = (goed ? "Goed! " : "Helaas. Het goede antwoord is: " + q[1][q[2]] + ". ") + (q[3] ? "Goed om te weten: " + q[3] : "");
+        $("na").innerHTML = (q[3] ? '<div class="weet"><b>Goed om te weten</b>' + esc(q[3]) + "</div>" : "") + '<button class="knop" id="verder" disabled>Verder</button>';
+        wacht = setTimeout(function () { const v = $("verder"); if (v) { v.disabled = false; v.focus({ preventScroll: true }); } }, 2000);
+        $("verder").onclick = function () { na(goed); };
+        $("verder").scrollIntoView({ block: "nearest" });
+        na.gekozen && na.gekozen(goed);
+      };
+    });
+  }
+  function speel(i) {
+    const x = STOPS[i], vragen = hussel(x.s.v); let n = 0, goed = 0;
+    (function volgende() {
+      if (n >= vragen.length) return uitslag(i, goed, vragen.length);
+      vraag(vragen[n], x.s.naam + " · vraag " + (n + 1) + " van " + vragen.length, function (ok) { if (ok) goed++; n++; volgende(); });
+    })();
+  }
+  function uitslag(i, goed, van) {
+    const x = STOPS[i], st = goed >= van ? 3 : goed === van - 1 ? 2 : goed === van - 2 ? 1 : 0, wasKlaar = gebiedKlaar(x.g);
+    if (st > ster(x.k)) { D.s[x.k] = st; bewaar(); }
+    const stempel = !wasKlaar && gebiedKlaar(x.g);
+    toon(st ? [523, 659, 784, 1046] : [392, 330]);
+    venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2><p>" +
+      (st === 3 ? "Maa Shaa Allah, alles goed!" : st ? "Mooi gedaan! Wil je alle drie de sterren? Speel gerust nog eens." : "Nog niet gehaald. Voor 1 ster heb je er 3 goed nodig. Probeer het rustig nog eens.") + "</p>" +
+      (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan staat voor je klaar." : "") + "</p>" : "") +
+      (st ? '<button class="knop" data-sluit>Terug naar de kaart</button><button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
+  }
+  function openKist() {
+    if (!alles()) return venster("<h2>Nog op slot</h2><p>Haal in alle drie de gebieden de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    D.kist = true; bewaar(); toon([523, 659, 784, 1046, 1318]);
+    venster('<h2>Alhamdulillah!</h2><div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.badge) + "</div><p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+  }
+  function vandaag() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function dagQuiz() {
+    const alle = STOPS.reduce(function (a, x) { return a.concat(x.s.v); }, []).concat(E.extra || []), dag = vandaag();
+    if (D.d[dag] !== undefined) return venster("<h2>Vandaag gedaan ✓</h2><p>Morgen staat er een nieuwe vraag klaar, in shaa Allah.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Quiz van de Dag");
+    const nr = Math.floor(Date.parse(dag + "T00:00:00Z") / 864e5), q = alle[(nr * 7) % alle.length];
+    const na = function () { sluit(); };
+    na.gekozen = function (ok) { D.d[dag] = ok ? 1 : 0; bewaar(); };
+    vraag(q, "Quiz van de Dag", na);
+  }
+
+  document.addEventListener("click", function (e) {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "terug") { if (inApp) post({ type: "close" }); else location.href = "/spel"; }
+    else if (b.dataset.stop !== undefined) { const i = +b.dataset.stop; if (open(i)) speel(i); else venster("<h2>Nog op slot</h2><p>Haal eerst minstens 1 ster bij stop " + i + ".</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Op slot"); }
+    else if (b.dataset.spring !== undefined) { const i = +b.dataset.spring, t = $("scroll"); t.scrollTo({ top: BORD[i] / H * $("wereld").offsetHeight - t.clientHeight * .82, behavior: "smooth" }); }
+    else if (b.id === "kist") openKist();
+    else if (b.id === "dag") dagQuiz();
+    else if (b.dataset.sluit !== undefined) { sluit(); if (terugFocus && terugFocus.id === "dag") $("dag").focus(); }
+    else if (b.dataset.opnieuw !== undefined) speel(+b.dataset.opnieuw);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("ov").hidden) sluit(); else if (inApp) post({ type: "close" }); } });
+  function start(x) { lees(x); teken(); if (!klaar) { klaar = true; requestAnimationFrame(naarStop); } }
+  if (inApp) {
+    window.addEventListener("message", function (e) { if (e.origin === location.origin && e.source === window.parent && e.data && e.data.nurspark && e.data.type === "edInit") start(e.data.data); });
+    post({ type: "edReady", id: E.id });
+  } else { let x = null; try { x = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} start(x); }
+})();
+</script>
+</body>
+</html>
