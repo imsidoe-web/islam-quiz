@@ -131,20 +131,20 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     beginner: {   /* Zaaien: zachte ochtend, jonge plantjes */
       lucht: ["#f2b7a0", "#fbd9ae", "#fdeccb", "#dff0e4", "#cfeadf", "#f6e9c4"], ster: 0, maan: false,
       berg: ["#b9a27e", "#c9b98a", "#cfc98e", "#d9d399", "#e6d9a2", "#ead9a8", "#efdfb2", "#f4e3ba"], heuvel: "#c7b07f", onder: "#f4e3ba",
-      ding: function () { return ding("grasbos", 18, 560, 62, "palm") + ding("grasbos", 322, 620, 56, "palm", 2) + ding("tent", 6, 720, 124) + ding("waterput", 268, 800, 110) + ding("grasbos", 40, 860, 70, "palm", 3) + ding("palmboom", 306, 960, 86, "palm", 1) + ding("grasbos", 290, 1050, 60, "palm", 4) + ding("palmboom", -14, 990, 96, "palm") + ding("duin", -50, 1190, 160) + ding("grasbos", 340, 1170, 54, "palm", 5) + ding("grasbos", 4, 450, 48, "palm", 1) + ding("grasbos", 352, 440, 44, "palm", 3); } },
+      ding: function () { return ding("grasbos", 18, 560, 62, "palm") + ding("grasbos", 322, 620, 56, "palm", 2) + ding("waterput", 268, 800, 110) + ding("grasbos", 40, 860, 70, "palm", 3) + ding("palmboom", 306, 960, 86, "palm", 1) + ding("grasbos", 290, 1050, 60, "palm", 4) + ding("palmboom", -14, 990, 96, "palm") + ding("duin", -50, 1190, 160) + ding("grasbos", 340, 1170, 54, "palm", 5) + ding("grasbos", 4, 450, 48, "palm", 1) + ding("grasbos", 352, 440, 44, "palm", 3); } },
     gevorderd: {  /* Stilstaan: rustige oase */
       lucht: ["#6fb7d6", "#9fd3e4", "#c6e8ea", "#e4f3e6", "#f4ecc8", "#f1dcae"], ster: 0, maan: false,
       berg: ["#9c9a86", "#b3a17c", "#d6ac78", "#e2bd82", "#ecd29c", "#e6c88c", "#f1dcae", "#f4e3ba"], heuvel: "#c3a77c", onder: "#f4e3ba",
-      ding: function () { return ding("palmboom", 0, 470, 96, "palm") + ding("palmboom", 306, 520, 88, "palm", 2) + ding("oase", 8, 750, 175) + ding("palmboom", 306, 780, 106, "palm", 1) + ding("grasbos", 168, 830, 46, "palm", 4) + ding("kameel-rust", 288, 960, 100) + ding("palmboom", -18, 960, 104, "palm", 3) + ding("oase", 235, 1165, 150) + ding("palmboom", 0, 1160, 84, "palm", 5) + ding("duin-goud", 300, 1220, 150); } },
+      ding: function () { return ding("palmboom", 0, 470, 96, "palm") + ding("palmboom", 306, 520, 88, "palm", 2) + ding("palmboom", 306, 780, 106, "palm", 1) + ding("grasbos", 168, 830, 46, "palm", 4) + ding("kameel-rust", 288, 960, 100) + ding("palmboom", -18, 960, 104, "palm", 3) + ding("oase", 235, 1165, 150) + ding("palmboom", 0, 1160, 84, "palm", 5) + ding("duin-goud", 300, 1220, 150); } },
     ervaren: {    /* Verdiepen: avond met sterren en lantaarns */
       lucht: ["#0f1a33", "#1b2748", "#2c3560", "#514a72", "#7b6377", "#a98a74"], ster: 120, maan: true,
       berg: ["#4a4668", "#5d4f6b", "#6e5a6a", "#7e6768", "#8f7766", "#9d8564", "#ab9168", "#b89d70"], heuvel: "#8b7a86", onder: "#b89d70",
-      ding: function () { return ding("lantaarn", 10, 470, 58, "glim") + ding("lantaarn", 332, 440, 56, "glim", 1) + ding("nachtmoskee", 248, 780, 144) + ding("koran-standaard", 14, 750, 100) + ding("lamp", 338, 620, 42, "glim", 2) + ding("lantaarn", 24, 940, 50, "glim", 3) + ding("palmboom", -14, 1010, 92, "palm", 2) + ding("lantaarn", 326, 950, 52, "glim", 2) + ding("lamp", 322, 1150, 46, "glim", 1) + ding("duin", -40, 1200, 150); } }
+      ding: function () { return ding("lantaarn", 10, 470, 58, "glim") + ding("lantaarn", 332, 440, 56, "glim", 1) + ding("nachtmoskee", 248, 780, 144) + ding("lamp", 338, 620, 42, "glim", 2) + ding("lantaarn", 24, 940, 50, "glim", 3) + ding("palmboom", -14, 1010, 92, "palm", 2) + ding("lantaarn", 326, 950, 52, "glim", 2)  + ding("duin", -40, 1200, 150); } }
   };
   const thema = function () { return THEMA[E.gebieden[LAND].id] || THEMA.beginner; };
   function decor() {
     const g = E.gebieden[LAND];
-    return ding("ihsanpoort", 78, 133, 244, "glim") + thema().ding() + (g.beeld ? '<img class="ding glim" src="' + g.beeld + '" alt="" style="left:' + px(g.beeldX || 8) + ";top:" + py(g.beeldY || 600) + ";width:" + px(g.beeldW || 150) + '">' : "");
+    return ding("ihsanpoort", 78, 133, 244, "glim") + thema().ding() + (g.beeld ? '<img class="ding" src="' + g.beeld + '" alt="" style="left:' + px(g.beeldX || 8) + ";top:" + py(g.beeldY || 600) + ";width:" + px(g.beeldW || 150) + ';filter:drop-shadow(0 8px 7px rgba(40,25,5,.35))">' : "");
   }
   function lucht() {
     const T = thema(); let s = "", r = 7; const rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };

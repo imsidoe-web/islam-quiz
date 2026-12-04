@@ -7,7 +7,7 @@ window.EDITIE = {
   noot: "Rajab begint op 1 Rajab. Welke dag dat is, hangt af van de maan.",
   intro: { video: "edities/rajab-intro.mp4", beeld: "edities/rajab-intro.webp", titel: "Welkom in Rajab", tekst: "Tijd om te zaaien, in shaa Allah.", alt: "Een plantje groeit op een zandheuvel bij een oase, onder een gouden maan en ster, met waterdruppels en zachte glinsteringen." },
   gebieden: [
-    { id: "beginner", naam: "Zaaien", niveau: "Beginner", stops: [
+    { id: "beginner", naam: "Zaaien", niveau: "Beginner", beeld: "edities/rajab-zaaien.webp", beeldX: 8, beeldY: 625, beeldW: 164, stops: [
       { naam: "De maand leren kennen",
         stil: { titel: "Even stilstaan", tekst: "Rajab is de 7e maand en een van de vier heilige maanden. Ramadan komt dichterbij.", vraag: "Hoe sta ik er nu voor met Allah?", daad: "Neem vandaag 5 rustige minuten zonder telefoon." },
         v: [
@@ -24,7 +24,7 @@ window.EDITIE = {
         ["Je hebt ruzie met iemand. Wat past bij deze maand?", ["Negeren", "Erover roddelen", "Het goedmaken"], 2],
         ["Welke goede gewoonte kun je nu opbouwen?", ["Laat opblijven", "Dagelijks Qur'an lezen", "Meer winkelen"], 1],
         ["Hoeveel dagelijkse gebeden zijn verplicht gesteld tijdens de Mi'raj?", ["3", "5", "7"], 1] ] } ] },
-    { id: "gevorderd", naam: "Stilstaan", niveau: "Gevorderd", stops: [
+    { id: "gevorderd", naam: "Stilstaan", niveau: "Gevorderd", beeld: "edities/rajab-stilstaan.webp", beeldX: 2, beeldY: 618, beeldW: 178, stops: [
       { naam: "De heilige maand",
         stil: { titel: "Doe jezelf geen onrecht aan", tekst: "Dat zegt Allah over de heilige maanden (9:36). Let extra op je woorden en daden.", vraag: "Wie heb ik pijn gedaan, thuis, op het werk of online?", daad: "Bied je excuses aan of stuur een goed bericht." },
         v: [
@@ -41,7 +41,7 @@ window.EDITIE = {
         ["Welke dua wordt vaak gelezen?", ["De reisdua", "De dua voor het eten", "Zegen ons in Rajab en Sha'ban en laat ons Ramadan bereiken"], 2, "Deze dua komt uit een overlevering met een zwakke keten. Veel moslims lezen hem wel als smeekbede."],
         ["Je moet nog vasten inhalen. Wat is verstandig?", ["Nu beginnen", "Uitstellen", "Vergeten"], 0],
         ["Is vrijwillig vasten in Rajab verplicht?", ["Ja, de hele maand", "Nee", "Alleen op vrijdag"], 1, "Vasten in Rajab is vrijwillig. Heb je nog verplichte dagen in te halen? Daar kun je mee beginnen."] ] } ] },
-    { id: "ervaren", naam: "Verdiepen", niveau: "Ervaren", stops: [
+    { id: "ervaren", naam: "Verdiepen", niveau: "Ervaren", beeld: "edities/rajab-verdiepen.webp", beeldX: 6, beeldY: 612, beeldW: 166, stops: [
       { naam: "Overleveringen",
         stil: { titel: "Sha'ban niet vergeten", tekst: "De Profeet ﷺ vertelde dat mensen Sha'ban, tussen Rajab en Ramadan, vaak vergeten, en dat de daden dan naar Allah worden opgeheven (an-Nasa'i).", vraag: "Met welke daden wil ik die maand ingaan?", daad: "Kies één vrijwillige daad die je tot Ramadan volhoudt." },
         v: [
