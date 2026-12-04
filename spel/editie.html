@@ -43,8 +43,8 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .bord b{display:block;font-size:18px;color:#1f5c46}
 .bord small{font-weight:800;font-size:12px;color:#7a6637}
 .bord.klaar{background:linear-gradient(#fff3c9,#f1cd6a)}
-#kist{position:absolute;transform:translate(-50%,-50%);background:none;border:0;width:130px}
-#kist img{width:100%;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+#kist{position:absolute;transform:translate(-50%,-100%);background:none;border:0;width:34%;max-width:170px}
+#kist img{width:74%;margin:0 auto -4px;display:block;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
 #kist.dicht img{filter:grayscale(.55) drop-shadow(0 8px 8px rgba(0,0,0,.4))}
 #kist span{display:inline-block;background:#fffaf0;border:2px solid #d9b45a;border-radius:12px;padding:3px 10px;font-weight:900;font-size:13px;color:#1f5c46}
 #dag{position:fixed;z-index:5;right:max(12px,calc(50% - 248px));bottom:calc(env(safe-area-inset-bottom) + 14px);border:3px solid #f0c75a;border-radius:20px;background:linear-gradient(#2f7a5c,#1f5c46);color:#fff;font-weight:900;font-size:14px;padding:11px 15px;box-shadow:0 6px 16px rgba(30,20,0,.4);text-align:center;line-height:1.2}
@@ -89,7 +89,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   /* hoogte van de wereld in ontwerp-eenheden (breedte 400); onder = begin */
   const H = 2200;
   const POS = [[130, 1810], [275, 1620], [135, 1260], [270, 1070], [135, 700], [270, 510]];
-  const BORD = [1955, 1430, 870], KIST = [200, 305];
+  const BORD = [1955, 1430, 870], KIST = [200, 424];
   let D = { s: {}, d: {}, kist: false, gezien: {} }, klaar = false;
   const $ = function (id) { return document.getElementById(id); };
   const esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
@@ -108,7 +108,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   function ding(src, x, y, w, cls, delay) { return '<img class="ding ' + (cls || "") + '" src="../reiskaart-glans/' + src + '.webp" alt="" style="left:' + px(x) + ";top:" + py(y) + ";width:" + px(w) + (delay ? ";animation-delay:-" + delay + "s" : "") + '">'; }
   function decor() {
     /* onder: stille ochtend · midden: oase · boven: avond met lantaarns. Geen figuren; de nachtreis alleen als lucht en sterren. */
-    return ding("duin", -50, 1975, 160) + ding("duin-goud", 300, 1985, 150) + ding("palmboom", 282, 1735, 110, "palm") + ding("tent", 4, 1610, 130) + ding("kameel-rust", 292, 1835, 96) + ding("palmboom", -18, 1450, 100, "palm", 2) +
+    return ding("ihsanpoort", 78, 133, 244, "glim") + ding("duin", -50, 1975, 160) + ding("duin-goud", 300, 1985, 150) + ding("palmboom", 282, 1735, 110, "palm") + ding("tent", 4, 1610, 130) + ding("kameel-rust", 292, 1835, 96) + ding("palmboom", -18, 1450, 100, "palm", 2) +
       ding("oase", 235, 1250, 165) + ding("palmboom", 300, 1140, 105, "palm", 1) + ding("palmboom", 4, 1060, 100, "palm", 3) + ding("waterput", 8, 1340, 104) + ding("grasbos", 352, 1290, 42, "palm", 4) + ding("koran-standaard", 20, 940, 92) + ding("palmboom", 305, 935, 88, "palm", 5) +
       ding("nachtmoskee", 262, 640, 130) + ding("lantaarn", 8, 480, 56, "glim") + ding("lantaarn", 336, 405, 52, "glim", 1) + ding("palmboom", 0, 600, 78, "palm", 2) + ding("lamp", 335, 790, 40, "glim", 2);
   }
@@ -117,11 +117,12 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     for (let i = 0; i < 80; i++) { const y = rnd() * 640; s += '<circle cx="' + (rnd() * 400).toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rnd() * 1.4 + .5).toFixed(1) + '" fill="#fff6d0" opacity="' + (1 - y / 760).toFixed(2) + '"/>'; }
     let pad = "M200 2060 C200 1960 130 1920 130 1810";
     for (let i = 1; i < POS.length; i++) { const a = POS[i - 1], b = POS[i], m = (a[1] + b[1]) / 2; pad += " C" + a[0] + " " + m + " " + b[0] + " " + m + " " + b[0] + " " + b[1]; }
-    pad += " C270 410 200 420 200 340";
+    pad += " C270 440 200 450 200 380";
     return '<svg class="bg" viewBox="0 0 400 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#14213f"/><stop offset=".18" stop-color="#34406b"/><stop offset=".30" stop-color="#c98f8a"/><stop offset=".40" stop-color="#f4cf94"/><stop offset=".52" stop-color="#bfe3e4"/><stop offset=".72" stop-color="#cfeaf0"/><stop offset="1" stop-color="#fdf1d4"/></linearGradient></defs>' +
       '<rect width="400" height="' + H + '" fill="url(#l)"/>' + s + '<rect y="2050" width="400" height="150" fill="#f4e3ba"/>' +
-      '<path d="M322 205a30 30 0 1 0 28 42a24 24 0 1 1-28-42z" fill="#ffe6a0"/>' +
+      '<path d="M356 178a20 20 0 1 0 21 31a18 18 0 1 1-21-31z" fill="#ffe6a0"/>' +
+      '<path d="M0 400Q70 352 200 362T400 392V900H0Z" fill="#8f7b78"/><ellipse cx="200" cy="384" rx="135" ry="17" fill="#b49a82"/>' +
       '<path d="M0 520Q110 440 220 500T400 470V900H0Z" fill="#a98a73" opacity=".75"/><path d="M0 640Q120 580 250 650T400 610V1000H0Z" fill="#d6ac78"/>' +
       '<path d="M0 870Q100 800 230 880T400 850V1500H0Z" fill="#ecd29c"/><path d="M0 1150Q140 1080 270 1170T400 1140V1700H0Z" fill="#e6c88c"/>' +
       '<path d="M0 1420Q110 1360 220 1440T400 1400V2060H0Z" fill="#f1dcae"/><path d="M0 1700Q150 1630 280 1720T400 1690V2060H0Z" fill="#ead09a"/><path d="M0 1930Q130 1880 260 1950T400 1920V2060H0Z" fill="#f4e3ba"/>' +
