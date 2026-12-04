@@ -107,16 +107,19 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   const POS = [[130, 940], [270, 680]];   /* elk land: 2 levels */
   const BORD = 1110, KIST = [200, 424];
   let LAND = 0;
-  let D = { s: {}, d: {}, kist: false, gezien: {} }, klaar = false;
+  let D = { s: {}, d: {}, kist: false, lk: {}, gezien: {} }, klaar = false;
   const $ = function (id) { return document.getElementById(id); };
   const esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
   const post = function (m) { if (inApp) { m.nurspark = true; parent.postMessage(m, location.origin); } };
-  function lees(x) { x = x || {}; D = { s: x.s || {}, d: x.d || {}, kist: !!x.kist, gezien: x.gezien || {} }; }
+  function lees(x) { x = x || {}; D = { s: x.s || {}, d: x.d || {}, kist: !!x.kist, lk: x.lk || {}, gezien: x.gezien || {} }; }
   function bewaar() { if (inApp) post({ type: "edSave", id: E.id, data: D }); else try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
   const ster = function (k) { return D.s[k] || 0; };
   const open = function (i) { const st = STOPS[i]; return st.si === 0 || ster(STOPS[i - 1].k) > 0; };
   const gebiedKlaar = function (gi) { return STOPS.filter(function (x) { return x.g === gi; }).every(function (x) { return ster(x.k) > 0; }); };
   const alles = function () { return E.gebieden.every(function (_, i) { return gebiedKlaar(i); }); };
+  /* v656: elk land een eigen schatkist; wie de badge al heeft, heeft ze alle drie open */
+  const kistOpen = function (gi) { return D.kist || !!D.lk[E.gebieden[gi].id]; };
+  const finale = function (gi) { return E.gebieden.every(function (_, i) { return i === gi || gebiedKlaar(i); }); };
   /* edelstenen: zelfde telling als in de app (die betaalt ze uit) */
   function waarde() { let w = 0; STOPS.forEach(function (x) { const n = ster(x.k); if (n) w += 5 + 5 * n; }); E.gebieden.forEach(function (_, i) { if (gebiedKlaar(i)) w += 10; }); if (D.kist) w += 50; Object.keys(D.d).forEach(function (k) { if (D.d[k] === 1) w += 3; }); return w; }
   const gems = function (n) { return n > 0 && inApp ? '<p class="gems">💎 +' + n + " edelstenen</p>" : ""; };
@@ -175,7 +178,10 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
       h += '<button class="stop' + (o ? (n ? "" : " nieuw") : " dicht") + '" data-stop="' + i + '" style="left:' + px(p[0]) + ";top:" + py(p[1]) + '" aria-label="Level ' + (x.si + 1) + ", " + esc(x.s.naam) + ", " + esc(E.gebieden[x.g].niveau) + (o ? (n ? ", " + n + " van 3 sterren" : ", open") : ", nog op slot") + '">' + (o ? x.si + 1 : "🔒") + (n ? '<span class="vink" aria-hidden="true">✓</span>' : "") + "</button>";
       h += '<div class="label" aria-hidden="true" style="left:' + px(p[0]) + ";top:calc(" + py(p[1]) + ' + 44px)">' + (o ? '<span class="sterren">' + sterTxt(n) + "</span>" : "") + "<b>" + esc(x.s.naam) + "</b></div>";
     });
-    h += '<button id="kist" class="' + (alles() ? "glim" : "dicht") + '" style="left:' + px(KIST[0]) + ";top:" + py(KIST[1]) + '" aria-label="Schatkist met de ' + esc(E.badge) + (alles() ? (D.kist ? ", geopend" : ", klaar om te openen") : ", nog op slot") + '"><img src="../reiskaart-glans/schatkist.webp" alt=""><span>' + (D.kist ? "✓ " + esc(E.badge) : alles() ? "Open mij!" : "🔒 " + esc(E.badge)) + "</span></button>";
+    { const k = gebiedKlaar(LAND), o = k && kistOpen(LAND) && (D.kist || !alles()), g = E.gebieden[LAND];
+      const tekst = o ? (D.kist ? "✓ " + E.badge : "✓ Geopend") : k ? "Open mij!" : finale(LAND) ? "🔒 Finale" : "🔒 Schatkist";
+      const zeg = o ? "geopend" : k ? "klaar om te openen" : "nog op slot" + (finale(LAND) ? ", met de " + E.badge : "");
+      h += '<button id="kist" class="' + (k ? "glim" : "dicht") + '" style="left:' + px(KIST[0]) + ";top:" + py(KIST[1]) + '" aria-label="Schatkist van land ' + esc(g.naam) + ", " + esc(zeg) + '"><img src="../reiskaart-glans/schatkist.webp" alt=""><span>' + esc(tekst) + "</span></button>"; }
     w.innerHTML = h;
     const gedaan = D.d[vandaag()] !== undefined;
     $("dag").innerHTML = (gedaan ? "✓ " : "☀ ") + "Quiz van de Dag<small>" + (gedaan ? "morgen weer een vraag" : "1 vraag over " + esc(E.naam)) + "</small>";
@@ -220,7 +226,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     toon(st ? [523, 659, 784, 1046] : [392, 330]);
     venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2>" + gems(waarde() - voor) + "<p>" +
       (st === 3 ? "Maa Shaa Allah, alles goed!" : st ? "Mooi gedaan! Wil je alle drie de sterren? Speel gerust nog eens." : "Nog niet gehaald. Voor 1 ster heb je er 3 goed nodig. Probeer het rustig nog eens.") + "</p>" +
-      (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan in elk land staat voor je klaar." : " Kies bovenaan het volgende land.") + "</p>" : "") +
+      (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " Open de schatkist bovenaan: daar wacht ook de " + esc(E.badge) + "." : " Open de schatkist bovenaan in dit land.") + "</p>" : "") +
       (st ? (x.s.stil ? '<button class="knop" data-na="' + i + '">Verder</button>' : '<button class="knop" data-sluit>Terug naar de kaart</button>') + '<button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
   }
   /* moment van reflectie na een stop; met rij = alle momenten achter elkaar bekijken */
@@ -232,11 +238,20 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     $("ov").querySelector(".kaart").scrollTop = 0;
   }
   function openKist() {
-    const open = E.gebieden.filter(function (g, i) { return !gebiedKlaar(i); }).map(function (g) { return g.naam; }), n = E.gebieden.length;
-    const stand = (n - open.length) + " van " + n + " landen klaar. Nog spelen: " + (open.length > 1 ? open.slice(0, -1).join(", ") + " en " : "") + open[open.length - 1] + ". Dan gaat de schatkist open.";
-    if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>" + esc(stand) + "</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
-    const voor = waarde(); D.kist = true; bewaar(); const erbij = waarde() - voor; toon([523, 659, 784, 1046, 1318]);
-    venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p>" + gems(erbij) + "<p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    const g = E.gebieden[LAND], terug = '<button class="knop" data-sluit>Terug naar de kaart</button>';
+    const open = E.gebieden.filter(function (_, i) { return !gebiedKlaar(i); }).map(function (x) { return x.naam; }), n = E.gebieden.length;
+    const lijst = (open.length > 1 ? open.slice(0, -1).join(", ") + " en " : "") + (open[open.length - 1] || "");
+    const stand = (n - open.length) + " van " + n + " landen klaar. Nog spelen: " + lijst + ".";
+    if (!gebiedKlaar(LAND)) {
+      const f = finale(LAND);
+      return venster("<h2>Nog op slot</h2>" + (f ? "<img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p><b>Dit is de finale!</b> Maak " + esc(g.naam) + " klaar en je krijgt de " + esc(E.badge) + ".</p>" : "<p>Maak dit land klaar om de kist te openen.</p><p>" + esc(stand) + " Bij het 3e land krijg je de " + esc(E.badge) + ".</p>") + terug, "Schatkist");
+    }
+    const voor = waarde(), nieuw = !kistOpen(LAND) || (alles() && !D.kist);
+    D.lk[g.id] = 1; if (alles()) D.kist = true; bewaar();
+    const erbij = waarde() - voor; if (nieuw) toon([523, 659, 784, 1046, 1318]);
+    const stempel = '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(g.naam) + "</div>" + (inApp ? "<p>Bij dit land hoorden 10 edelstenen. Die heb je al gekregen. ✓</p>" : "");
+    if (D.kist) return venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p>" + gems(erbij) + "<p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + terug, "Schatkist");
+    venster("<h2>Maa Shaa Allah!</h2>" + stempel + "<p><b>De stempel van " + esc(g.niveau) + " is van jou.</b></p><p>" + esc(stand) + " Bij het 3e land krijg je de " + esc(E.badge) + ".</p>" + terug, "Schatkist");
   }
   /* Opening: eerst meteen het stilstaande beeld; de video komt er alleen overheen als dat prettig kan */
   function rustig() { const c = navigator.connection || {}; return matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "") || navigator.onLine === false; }

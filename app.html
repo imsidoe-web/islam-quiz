@@ -13308,6 +13308,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+  { v: "v656", t: "Rajab-kaart: elk land een eigen schatkist; het 3e land is de finale met de Rajab-badge" },
   { v: "v655", t: "Rajab-kaart: venster van de schatkist telt hoeveel landen klaar zijn en welke je nog moet spelen" },
   { v: "v654", t: "Rajab-kaart: plaatjes van Zaaien en Verdiepen vrij gezet (geen tegelrand of achterwand meer)" },
     { v: "v653", t: "Rajab-kaart: elk land heeft een eigen blikvanger (tuintje, oase met paviljoen, huis van kennis)." },
@@ -18926,7 +18927,7 @@ return exports;})();
     Object.keys(b || {}).forEach(function (id) {
       const x = o[id] || (o[id] = {}), y = b[id] || {};
       x.s = x.s || {}; Object.keys(y.s || {}).forEach(function (k) { x.s[k] = Math.max(x.s[k] || 0, y.s[k] || 0); });
-      x.d = Object.assign({}, y.d || {}, x.d || {}); x.gezien = Object.assign({}, y.gezien || {}, x.gezien || {}); x.kist = !!(x.kist || y.kist);
+      x.d = Object.assign({}, y.d || {}, x.d || {}); x.gezien = Object.assign({}, y.gezien || {}, x.gezien || {}); x.kist = !!(x.kist || y.kist); x.lk = Object.assign({}, y.lk || {}, x.lk || {});
       if (x.g || y.g) x.g = Math.max(x.g || 0, y.g || 0);   /* al uitbetaalde edelstenen */
     });
     return o;
