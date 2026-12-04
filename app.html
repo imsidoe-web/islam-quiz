@@ -3802,6 +3802,22 @@ mark.mks{background:rgba(116,184,132,.38);color:inherit;border-radius:3px;box-sh
 .mks-balk button{min-height:44px;padding:0 14px;border:1px solid #c9a24a;border-radius:12px;background:#fffdf8;color:#0f3b2e;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
 .mks-balk button:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
 .mkl .mkl-acties{gap:6px}
+.mki-start{display:flex;gap:8px;margin:10px 0 0}
+.mki-start button{flex:1;min-height:46px;padding:6px 10px;border:1px solid #c9a24a;border-radius:14px;background:#0f3b2e;color:#fbf3dc;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
+.mki{position:absolute;inset:0;z-index:20;background:rgba(15,30,24,.55);display:flex;align-items:flex-end;justify-content:center}
+.mki-vel{width:100%;max-width:780px;max-height:85%;display:flex;flex-direction:column;background:#faf7f2;color:#1c2420;border-radius:22px 22px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box}
+.mki-kop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mki-kop h3{margin:0;font-size:1.15rem;font-weight:900}
+.mki button{font:inherit;cursor:pointer;border:1px solid #d9ceb2;background:#fffdf8;color:inherit;border-radius:12px}
+.mki-kop button{width:44px;height:44px;font-weight:900}
+.mki ol{list-style:none;margin:10px 0 0;padding:2px;overflow-y:auto}
+.mki li{margin:0 0 6px}
+.mki li button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:8px 12px;text-align:left;font-weight:800}
+.mki li button.sub{width:calc(100% - 14px);margin-left:14px;font-weight:600}
+.mki li button small{opacity:.65}
+.mki li button[aria-current]{background:#0f3b2e;color:#fbf3dc;border-color:#c9a24a}
+.mki button:focus-visible,.mki-start button:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+@media (prefers-color-scheme:dark){.mki-vel{background:#14211c;color:#f4efe2}.mki button{background:#182a23;border-color:rgba(201,162,74,.45)}.mki li button[aria-current]{background:#c9a24a;color:#10291f}}
 .mkl .mkl-acties button{font-size:.8rem}
 @media (prefers-color-scheme:dark){.mkm mark.mks{background:rgba(116,184,132,.28);color:#f4efe2}}
 /* v633: melding bij een bladzijde */
@@ -10450,7 +10466,7 @@ return exports;})();
           '<div class="mkb-bar" aria-hidden="true"><span id="mkBladB"></span></div>' +
           '<div class="mkb-blad" id="mkBlad" tabindex="0" role="region" aria-label="Bladzijden van ' + esc(b.t) + '">' +
           '<article class="mkb-slide" aria-label="Titelblad"><p style="font-family:Amiri,serif;font-size:1.5rem;line-height:1.6;text-align:center;color:#16503e;margin:0" lang="ar" dir="rtl">' + esc(bm[0]) + '</p><p style="text-align:center;font-size:.8rem;color:#5d5747;margin:0 0 8px">' + esc(bm[1]) + '</p><p class="mkb-t" style="font-family:Amiri,serif;font-size:1.9rem;line-height:1.4;text-align:center;color:#0f3b2e;margin:6px 0" lang="ar" dir="rtl">' + b.ar + "</p><h3 style=\"margin:2px 0 4px;font-size:1.15rem;font-weight:900;color:#0f3b2e;text-align:center\">" + esc(b.t) + "</h3>" +
-          '<p style="text-align:center;margin:6px 0">' + mkChip(b) + (mkNagekeken(b) ? "" : ' <span class="mk-con">Nog niet nagekeken</span>') + '</p><div class="mk-waar" role="note"><b>Let op: dit is een concept.</b> Nog niet nagekeken door een geleerde. Geen fatwa. Vraag bij twijfel je imam.</div>' +
+          '<p style="text-align:center;margin:6px 0">' + mkChip(b) + (mkNagekeken(b) ? "" : ' <span class="mk-con">Nog niet nagekeken</span>') + '</p><div class="mk-waar" role="note"><b>Let op: dit is een concept.</b> Nog niet nagekeken door een geleerde. Geen fatwa. Vraag bij twijfel je imam.</div>' + mkIdxKnoppen(b.id) +
           '<p style="margin:10px 0 0;font-size:.86rem;color:#5d5747"><b>Schrijver:</b> ' + esc(b.auteur) + "<br><b>Onderdeel:</b> " + esc(b.s) + (b.deel ? "<br><b>Nu:</b> " + esc(b.deel) : "") + "<br><b>Arabische tekst:</b> " + esc(b.bronAr) + "<br><b>Nederlandse vertaling:</b> concept via Gemini, nog niet nagekeken door een geleerde.<br><b>Nagekeken door:</b> " + mkNagekekenHtml(b) + "</p>" +
           '<p class="mkb-hint">Veeg naar links om te beginnen →</p></article>';
         ss.forEach(function (p, i) {
@@ -10461,7 +10477,7 @@ return exports;})();
         h += '<article class="mkb-slide" aria-label="' + (cf[0] ? "Colofoon" : b.eind || "Einde") + '"><div class="mk-soort">' + (cf[0] ? "Colofoon" : b.eind || "Einde") + ' ' + mkChip(b) + '</div>' +
           (cf[0] ? '<div class="mk-ar" lang="ar" dir="rtl">' + esc(cf[0]) + '</div><div class="mk-nl"><p class="mk-nl-kop">Nederlands (concept)</p>' + esc(cf[1]) + '</div>' : "") +
           '<p style="margin:12px 0 0;font-size:.82rem;color:#5d5747;' + (cf[0] ? "border-top:1px dashed #d9ceb2;padding-top:9px" : "") + '"><b>Uitgave:</b> ' + esc(b.uitgave) + '<br><b>Nagekeken door:</b> ' + mkNagekekenHtml(b) + '</p></article>';
-        h += '</div><div class="mks-balk" id="mksBalk" hidden></div><div class="mkl-acties"><button type="button" id="mksKn" aria-pressed="false">Stift</button><button type="button" data-mkbew="1" id="mkBewKn" aria-pressed="false">Bewaar bladzijde</button><button type="button" data-mknot="1" id="mkNotKn">Notitie</button><button type="button" data-mkkop="1" id="mkKopKn">Kopieer bron</button></div><div class="mkb-nav"><button type="button" data-mkblad="-1" aria-label="Vorige bladzijde">‹ Vorige</button><span class="mkb-teller" id="mkBladN" aria-live="polite">Titelblad</span><button type="button" data-mkblad="1" aria-label="Volgende bladzijde">Volgende ›</button></div>';
+        h += '</div><div class="mks-balk" id="mksBalk" hidden></div><div class="mkl-acties">' + (mkIdxLijst(b.id).length ? '<button type="button" data-mkidx="1" aria-haspopup="dialog">Inhoud</button>' : "") + '<button type="button" id="mksKn" aria-pressed="false">Stift</button><button type="button" data-mkbew="1" id="mkBewKn" aria-pressed="false">Bewaar bladzijde</button><button type="button" data-mknot="1" id="mkNotKn">Notitie</button><button type="button" data-mkkop="1" id="mkKopKn">Kopieer bron</button></div><div class="mkb-nav"><button type="button" data-mkblad="-1" aria-label="Vorige bladzijde">‹ Vorige</button><span class="mkb-teller" id="mkBladN" aria-live="polite">Titelblad</span><button type="button" data-mkblad="1" aria-label="Volgende bladzijde">Volgende ›</button></div>';
         return h;
       }
     }
@@ -10489,6 +10505,7 @@ return exports;})();
     el.innerHTML = mkLezerHtml();
     el.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("#mksKn")) e.preventDefault(); });
     el.addEventListener("click", function (e) {
+      if (mkIdxKlik(e)) return;
       if (mkStiftKlik(e)) return;
       const bd = e.target.closest && e.target.closest("[data-mkblad]");
       if (bd) { play("click"); mkBladStap(parseInt(bd.dataset.mkblad, 10)); return; }
@@ -10505,6 +10522,44 @@ return exports;})();
     mkStiftAan = false; mkStiftStart = null; mkStiftWeg = ""; mkStiftTekenAlles(); mkBladStil = true; mkWeerToepas(); mkBladInit(); mkBladHerstel(); mkBladStil = false; const x = el.querySelector(".mkl-x"); if (x) x.focus();
   }
   let mkBladUpd = null, mkBladStil = true, mkLesI = 0;
+  /* v659: Inhoud in het boek; alleen uit de kopjes die al bij de stukjes staan, geen extra bladzijde */
+  function mkIdxLijst(id) {
+    const st = MK_BIB_TEKST[id], l = []; if (!st) return l;
+    st.stukken.forEach(function (p, i) { if (p[2] && (!l.length || l[l.length - 1].t !== p[2])) l.push({ t: p[2], van: i + 1 }); });
+    return l;
+  }
+  function mkIdxStart(id) { return mkIdxLijst(id).filter(function (x) { return x.t === "Hadith 1"; })[0] || null; }
+  function mkIdxKnoppen(id) {
+    const s = mkIdxStart(id);
+    return '<div class="mki-start">' + (mkIdxLijst(id).length ? '<button type="button" data-mkidx="1" aria-haspopup="dialog">Inhoud</button>' : "") +
+      '<button type="button" data-mkspring="' + (s ? s.van : 1) + '">' + (s ? "Direct naar Hadith 1" : "Direct beginnen") + "</button></div>";
+  }
+  function mkIdxSluit() {
+    const v = document.getElementById("mkIdx"); if (!v) return false; v.remove();
+    const k = document.querySelector("#mkLezer .mkl-acties [data-mkidx]"); if (k) k.focus({ preventScroll: true });
+    return true;
+  }
+  function mkIdxOpen() {
+    const el = document.getElementById("mkLezer"); if (!el || document.getElementById("mkIdx")) return;
+    const l = mkIdxLijst(mkBoek); let nu = -1; l.forEach(function (x, j) { if (x.van <= mkLesI) nu = j; });
+    const v = document.createElement("div"); v.id = "mkIdx"; v.className = "mki"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-labelledby", "mkIdxT");
+    v.innerHTML = '<div class="mki-vel"><div class="mki-kop"><h3 id="mkIdxT">Inhoud</h3><button type="button" data-mkidxdicht="1" aria-label="Sluit de inhoud">✕</button></div><ol>' +
+      l.map(function (x, j) { return '<li><button type="button" data-mkspring="' + x.van + '"' + (x.t.indexOf("Hoofdstuk") === 0 ? ' class="sub"' : "") + (j === nu ? ' aria-current="true"' : "") + "><span>" + esc(x.t) + "</span><small>" + x.van + "</small></button></li>"; }).join("") + "</ol></div>";
+    el.appendChild(v);
+    const k = v.querySelector("[aria-current]") || v.querySelector("[data-mkidxdicht]"); k.focus({ preventScroll: true }); if (nu > 0) k.scrollIntoView({ block: "center" });
+  }
+  function mkIdxSpring(i) {
+    const bl = document.getElementById("mkBlad"); if (!bl || bl.children.length < 2 || !(i > 0)) return;
+    mkIdxSluit(); const stap = bl.children[1].offsetLeft - bl.children[0].offsetLeft;
+    bl.style.scrollBehavior = "auto"; bl.scrollLeft = i * stap; bl.style.scrollBehavior = ""; if (mkBladUpd) mkBladUpd(); bl.focus({ preventScroll: true });
+  }
+  function mkIdxKlik(e) {
+    const t = e.target; if (!t.closest) return false;
+    if (t.closest("[data-mkidxdicht]") || t.id === "mkIdx") { play("click"); mkIdxSluit(); return true; }
+    const s = t.closest("[data-mkspring]"); if (s) { play("click"); mkIdxSpring(parseInt(s.dataset.mkspring, 10)); return true; }
+    if (t.closest("[data-mkidx]")) { play("click"); mkStiftSluit(); mkIdxOpen(); return true; }
+    return false;
+  }
   function mkBladInit() {
     const bl = document.getElementById("mkBlad"); mkBladUpd = null; if (!bl) return;
     const n = bl.children.length, txt = document.getElementById("mkBladN"), bar = document.getElementById("mkBladB");
@@ -11008,6 +11063,7 @@ return exports;})();
   function mkStiftUit() { mkStiftStartWeg(); mkStiftAan = false; mkStiftWeg = ""; mkStiftBalk(); }
   /* geselecteerde tekst (muis of lang indrukken) meteen markeren */
   function mkStiftSluit() {
+    if (mkIdxSluit()) return true;
     if (!document.getElementById("mkLezer") || !(mkStiftAan || mkStiftWeg)) return false;
     const oud = mkStiftStart; mkStiftUit(); if (oud) mkStiftTeken(oud.i);
     const kn = document.getElementById("mksKn"); if (kn) kn.focus(); return true;
@@ -11721,6 +11777,9 @@ return exports;})();
       label: "Rajab komt eraan. Loop de speciale Rajab-kaart: vragen, momenten van reflectie en een gouden badge. Bereid je rustig voor.",
       text: "Loop de speciale <b>Rajab-kaart</b>: vragen, momenten van reflectie en een gouden badge. Bereid je rustig voor.",
       go: { label: "Bekijk", fn: function () { openEditie("rajab-1448"); } } },
+    { id: "n659-mk-inhoud", scr: "maktabah", title: "Nieuw: Inhoud in de boeken",
+      label: "Nieuw in de Maktabah: in de boeken zit een knop Inhoud, en op het titelblad kun je direct beginnen.",
+      text: "In de boeken zit nu een knop <b>Inhoud</b>: tik op een hoofdstuk en je bent er meteen.<br>Op het titelblad kun je ook <b>direct beginnen</b>." },
     { id: "n658-mk-boeken", scr: "maktabah", title: "Foto in de Maktabah bijgewerkt",
       label: "Nieuw in de Maktabah: de open boeken op de sfeerfoto hebben nu rustige regels.",
       text: "De open boeken op de foto in de Maktabah hebben nu <b>rustige regels</b>." },
@@ -13160,6 +13219,10 @@ return exports;})();
   }
   /* ── Te controleren (v252): lijst voor de beheerder; vinkje wordt op dit toestel bewaard ── */
   const CONTROLE = [
+    { id: "mk-659", t: "Maktabah: Inhoud in de boeken",
+      v: "In een boek kon je niet naar een hoofdstuk springen of de voorstukken overslaan.",
+      n: "Knop Inhoud onderin en op het titelblad (Quduri, Bidayat, Nawawi), en Direct beginnen (bij Nawawi: Direct naar Hadith 1). Nasafi heeft geen kopjes, dus alleen Direct beginnen.",
+      c: "Test op je telefoon: Inhoud openen, springen, sluiten en de terugknop." },
     { id: "mk-658", t: "Maktabah: overzichtsfoto zonder nepschrift",
       v: "In de open boeken stond nepschrift en op de foto stond Sfeerbeeld · gemaakt met AI.",
       n: "Rustige regels in de twee grote boeken, houtsnijwerk iets vervaagd, tekstje op de foto weg. De AI-vermelding staat nu bij Bronnen & rechten.",
@@ -13326,6 +13389,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+  { v: "v659", t: "Maktabah: knop Inhoud in de boeken en Direct beginnen op het titelblad." },
   { v: "v658", t: "Maktabah: nepschrift op de foto vervangen door rustige regels; AI-tekstje verplaatst naar Bronnen & rechten." },
   { v: "v657", t: "Maktabah: vierde boek Al-Arba'in an-Nawawiyyah (42 hadith), met bordeauxrode kaft." },
   { v: "v656", t: "Rajab-kaart: elk land een eigen schatkist; het 3e land is de finale met de Rajab-badge" },
@@ -13565,7 +13629,7 @@ return exports;})();
   }
   function viewTests() {
     const ic = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
-    const items = [["rajab-rihlat", "Rajab: reflectie in de Rihlat", "Zo ziet de reflectie eruit die spelers 1 keer per dag krijgen"], ["rajab-nieuws", "Nieuwtje: Rajab komt eraan", "Het nieuwtje dat spelers een keer zien"], ["rajab-stil", "Rajab: de 6 reflecties", "Blader door alle momenten van reflectie, zonder eerst te spelen"], ["rajab", "Rajab-kaart (speciale editie)", "De kaart met 3 landen, sterren, stempels en Quiz van de Dag"], ["mk-foto-nieuws", "Nieuwtje: foto in de Maktabah bijgewerkt", "Het korte nieuwtje over de boeken op de foto"], ["mk-nieuws", "Nieuwtje: nieuw in de Maktabah", "Het nieuwtje dat spelers in de Maktabah zien"], ["mk-terug", "Maktabah: back-up terugzetten", "Alleen kijken: de vraag voor het terugzetten"], ["mk-wis", "Maktabah: alles wissen", "Alleen kijken: de bevestiging voor het wissen"], ["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["kaart", "Gebedsmat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-ark", "Ark van Nuh-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-walvis", "Yunus en de vis-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-mier", "De wijze mier-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hoepoe", "De hop van Saba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kaaba", "De Ka’ba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-zakat", "Zakaat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-maan", "as-Sawm-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hira", "De grot Hira-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-medina", "De Profetenmoskee-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-uhud", "De berg Uhud-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kameel", "De kameel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-rehal", "De Koranstandaard-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-qalam", "De pen-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-fanous", "De lantaarn-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-sterren", "De sterrenhemel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-roos", "De roos-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-cadeau", "Het cadeau-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hart", "Het zachte hart-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-vrede", "De vredestak-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
+    const items = [["rajab-rihlat", "Rajab: reflectie in de Rihlat", "Zo ziet de reflectie eruit die spelers 1 keer per dag krijgen"], ["rajab-nieuws", "Nieuwtje: Rajab komt eraan", "Het nieuwtje dat spelers een keer zien"], ["rajab-stil", "Rajab: de 6 reflecties", "Blader door alle momenten van reflectie, zonder eerst te spelen"], ["rajab", "Rajab-kaart (speciale editie)", "De kaart met 3 landen, sterren, stempels en Quiz van de Dag"], ["mk-inhoud-nieuws", "Nieuwtje: Inhoud in de boeken", "Het nieuwtje over de knop Inhoud"], ["mk-foto-nieuws", "Nieuwtje: foto in de Maktabah bijgewerkt", "Het korte nieuwtje over de boeken op de foto"], ["mk-nieuws", "Nieuwtje: nieuw in de Maktabah", "Het nieuwtje dat spelers in de Maktabah zien"], ["mk-terug", "Maktabah: back-up terugzetten", "Alleen kijken: de vraag voor het terugzetten"], ["mk-wis", "Maktabah: alles wissen", "Alleen kijken: de bevestiging voor het wissen"], ["welkom", "Welkom (elke dag)", "De groet de eerste keer per dag"], ["welkomlang", "Welkom na lange tijd", "Warm welkom na 3 dagen of langer"], ["gebed", "Gebedstijd", "Het eerstvolgende gebed, zoals de app het toont"], ["kaart", "Gebedsmat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-ark", "Ark van Nuh-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-walvis", "Yunus en de vis-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-mier", "De wijze mier-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hoepoe", "De hop van Saba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kaaba", "De Ka’ba-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-zakat", "Zakaat-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-maan", "as-Sawm-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hira", "De grot Hira-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-medina", "De Profetenmoskee-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-uhud", "De berg Uhud-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-kameel", "De kameel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-rehal", "De Koranstandaard-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-qalam", "De pen-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-fanous", "De lantaarn-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-sterren", "De sterrenhemel-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-roos", "De roos-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-cadeau", "Het cadeau-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-hart", "Het zachte hart-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["kaart-vrede", "De vredestak-kaart (nieuw)", "Alleen kijken: nieuw kaartvenster met Gemini-plaatje"], ["jummah", "Jummah Mubarak", "Alleen kijken: er wordt geen cadeau gegeven"], ["streak", "Streak in gevaar", "De herinnering aan je reeks"], ["nurplay", "Nieuw spel (NurPlay)", "Nieuws over Darb an-Nur"], ["feedback", "Nieuw: feedback", "Nieuws over de feedbackknop"], ["meldingvraag", "Meldingen aanzetten (vraag)", "Eenmalige vraag aan ingelogde spelers om meldingen aan te zetten"], ["feedbackvraag", "Feedback vragen (weekend)", "De vraag om feedback die in het weekend 's avonds komt"], ["schatkist", "Schatkist (nieuw scherm)", "Het scherm als je een schatkist opent"], ["beloning", "Beloning wacht op je", "De herinnering op de kaart"], ["ranglijst", "Ranglijst (land)", "Je plek tussen andere spelers, met verdiensten"], ["toets", "Toets (Het Gebed)", "Opent direct de toets van 10 vragen; verandert niets in je voortgang"], ["imam", "Virtuele Imam (herinnering aan foutjes)", "Imam met digibord en stem; verzonnen foutjes. Staat niet op het startscherm"], ["imamfout", "Virtuele Imam (na mislukt level)", "Zoals hij na een level verschijnt dat niet gehaald is"]];
     let h = '<div class="bd"><header class="bd-top"><button class="bd-ib" data-act="bd-ideas-back" aria-label="Terug naar beheer">' + ic('<path d="M15 18l-6-6 6-6"/>') + '</button><div class="bd-tt"><b>Meldingen testen</b><small>Tik om een melding te tonen</small></div><span style="width:44px"></span></header><main class="bd-m">';
     items.forEach(function (x) { h += '<button class="bd-idbtn" data-act="bd-test" data-t="' + x[0] + '"><span>' + x[1] + "<small>" + x[2] + "</small></span></button>"; });
     h += '<p class="bd-note">De melding verschijnt bovenop deze pagina. Sluit hem en je bent weer terug bij de lijst. Dit verandert niets in je voortgang.</p><p class="bd-ft">NurSpark Beheer · alleen zichtbaar voor de beheerder</p></main></div>';
@@ -20478,6 +20542,7 @@ return exports;})();
         if (t === "rajab") openEditie("rajab-1448");
         if (t === "mk-terug") mkdTerugVraag({ d: "3 december 2026", g: mkdSchoon({ mkNotities: [{ id: "n1", x: "Voorbeeld" }], mkPassages: [{ b: "quduri", i: 1 }] }) }, true);
         if (t === "mk-wis") mkdWisVraag(true);
+        if (t === "mk-inhoud-nieuws") { const mi = NEWS.find(function (x) { return x.id === "n659-mk-inhoud"; }); if (mi) meldingDialog({ id: "newsWrap", badge: "NIEUW", title: mi.title, label: mi.label, text: mi.text, later: T("md.later") }); }
         if (t === "mk-foto-nieuws") { const mf = NEWS.find(function (x) { return x.id === "n658-mk-boeken"; }); if (mf) meldingDialog({ id: "newsWrap", badge: "NIEUW", title: mf.title, label: mf.label, text: mf.text, later: T("md.later") }); }
         if (t === "mk-nieuws") { const mn = NEWS.find(function (x) { return x.id === "n657-mk-nawawi"; }); if (mn) meldingDialog({ id: "newsWrap", badge: "NIEUW", title: mn.title, label: mn.label, text: mn.text, later: T("md.later") }); }
         else if (t === "welkom") welcomeDialog(false); else if (t === "welkomlang") { if (!imamWelcomeBack()) welcomeDialog(true); }
