@@ -20,7 +20,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .tt{flex:1;min-width:0}
 .tot{font-weight:900;background:#1f5c46;color:#ffe9a8;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
 #spring{display:flex;gap:6px;max-width:520px;margin:8px auto 0}
-#spring button{flex:1;border-radius:999px;border:2px solid #d9b45a;background:#fffaf0;font-weight:800;font-size:13px;padding:7px 4px;color:#1f5c46}
+#spring button{flex:1;border-radius:16px;border:2px solid #d9b45a;background:#fffaf0;font-weight:800;font-size:13px;line-height:1.2;padding:6px 4px;color:#1f5c46}
+#spring button b{display:block}#spring button small{display:block;font-size:10.5px;color:#7a6637}
+#spring button.aan{background:linear-gradient(#2f7a5c,#1f5c46);color:#fff;border-color:#f0c75a;box-shadow:0 0 0 2px rgba(240,199,90,.45)}#spring button.aan small{color:#ffe9a8}
 #noot{max-width:520px;margin:7px auto 0;font-size:12px;font-weight:700;line-height:1.35;text-align:center;color:#6b5222}
 #noot:empty{display:none}
 #scroll{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden}
@@ -100,9 +102,10 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   const KEY = "nurspark-editie-" + E.id, STOPS = [];
   E.gebieden.forEach(function (g, gi) { g.stops.forEach(function (s, si) { STOPS.push({ g: gi, si: si, s: s, k: g.id + (si + 1), n: STOPS.length + 1 }); }); });
   /* hoogte van de wereld in ontwerp-eenheden (breedte 400); onder = begin */
-  const H = 2200;
-  const POS = [[130, 1810], [275, 1620], [135, 1260], [270, 1070], [135, 700], [270, 510]];
-  const BORD = [1955, 1430, 870], KIST = [200, 424];
+  const H = 1300;
+  const POS = [[130, 940], [270, 680]];   /* elk land: 2 levels */
+  const BORD = 1110, KIST = [200, 424];
+  let LAND = 0;
   let D = { s: {}, d: {}, kist: false, gezien: {} }, klaar = false;
   const $ = function (id) { return document.getElementById(id); };
   const esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
@@ -119,38 +122,53 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 
   const px = function (x) { return (x / 4) + "%"; }, py = function (y) { return (y / H * 100) + "%"; };
   function ding(src, x, y, w, cls, delay) { return '<img class="ding ' + (cls || "") + '" src="../reiskaart-glans/' + src + '.webp" alt="" style="left:' + px(x) + ";top:" + py(y) + ";width:" + px(w) + (delay ? ";animation-delay:-" + delay + "s" : "") + '">'; }
+  /* elk land een eigen sfeer. Geen figuren; de nachtreis alleen als lucht en sterren. */
+  const THEMA = {
+    beginner: {   /* Zaaien: zachte ochtend, jonge plantjes */
+      lucht: ["#f2b7a0", "#fbd9ae", "#fdeccb", "#dff0e4", "#cfeadf", "#f6e9c4"], ster: 0, maan: false,
+      berg: ["#b9a27e", "#c9b98a", "#cfc98e", "#d9d399", "#e6d9a2", "#ead9a8", "#efdfb2", "#f4e3ba"], heuvel: "#c7b07f", onder: "#f4e3ba",
+      ding: function () { return ding("grasbos", 18, 560, 62, "palm") + ding("grasbos", 322, 620, 56, "palm", 2) + ding("tent", 6, 720, 124) + ding("waterput", 268, 800, 110) + ding("grasbos", 40, 860, 70, "palm", 3) + ding("palmboom", 306, 960, 86, "palm", 1) + ding("grasbos", 290, 1050, 60, "palm", 4) + ding("palmboom", -14, 990, 96, "palm") + ding("duin", -50, 1190, 160) + ding("grasbos", 340, 1170, 54, "palm", 5) + ding("grasbos", 4, 450, 48, "palm", 1) + ding("grasbos", 352, 440, 44, "palm", 3); } },
+    gevorderd: {  /* Stilstaan: rustige oase */
+      lucht: ["#6fb7d6", "#9fd3e4", "#c6e8ea", "#e4f3e6", "#f4ecc8", "#f1dcae"], ster: 0, maan: false,
+      berg: ["#9c9a86", "#b3a17c", "#d6ac78", "#e2bd82", "#ecd29c", "#e6c88c", "#f1dcae", "#f4e3ba"], heuvel: "#c3a77c", onder: "#f4e3ba",
+      ding: function () { return ding("palmboom", 0, 470, 96, "palm") + ding("palmboom", 306, 520, 88, "palm", 2) + ding("oase", 8, 750, 175) + ding("palmboom", 306, 780, 106, "palm", 1) + ding("grasbos", 168, 830, 46, "palm", 4) + ding("kameel-rust", 288, 960, 100) + ding("palmboom", -18, 960, 104, "palm", 3) + ding("oase", 235, 1165, 150) + ding("palmboom", 0, 1160, 84, "palm", 5) + ding("duin-goud", 300, 1220, 150); } },
+    ervaren: {    /* Verdiepen: avond met sterren en lantaarns */
+      lucht: ["#0f1a33", "#1b2748", "#2c3560", "#514a72", "#7b6377", "#a98a74"], ster: 120, maan: true,
+      berg: ["#4a4668", "#5d4f6b", "#6e5a6a", "#7e6768", "#8f7766", "#9d8564", "#ab9168", "#b89d70"], heuvel: "#8b7a86", onder: "#b89d70",
+      ding: function () { return ding("lantaarn", 10, 470, 58, "glim") + ding("lantaarn", 332, 440, 56, "glim", 1) + ding("nachtmoskee", 248, 780, 144) + ding("koran-standaard", 14, 750, 100) + ding("lamp", 338, 620, 42, "glim", 2) + ding("lantaarn", 24, 940, 50, "glim", 3) + ding("palmboom", -14, 1010, 92, "palm", 2) + ding("lantaarn", 326, 950, 52, "glim", 2) + ding("lamp", 322, 1150, 46, "glim", 1) + ding("duin", -40, 1200, 150); } }
+  };
+  const thema = function () { return THEMA[E.gebieden[LAND].id] || THEMA.beginner; };
   function decor() {
-    /* onder: stille ochtend · midden: oase · boven: avond met lantaarns. Geen figuren; de nachtreis alleen als lucht en sterren. */
-    return ding("ihsanpoort", 78, 133, 244, "glim") + ding("duin", -50, 1975, 160) + ding("duin-goud", 300, 1985, 150) + ding("palmboom", 282, 1735, 110, "palm") + ding("tent", 4, 1610, 130) + ding("kameel-rust", 292, 1835, 96) + ding("palmboom", -18, 1450, 100, "palm", 2) +
-      ding("oase", 235, 1250, 165) + ding("palmboom", 300, 1140, 105, "palm", 1) + ding("palmboom", 4, 1060, 100, "palm", 3) + ding("waterput", 8, 1340, 104) + ding("grasbos", 352, 1290, 42, "palm", 4) + ding("koran-standaard", 20, 940, 92) + ding("palmboom", 305, 935, 88, "palm", 5) +
-      ding("nachtmoskee", 262, 640, 130) + ding("lantaarn", 8, 480, 56, "glim") + ding("lantaarn", 336, 405, 52, "glim", 1) + ding("palmboom", 0, 600, 78, "palm", 2) + ding("lamp", 335, 790, 40, "glim", 2);
+    const g = E.gebieden[LAND];
+    return ding("ihsanpoort", 78, 133, 244, "glim") + thema().ding() + (g.beeld ? '<img class="ding glim" src="' + g.beeld + '" alt="" style="left:' + px(g.beeldX || 8) + ";top:" + py(g.beeldY || 600) + ";width:" + px(g.beeldW || 150) + '">' : "");
   }
   function lucht() {
-    let s = "", r = 7; const rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
-    for (let i = 0; i < 80; i++) { const y = rnd() * 640; s += '<circle cx="' + (rnd() * 400).toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rnd() * 1.4 + .5).toFixed(1) + '" fill="#fff6d0" opacity="' + (1 - y / 760).toFixed(2) + '"/>'; }
-    let pad = "M200 2060 C200 1960 130 1920 130 1810";
+    const T = thema(); let s = "", r = 7; const rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    for (let i = 0; i < T.ster; i++) { const y = rnd() * 640; s += '<circle cx="' + (rnd() * 400).toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rnd() * 1.4 + .5).toFixed(1) + '" fill="#fff6d0" opacity="' + (1 - y / 760).toFixed(2) + '"/>'; }
+    if (!T.maan) s += '<circle cx="342" cy="205" r="46" fill="#fff2b8" opacity=".45"/><circle cx="342" cy="205" r="26" fill="#ffe27a"/>';
+    let pad = "M200 1170 C200 1070 130 1050 130 940";
     for (let i = 1; i < POS.length; i++) { const a = POS[i - 1], b = POS[i], m = (a[1] + b[1]) / 2; pad += " C" + a[0] + " " + m + " " + b[0] + " " + m + " " + b[0] + " " + b[1]; }
-    pad += " C270 440 200 450 200 380";
+    pad += " C270 520 200 500 200 380";
+    const B = T.berg, golf = ["M0 400Q70 352 200 362T400 392", "M0 480Q110 420 220 470T400 440", "M0 580Q120 520 250 590T400 550", "M0 700Q100 640 230 710T400 680", "M0 840Q140 770 270 860T400 830", "M0 970Q110 910 220 990T400 950", "M0 1080Q150 1010 280 1100T400 1070", "M0 1200Q130 1150 260 1220T400 1190"];
+    const stap = [0, .18, .30, .42, .62, 1];
     return '<svg class="bg" viewBox="0 0 400 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#14213f"/><stop offset=".18" stop-color="#34406b"/><stop offset=".30" stop-color="#c98f8a"/><stop offset=".40" stop-color="#f4cf94"/><stop offset=".52" stop-color="#bfe3e4"/><stop offset=".72" stop-color="#cfeaf0"/><stop offset="1" stop-color="#fdf1d4"/></linearGradient></defs>' +
-      '<rect width="400" height="' + H + '" fill="url(#l)"/>' + s + '<rect y="2050" width="400" height="150" fill="#f4e3ba"/>' +
-      '<path d="M356 178a20 20 0 1 0 21 31a18 18 0 1 1-21-31z" fill="#ffe6a0"/>' +
-      '<path d="M0 400Q70 352 200 362T400 392V900H0Z" fill="#8f7b78"/><ellipse cx="200" cy="384" rx="135" ry="17" fill="#b49a82"/>' +
-      '<path d="M0 520Q110 440 220 500T400 470V900H0Z" fill="#a98a73" opacity=".75"/><path d="M0 640Q120 580 250 650T400 610V1000H0Z" fill="#d6ac78"/>' +
-      '<path d="M0 870Q100 800 230 880T400 850V1500H0Z" fill="#ecd29c"/><path d="M0 1150Q140 1080 270 1170T400 1140V1700H0Z" fill="#e6c88c"/>' +
-      '<path d="M0 1420Q110 1360 220 1440T400 1400V2060H0Z" fill="#f1dcae"/><path d="M0 1700Q150 1630 280 1720T400 1690V2060H0Z" fill="#ead09a"/><path d="M0 1930Q130 1880 260 1950T400 1920V2060H0Z" fill="#f4e3ba"/>' +
+      T.lucht.map(function (c, i) { return '<stop offset="' + stap[i] + '" stop-color="' + c + '"/>'; }).join("") + '</linearGradient></defs><rect width="400" height="' + H + '" fill="url(#l)"/>' + s +
+      (T.maan ? '<path d="M356 178a20 20 0 1 0 21 31a18 18 0 1 1-21-31z" fill="#ffe6a0"/>' : "") +
+      golf.map(function (d, i) { return '<path d="' + d + "V" + H + 'H0Z" fill="' + B[i] + '"/>' + (i === 0 ? '<ellipse cx="200" cy="384" rx="135" ry="17" fill="' + T.heuvel + '"/>' : ""); }).join("") +
       '<path d="' + pad + '" fill="none" stroke="#b98a3c" stroke-width="34" stroke-linecap="round" opacity=".55"/><path d="' + pad + '" fill="none" stroke="#fff3d2" stroke-width="26" stroke-linecap="round"/><path d="' + pad + '" fill="none" stroke="#d9b45a" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/></svg>';
   }
   function teken() {
-    $("titel").innerHTML = esc(E.naam) + '<span lang="ar">' + E.ar + "</span>"; $("sub").textContent = E.sub; document.title = "NurSpark · " + E.naam; $("noot").textContent = E.noot || ""; $("wereld").style.marginTop = Math.max(0, $("top").offsetHeight - 105) + "px";
+    $("titel").innerHTML = esc(E.naam) + '<span lang="ar">' + E.ar + "</span>"; $("sub").textContent = E.sub; document.title = "NurSpark · " + E.naam; 
     const t = STOPS.reduce(function (n, x) { return n + ster(x.k); }, 0); $("tot").textContent = "★ " + t + "/" + STOPS.length * 3; $("tot").setAttribute("aria-label", t + " van " + STOPS.length * 3 + " sterren");
-    $("spring").innerHTML = E.gebieden.map(function (g, i) { return '<button data-spring="' + i + '">' + (gebiedKlaar(i) ? "✓ " : "") + esc(g.niveau) + "</button>"; }).join("");
+    $("spring").innerHTML = E.gebieden.map(function (g, i) { const k = gebiedKlaar(i); return '<button data-land="' + i + '"' + (i === LAND ? ' class="aan" aria-current="true"' : "") + ' aria-label="Land ' + (i + 1) + ", " + esc(g.naam) + ", " + esc(g.niveau) + (k ? ", voltooid" : "") + '"><b>' + (k ? "✓ " : "") + esc(g.naam) + "</b><small>" + esc(g.niveau) + "</small></button>"; }).join("");
+    $("noot").textContent = E.noot || ""; $("wereld").style.marginTop = Math.max(0, $("top").offsetHeight - 105) + "px";
+    const onder = thema().onder; $("scroll").style.background = "linear-gradient(" + thema().lucht[0] + " 50%," + onder + " 50%)";
     const w = $("wereld"); w.style.aspectRatio = "400 / " + H;
     let h = lucht() + decor();
-    E.gebieden.forEach(function (g, i) { const k = gebiedKlaar(i); h += '<div class="bord' + (k ? " klaar" : "") + '" id="gebied' + i + '" style="top:' + py(BORD[i]) + '"><b>' + (i + 1) + ". " + esc(g.naam) + "</b><small>" + esc(g.niveau) + (k ? " · stempel behaald ✓" : "") + "</small></div>"; });
-    STOPS.forEach(function (x, i) {
-      const p = POS[i], o = open(i), n = ster(x.k);
-      h += '<button class="stop' + (o ? (n ? "" : " nieuw") : " dicht") + '" data-stop="' + i + '" style="left:' + px(p[0]) + ";top:" + py(p[1]) + '" aria-label="Stop ' + x.n + ", " + esc(x.s.naam) + ", " + esc(E.gebieden[x.g].niveau) + (o ? (n ? ", " + n + " van 3 sterren" : ", open") : ", nog op slot") + '">' + (o ? x.n : "🔒") + (n ? '<span class="vink" aria-hidden="true">✓</span>' : "") + "</button>";
+    { const g = E.gebieden[LAND], k = gebiedKlaar(LAND); h += '<div class="bord' + (k ? " klaar" : "") + '" style="top:' + py(BORD) + '"><b>Land ' + (LAND + 1) + ": " + esc(g.naam) + "</b><small>" + esc(g.niveau) + (k ? " · stempel behaald ✓" : "") + "</small></div>"; }
+    STOPS.filter(function (x) { return x.g === LAND; }).forEach(function (x) {
+      const i = x.n - 1, p = POS[x.si], o = open(i), n = ster(x.k);
+      h += '<button class="stop' + (o ? (n ? "" : " nieuw") : " dicht") + '" data-stop="' + i + '" style="left:' + px(p[0]) + ";top:" + py(p[1]) + '" aria-label="Level ' + (x.si + 1) + ", " + esc(x.s.naam) + ", " + esc(E.gebieden[x.g].niveau) + (o ? (n ? ", " + n + " van 3 sterren" : ", open") : ", nog op slot") + '">' + (o ? x.si + 1 : "🔒") + (n ? '<span class="vink" aria-hidden="true">✓</span>' : "") + "</button>";
       h += '<div class="label" aria-hidden="true" style="left:' + px(p[0]) + ";top:calc(" + py(p[1]) + ' + 44px)">' + (o ? '<span class="sterren">' + sterTxt(n) + "</span>" : "") + "<b>" + esc(x.s.naam) + "</b></div>";
     });
     h += '<button id="kist" class="' + (alles() ? "glim" : "dicht") + '" style="left:' + px(KIST[0]) + ";top:" + py(KIST[1]) + '" aria-label="Schatkist met de ' + esc(E.badge) + (alles() ? (D.kist ? ", geopend" : ", klaar om te openen") : ", nog op slot") + '"><img src="../reiskaart-glans/schatkist.webp" alt=""><span>' + (D.kist ? "✓ " + esc(E.badge) : alles() ? "Open mij!" : "🔒 " + esc(E.badge)) + "</span></button>";
@@ -158,8 +176,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     const gedaan = D.d[vandaag()] !== undefined;
     $("dag").innerHTML = (gedaan ? "✓ " : "☀ ") + "Quiz van de Dag<small>" + (gedaan ? "morgen weer een vraag" : "1 vraag over " + esc(E.naam)) + "</small>";
   }
-  function naarStop() { let i = 0; for (let k = 0; k < STOPS.length; k++) { if (open(k) && !ster(STOPS[k].k)) { i = k; break; } } const t = $("scroll"), y = POS[i][1] / H * $("wereld").offsetHeight; t.scrollTop = i === 0 ? t.scrollHeight : y - t.clientHeight * .55; }
-
+  function naarStop() { const t = $("scroll"); let i = 0; for (let k = 0; k < POS.length; k++) { const x = STOPS.filter(function (y) { return y.g === LAND; })[k]; if (x && open(x.n - 1) && !ster(x.k)) { i = k; break; } } t.scrollTop = i === 0 ? t.scrollHeight : POS[i][1] / H * $("wereld").offsetHeight - t.clientHeight * .55; }
+  function eersteLand() { for (let i = 0; i < E.gebieden.length; i++) if (!gebiedKlaar(i)) return i; return 0; }
+  function naarLand(i) { LAND = i; D.gezien.land = i; bewaar(); teken(); naarStop(); $("zeg").textContent = "Land " + (i + 1) + ", " + E.gebieden[i].naam + ", " + E.gebieden[i].niveau; const b = $("spring").querySelector('[data-land="' + i + '"]'); if (b) b.focus({ preventScroll: true }); }
   let terugFocus = null;
   function venster(html, label) { if ($("ov").hidden) terugFocus = document.activeElement; $("ov").hidden = false; $("ov").setAttribute("aria-label", label); $("ov").innerHTML = '<div class="kaart">' + html + "</div>"; const f = $("ov").querySelector("h2"); if (f) { f.tabIndex = -1; f.focus(); } ["top", "scroll", "dag"].forEach(function (i) { $(i).setAttribute("aria-hidden", "true"); $(i).inert = true; }); }
   function sluit() { clearTimeout(wacht); $("ov").hidden = true; $("ov").innerHTML = ""; ["top", "scroll", "dag"].forEach(function (i) { $(i).removeAttribute("aria-hidden"); $(i).inert = false; }); const y = $("scroll").scrollTop; teken(); $("scroll").scrollTop = y; }
@@ -197,7 +216,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     toon(st ? [523, 659, 784, 1046] : [392, 330]);
     venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2><p>" +
       (st === 3 ? "Maa Shaa Allah, alles goed!" : st ? "Mooi gedaan! Wil je alle drie de sterren? Speel gerust nog eens." : "Nog niet gehaald. Voor 1 ster heb je er 3 goed nodig. Probeer het rustig nog eens.") + "</p>" +
-      (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan staat voor je klaar." : "") + "</p>" : "") +
+      (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan in elk land staat voor je klaar." : " Kies bovenaan het volgende land.") + "</p>" : "") +
       (st ? (x.s.stil ? '<button class="knop" data-na="' + i + '">Verder</button>' : '<button class="knop" data-sluit>Terug naar de kaart</button>') + '<button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
   }
   /* moment van reflectie na een stop; met rij = alle momenten achter elkaar bekijken */
@@ -209,7 +228,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     $("ov").querySelector(".kaart").scrollTop = 0;
   }
   function openKist() {
-    if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>Haal in alle drie de gebieden de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>Haal in alle 3 de landen de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
     D.kist = true; bewaar(); toon([523, 659, 784, 1046, 1318]);
     venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p><p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
   }
@@ -238,8 +257,8 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   document.addEventListener("click", function (e) {
     const b = e.target.closest("button"); if (!b) return;
     if (b.id === "terug") { if (inApp) post({ type: "close" }); else location.href = "/spel"; }
-    else if (b.dataset.stop !== undefined) { const i = +b.dataset.stop; if (open(i)) speel(i); else venster("<h2>Nog op slot</h2><p>Haal eerst minstens 1 ster bij stop " + i + ".</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Op slot"); }
-    else if (b.dataset.spring !== undefined) { const i = +b.dataset.spring, t = $("scroll"); t.scrollTo({ top: BORD[i] / H * $("wereld").offsetHeight - t.clientHeight * .82, behavior: "smooth" }); }
+    else if (b.dataset.stop !== undefined) { const i = +b.dataset.stop; if (open(i)) speel(i); else venster("<h2>Nog op slot</h2><p>Haal eerst minstens 1 ster bij level " + STOPS[i].si + ".</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Op slot"); }
+    else if (b.dataset.land !== undefined) naarLand(+b.dataset.land);
     else if (b.id === "kist") openKist();
     else if (b.id === "dag") dagQuiz();
     else if (b.id === "film") intro();
@@ -249,7 +268,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     else if (b.dataset.opnieuw !== undefined) speel(+b.dataset.opnieuw);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("ov").hidden) sluit(); else if (inApp) post({ type: "close" }); } });
-  function start(x) { lees(x); teken(); if (!klaar) { klaar = true; $("film").hidden = !E.intro; requestAnimationFrame(function () { naarStop(); if (Q.get("r") === "1") return stil(0, true); if (E.intro && !D.gezien.intro) { D.gezien.intro = 1; bewaar(); intro(); } }); } }
+  function start(x) { lees(x); teken(); if (!klaar) { LAND = D.gezien.land >= 0 && D.gezien.land < E.gebieden.length ? D.gezien.land : eersteLand(); teken(); klaar = true; $("film").hidden = !E.intro; requestAnimationFrame(function () { naarStop(); if (Q.get("r") === "1") return stil(0, true); if (E.intro && !D.gezien.intro) { D.gezien.intro = 1; bewaar(); intro(); } }); } }
   if (inApp) {
     window.addEventListener("message", function (e) { if (e.origin === location.origin && e.source === window.parent && e.data && e.data.nurspark && e.data.type === "edInit") start(e.data.data); });
     post({ type: "edReady", id: E.id });
