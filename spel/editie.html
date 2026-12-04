@@ -79,6 +79,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .medaille{display:block;width:180px;height:180px;margin:10px auto;animation:stempelm .7s ease-out;filter:drop-shadow(0 0 14px rgba(255,200,70,.75))}
 .medaille.dof{filter:grayscale(1) opacity(.55);animation:none}
 @keyframes stempelm{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+.stil-ic{font-size:40px;line-height:1.1}
+.daad{margin-top:12px;border:2px solid #d9b45a;border-radius:14px;background:#eaf4e6;padding:10px 12px;text-align:left;font-size:15px;line-height:1.45}
+.daad b{display:block;color:#1f5c46;margin-bottom:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -195,7 +198,15 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2><p>" +
       (st === 3 ? "Maa Shaa Allah, alles goed!" : st ? "Mooi gedaan! Wil je alle drie de sterren? Speel gerust nog eens." : "Nog niet gehaald. Voor 1 ster heb je er 3 goed nodig. Probeer het rustig nog eens.") + "</p>" +
       (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan staat voor je klaar." : "") + "</p>" : "") +
-      (st ? '<button class="knop" data-sluit>Terug naar de kaart</button><button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
+      (st ? (x.s.stil ? '<button class="knop" data-na="' + i + '">Even stilstaan 🌱</button>' : "") + '<button class="knop licht" data-sluit>Terug naar de kaart</button><button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
+  }
+  /* moment van reflectie na een stop; met rij = alle momenten achter elkaar bekijken */
+  function stil(i, rij) {
+    const x = STOPS[i], r = x.s.stil; if (!r) return sluit();
+    const meer = rij && i < STOPS.length - 1;
+    venster('<div class="stap">Reflectie · ' + esc(x.s.naam) + '</div><div class="stil-ic" aria-hidden="true">🌱</div><h2>' + esc(r.titel) + "</h2><p>" + esc(r.tekst) + '</p><div class="weet"><b>Vraag aan jezelf</b>' + esc(r.vraag) + '</div><div class="daad"><b>Kleine daad</b>' + esc(r.daad) + "</div>" +
+      (meer ? '<button class="knop" data-stil="' + (i + 1) + '">Volgende</button><button class="knop licht" data-sluit>Terug naar de kaart</button>' : '<button class="knop" data-sluit>Terug naar de kaart</button>'), "Reflectie");
+    $("ov").querySelector(".kaart").scrollTop = 0;
   }
   function openKist() {
     if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>Haal in alle drie de gebieden de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
@@ -233,10 +244,12 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     else if (b.id === "dag") dagQuiz();
     else if (b.id === "film") intro();
     else if (b.dataset.sluit !== undefined) { sluit(); if (terugFocus && terugFocus.id === "dag") $("dag").focus(); }
+    else if (b.dataset.na !== undefined) stil(+b.dataset.na);
+    else if (b.dataset.stil !== undefined) stil(+b.dataset.stil, true);
     else if (b.dataset.opnieuw !== undefined) speel(+b.dataset.opnieuw);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("ov").hidden) sluit(); else if (inApp) post({ type: "close" }); } });
-  function start(x) { lees(x); teken(); if (!klaar) { klaar = true; $("film").hidden = !E.intro; requestAnimationFrame(function () { naarStop(); if (E.intro && !D.gezien.intro) { D.gezien.intro = 1; bewaar(); intro(); } }); } }
+  function start(x) { lees(x); teken(); if (!klaar) { klaar = true; $("film").hidden = !E.intro; requestAnimationFrame(function () { naarStop(); if (Q.get("r") === "1") return stil(0, true); if (E.intro && !D.gezien.intro) { D.gezien.intro = 1; bewaar(); intro(); } }); } }
   if (inApp) {
     window.addEventListener("message", function (e) { if (e.origin === location.origin && e.source === window.parent && e.data && e.data.nurspark && e.data.type === "edInit") start(e.data.data); });
     post({ type: "edReady", id: E.id });
