@@ -198,7 +198,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2><p>" +
       (st === 3 ? "Maa Shaa Allah, alles goed!" : st ? "Mooi gedaan! Wil je alle drie de sterren? Speel gerust nog eens." : "Nog niet gehaald. Voor 1 ster heb je er 3 goed nodig. Probeer het rustig nog eens.") + "</p>" +
       (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan staat voor je klaar." : "") + "</p>" : "") +
-      (st ? (x.s.stil ? '<button class="knop" data-na="' + i + '">Even stilstaan 🌱</button>' : "") + '<button class="knop licht" data-sluit>Terug naar de kaart</button><button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
+      (st ? (x.s.stil ? '<button class="knop" data-na="' + i + '">Verder</button>' : '<button class="knop" data-sluit>Terug naar de kaart</button>') + '<button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
   }
   /* moment van reflectie na een stop; met rij = alle momenten achter elkaar bekijken */
   function stil(i, rij) {
