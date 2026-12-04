@@ -84,6 +84,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .stil-ic{font-size:40px;line-height:1.1}
 .daad{margin-top:12px;border:2px solid #d9b45a;border-radius:14px;background:#eaf4e6;padding:10px 12px;text-align:left;font-size:15px;line-height:1.45}
 .daad b{display:block;color:#1f5c46;margin-bottom:2px}
+.kaart p.gems{font-weight:900;color:#0f5f86;background:#dff3fb;border:2px solid #7cc8e6;border-radius:999px;padding:6px 14px;display:table;margin:10px auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -116,6 +117,9 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   const open = function (i) { const st = STOPS[i]; return st.si === 0 || ster(STOPS[i - 1].k) > 0; };
   const gebiedKlaar = function (gi) { return STOPS.filter(function (x) { return x.g === gi; }).every(function (x) { return ster(x.k) > 0; }); };
   const alles = function () { return E.gebieden.every(function (_, i) { return gebiedKlaar(i); }); };
+  /* edelstenen: zelfde telling als in de app (die betaalt ze uit) */
+  function waarde() { let w = 0; STOPS.forEach(function (x) { const n = ster(x.k); if (n) w += 5 + 5 * n; }); E.gebieden.forEach(function (_, i) { if (gebiedKlaar(i)) w += 10; }); if (D.kist) w += 50; Object.keys(D.d).forEach(function (k) { if (D.d[k] === 1) w += 3; }); return w; }
+  const gems = function (n) { return n > 0 && inApp ? '<p class="gems">💎 +' + n + " edelstenen</p>" : ""; };
   const sterTxt = function (n) { return "★".repeat(n) + "<i>" + "★".repeat(3 - n) + "</i>"; };
   let ac = null;
   function toon(fs) { if (!SND) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); fs.forEach(function (f, i) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .12; o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .36); }); } catch (e) {} }
@@ -210,11 +214,11 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     })();
   }
   function uitslag(i, goed, van) {
-    const x = STOPS[i], st = goed >= van ? 3 : goed === van - 1 ? 2 : goed === van - 2 ? 1 : 0, wasKlaar = gebiedKlaar(x.g);
+    const x = STOPS[i], st = goed >= van ? 3 : goed === van - 1 ? 2 : goed === van - 2 ? 1 : 0, wasKlaar = gebiedKlaar(x.g), voor = waarde();
     if (st > ster(x.k)) { D.s[x.k] = st; bewaar(); }
     const stempel = !wasKlaar && gebiedKlaar(x.g);
     toon(st ? [523, 659, 784, 1046] : [392, 330]);
-    venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2><p>" +
+    venster('<div class="stap">' + esc(x.s.naam) + '</div><div class="groot" role="img" aria-label="' + st + ' van 3 sterren">' + sterTxt(st) + "</div><h2>" + goed + " van " + van + " goed</h2>" + gems(waarde() - voor) + "<p>" +
       (st === 3 ? "Maa Shaa Allah, alles goed!" : st ? "Mooi gedaan! Wil je alle drie de sterren? Speel gerust nog eens." : "Nog niet gehaald. Voor 1 ster heb je er 3 goed nodig. Probeer het rustig nog eens.") + "</p>" +
       (stempel ? '<div class="stempel"><span lang="ar">' + E.ar + "</span>" + esc(E.gebieden[x.g].naam) + "</div><p><b>Je hebt de stempel van " + esc(E.gebieden[x.g].niveau) + " verdiend!</b>" + (alles() ? " De schatkist bovenaan in elk land staat voor je klaar." : " Kies bovenaan het volgende land.") + "</p>" : "") +
       (st ? (x.s.stil ? '<button class="knop" data-na="' + i + '">Verder</button>' : '<button class="knop" data-sluit>Terug naar de kaart</button>') + '<button class="knop licht" data-opnieuw="' + i + '">Nog een keer</button>' : '<button class="knop" data-opnieuw="' + i + '">Nog een keer</button><button class="knop licht" data-sluit>Terug naar de kaart</button>'), "Uitslag");
@@ -229,8 +233,8 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
   }
   function openKist() {
     if (!alles()) return venster("<h2>Nog op slot</h2><img class='medaille dof' src='" + E.badgeBeeld + "' alt='De " + esc(E.badge) + ", nog niet verdiend'><p>Haal in alle 3 de landen de stempel. Dan gaat de schatkist open.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
-    D.kist = true; bewaar(); toon([523, 659, 784, 1046, 1318]);
-    venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p><p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
+    const voor = waarde(); D.kist = true; bewaar(); const erbij = waarde() - voor; toon([523, 659, 784, 1046, 1318]);
+    venster('<h2>Alhamdulillah!</h2><img class="medaille" src="' + E.badgeBeeld + '" alt="Gouden ' + esc(E.badge) + ' met een kiemplantje en maan"><p><b>' + esc(E.badge) + "</b></p>" + gems(erbij) + "<p>Je hebt de hele " + esc(E.naam) + "-kaart gelopen. Moge Allah ons Ramadan laten bereiken.</p><p>Je vindt de badge ook bij je andere badges.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Schatkist");
   }
   /* Opening: eerst meteen het stilstaande beeld; de video komt er alleen overheen als dat prettig kan */
   function rustig() { const c = navigator.connection || {}; return matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "") || navigator.onLine === false; }
@@ -250,7 +254,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
     if (D.d[dag] !== undefined) return venster("<h2>Vandaag gedaan ✓</h2><p>Morgen staat er een nieuwe vraag klaar, in shaa Allah.</p>" + '<button class="knop" data-sluit>Terug naar de kaart</button>', "Quiz van de Dag");
     const nr = Math.floor(Date.parse(dag + "T00:00:00Z") / 864e5), q = alle[(nr * 7) % alle.length];
     const na = function () { sluit(); };
-    na.gekozen = function (ok) { D.d[dag] = ok ? 1 : 0; bewaar(); };
+    na.gekozen = function (ok) { const voor = waarde(); D.d[dag] = ok ? 1 : 0; bewaar(); const g = gems(waarde() - voor); if (g) { $("na").insertAdjacentHTML("afterbegin", g); $("zeg").textContent += " Je krijgt " + (waarde() - voor) + " edelstenen."; } };
     vraag(q, "Quiz van de Dag", na);
   }
 

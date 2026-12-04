@@ -13308,6 +13308,7 @@ return exports;})();
     { id: "wo-geleerde", t: "Een geleerde", v: "Controle van de prompt en de testverzen van het Koran-dagboek.", d: "4 nov" }
   ];
   const LIVE = [
+    { v: "v652", t: "Rajab-kaart: edelstenen verdienen met levels, sterren, stempels, badge en Quiz van de Dag." },
     { v: "v651", t: "Rajab-kaart: 3 eigen landen (Zaaien, Stilstaan, Verdiepen), elk met eigen sfeer." },
     { v: "v650", t: "Rajab live voor spelers: tegel op het startscherm, nieuwtje, en vanaf 11 december 1 reflectie per dag in de Rihlat." },
     { v: "v649", t: "Rajab-kaart: na elke stop een moment van reflectie (6 stuks)." },
@@ -18923,8 +18924,24 @@ return exports;})();
       const x = o[id] || (o[id] = {}), y = b[id] || {};
       x.s = x.s || {}; Object.keys(y.s || {}).forEach(function (k) { x.s[k] = Math.max(x.s[k] || 0, y.s[k] || 0); });
       x.d = Object.assign({}, y.d || {}, x.d || {}); x.gezien = Object.assign({}, y.gezien || {}, x.gezien || {}); x.kist = !!(x.kist || y.kist);
+      if (x.g || y.g) x.g = Math.max(x.g || 0, y.g || 0);   /* al uitbetaalde edelstenen */
     });
     return o;
+  }
+  /* v652: edelstenen op de speciale editie. Per level: 5 voor de eerste keer + 5 per ster, stempel van een land 10, badge 50, Quiz van de Dag goed 3. */
+  function edWaarde(d) {
+    const s = (d && d.s) || {}, dg = (d && d.d) || {};
+    let w = 0;
+    Object.keys(s).forEach(function (k) { if (s[k] > 0) w += 5 + 5 * Math.min(3, s[k]); });
+    ["beginner", "gevorderd", "ervaren"].forEach(function (l) { if (s[l + "1"] > 0 && s[l + "2"] > 0) w += 10; });
+    if (d && d.kist) w += 50;
+    Object.keys(dg).forEach(function (k) { if (dg[k] === 1) w += 3; });
+    return w;
+  }
+  function edBetaal(id) {   /* alleen het verschil, dus opnieuw spelen levert niets dubbel op */
+    const d = (P.edities || {})[id]; if (!d) return false;
+    const tegoed = edWaarde(d) - (d.g || 0); if (tegoed <= 0) return false;
+    addReward(P.mode || "beginner", 0, tegoed); d.g = (d.g || 0) + tegoed; return true;
   }
   function closeBonus() {
     if (!bonusCur) return;
@@ -18987,8 +19004,9 @@ return exports;})();
     const d = e.data || {}; if (!d.nurspark) return;
     if (bonusCur.editie && (d.type === "edReady" || d.type === "edSave")) {
       if (!P || P.id !== bonusCur.pid) return;
+      if (d.type === "edReady" && edBetaal(bonusCur.editie)) saveState();
       if (d.type === "edReady") bonusCur.frame.contentWindow.postMessage({ nurspark: true, type: "edInit", data: (P.edities || {})[bonusCur.editie] || null }, location.origin);
-      else { const n = {}; n[bonusCur.editie] = d.data; P.edities = mergeEdities(P.edities, n); saveState(); }
+      else { const n = {}; n[bonusCur.editie] = d.data; P.edities = mergeEdities(P.edities, n); edBetaal(bonusCur.editie); saveState(); }
       return;
     }
     if (d.type === "close") closeBonus(); else if (d.type === "result") { if (bonusCur.catId) bonusResult(d); else playResult(d); }
