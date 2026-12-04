@@ -21,6 +21,8 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 .tot{font-weight:900;background:#1f5c46;color:#ffe9a8;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
 #spring{display:flex;gap:6px;max-width:520px;margin:8px auto 0}
 #spring button{flex:1;border-radius:999px;border:2px solid #d9b45a;background:#fffaf0;font-weight:800;font-size:13px;padding:7px 4px;color:#1f5c46}
+#noot{max-width:520px;margin:7px auto 0;font-size:12px;font-weight:700;line-height:1.35;text-align:center;color:#6b5222}
+#noot:empty{display:none}
 #scroll{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden}
 #scroll{background:linear-gradient(#14213f 50%,#f4e3ba 50%)}
 #wereld{margin-bottom:0;position:relative;width:100%;max-width:520px;margin:0 auto;overflow:hidden}
@@ -79,7 +81,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
 </style>
 </head>
 <body>
-<header id="top"><div class="rij"><button class="rond" id="terug" aria-label="Terug naar de app">‹</button><div class="tt"><h1 id="titel"></h1><small id="sub"></small></div><button class="rond" id="film" aria-label="Bekijk de opening opnieuw" hidden>▶</button><span class="tot" id="tot"></span></div><nav id="spring" aria-label="Spring naar een gebied"></nav></header>
+<header id="top"><div class="rij"><button class="rond" id="terug" aria-label="Terug naar de app">‹</button><div class="tt"><h1 id="titel"></h1><small id="sub"></small></div><button class="rond" id="film" aria-label="Bekijk de opening opnieuw" hidden>▶</button><span class="tot" id="tot"></span></div><nav id="spring" aria-label="Spring naar een gebied"></nav><p id="noot"></p></header>
 <main id="scroll"><div id="wereld"></div></main>
 <button id="dag"></button>
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
@@ -134,7 +136,7 @@ h1 span{font-family:Amiri,serif;margin-left:8px;color:#9a6f12}
       '<path d="' + pad + '" fill="none" stroke="#b98a3c" stroke-width="34" stroke-linecap="round" opacity=".55"/><path d="' + pad + '" fill="none" stroke="#fff3d2" stroke-width="26" stroke-linecap="round"/><path d="' + pad + '" fill="none" stroke="#d9b45a" stroke-width="3" stroke-dasharray="2 13" stroke-linecap="round"/></svg>';
   }
   function teken() {
-    $("titel").innerHTML = esc(E.naam) + '<span lang="ar">' + E.ar + "</span>"; $("sub").textContent = E.sub; document.title = "NurSpark · " + E.naam;
+    $("titel").innerHTML = esc(E.naam) + '<span lang="ar">' + E.ar + "</span>"; $("sub").textContent = E.sub; document.title = "NurSpark · " + E.naam; $("noot").textContent = E.noot || ""; $("wereld").style.marginTop = Math.max(0, $("top").offsetHeight - 105) + "px";
     const t = STOPS.reduce(function (n, x) { return n + ster(x.k); }, 0); $("tot").textContent = "★ " + t + "/" + STOPS.length * 3; $("tot").setAttribute("aria-label", t + " van " + STOPS.length * 3 + " sterren");
     $("spring").innerHTML = E.gebieden.map(function (g, i) { return '<button data-spring="' + i + '">' + (gebiedKlaar(i) ? "✓ " : "") + esc(g.niveau) + "</button>"; }).join("");
     const w = $("wereld"); w.style.aspectRatio = "400 / " + H;
