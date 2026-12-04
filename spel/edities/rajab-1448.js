@@ -3,7 +3,7 @@
 window.EDITIE = {
   id: "rajab-1448", naam: "Rajab", ar: "رَجَب", sub: "Speciale editie 1448",
   badge: "Rajab-badge",
-  noot: "1 Rajab 1448 valt rond 10 of 11 december 2026, afhankelijk van de maanwaarneming.",
+  noot: "Rajab begint op 1 Rajab. Welke dag dat is, hangt af van de maan.",
   intro: { video: "edities/rajab-intro.mp4", beeld: "edities/rajab-intro.webp", titel: "Welkom in Rajab", tekst: "Tijd om te zaaien, in shaa Allah.", alt: "Een plantje groeit op een zandheuvel bij een oase, onder een gouden maan en ster, met waterdruppels en zachte glinsteringen." },
   gebieden: [
     { id: "beginner", naam: "Zaaien", niveau: "Beginner", stops: [
