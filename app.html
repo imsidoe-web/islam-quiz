@@ -11625,7 +11625,7 @@ return exports;})();
     const w = document.createElement("div"); w.className = "dialog-wrap"; w.id = "mkuDlg";
     const stil = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     function art(st) {
-      if (st.art !== "video") return '<div class="mku-art"><img class="mku-ic" src="maktabah/uitleg/' + st.art + '.webp?v=1" alt="" width="560" height="560"></div>';
+      if (st.art !== "video") return '<div class="mku-art"><img class="mku-ic" src="maktabah/uitleg/' + st.art + '.webp?v=2" alt="" width="560" height="560"></div>';
       return '<div class="mku-art mku-film">' + (stil ? '<img src="maktabah/uitleg/poster.webp?v=1" alt="">' : '<video src="maktabah/uitleg/boek.mp4?v=1" poster="maktabah/uitleg/poster.webp?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>') +
         '<img class="mku-naam" src="maktabah/uitleg/naam.webp?v=1" alt="اَلْمَكْتَبَةُ الْمُتَقَدِّمَةُ"><span class="mku-lat">Al-Maktabah<br>al-Mutaqaddimah</span></div>';
     }
